@@ -2,7 +2,7 @@
 
 **SYSTEMS** es el apartado de [AVHUB](https://avhub.mediaservi.com) (mediaservi.com) que ayuda a técnicos e ingenieros a dar con la configuración correcta de cualquier proyecto: audio, vídeo, conectividad o videoconferencia.
 
-**Versión actual: v3.20** · Dirección definitiva: https://systems.mediaservi.com
+**Versión actual: v3.21** · Dirección definitiva: https://systems.mediaservi.com
 
 
 ## Icono
@@ -52,7 +52,12 @@ HTML, CSS y JavaScript sin dependencias externas. `index.html` carga la casa (`v
 - `beta`: última entrega en pruebas.
 - `beta-anterior`: la beta previa.
 
-## Cambios de la versión actual (v3.20)
+## Cambios de la versión actual (v3.21)
+- **Entradas de los equipos NovaStar, según la ficha del fabricante:** VX600 Pro y VX1000 Pro (1 HDMI 2.0, 2 HDMI 1.3 y 1 3G-SDI) y VX2000 Pro (2 HDMI 2.0, 4 HDMI 1.3, 1 DP 1.2 y 1 12G-SDI). Ya no salen como «sin datos de entradas».
+- **Reproductores asíncronos sin entrada de vídeo** (TB10 Plus, TB30 y TCC160): quedan fuera cuando el proyecto lleva una fuente de vídeo.
+- **Serie H con 12G-SDI:** tarjeta H-INPC-1X12GSDI (1×12G-SDI + loop). Con HDMI 2.1 o DP 1.4, la tarjeta 1×HDMI 2.1 + 1×DP 1.4, marcada para consultar disponibilidad.
+
+## Cambios de la v3.20
 - **Receptoras por puerto** (ELECTRÓNICA › LED, con «Cabinets»): nueva vista RECEPTORAS en el esquema. Cada cabinet con el color de su puerto, el recorrido del cable (columnas o filas enteras por puerto, como SCREENS), la entrada del cable y una tarjeta por puerto con los cabinets que lleva y una barra con su carga. Las líneas de datos salen ya de ese cosido.
 - **Alimentación**: nueva vista ALIMENTACIÓN y casilla «Consumo máx. por cabinet (W)». Reparte los cabinets en líneas de 16 A (230 V, factor de potencia 0,8 y cada línea cargada como mucho al 80 %, los mismos parámetros de BRIAN que SCREENS) y da los kW, los amperios y la carga de cada línea con su barra.
 - **Escalera de equipos por píxeles**: el procesador recomendado es el peldaño más pequeño que cubre el proyecto; en RESULTADO, una regla con todos los peldaños, el proyecto y el equipo elegido.
