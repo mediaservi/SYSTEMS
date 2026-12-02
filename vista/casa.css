@@ -408,3 +408,11 @@ svg a.prod:hover text { fill: var(--azul); }
 .escalera-c > svg { display: block; width: 100%; height: auto; max-height: calc(var(--u) * 150); }
 html.ss-apila .lienzo-s:has(> svg.mapa-led), html.ss-apila .ss-lienzo:has(> svg.mapa-led) { height: auto; min-height: 0; }
 html.ss-apila .lienzo-s > svg.mapa-led, html.ss-apila .ss-lienzo > svg.mapa-led { position: static; inset: auto; display: block; width: 100%; height: auto; margin: 0 auto; max-width: 560px; }
+/* v3.22 · esquema de la señal legible en el teléfono: a su alto natural (como el mapa de receptoras) en lugar de encogido dentro de la caja */
+html.ss-apila .lienzo-s:has(> svg.esq-v), html.ss-apila .ss-lienzo:has(> svg.esq-v) { height: auto; min-height: 0; }
+html.ss-apila .lienzo-s > svg.esq-v, html.ss-apila .ss-lienzo > svg.esq-v { position: static; inset: auto; display: block; width: 100%; height: auto; margin: 0 auto; max-width: 520px; }
+/* v3.22 · y en el móvil apaisado, el esquema horizontal a todo el ancho y a su alto natural */
+@media (max-height: 560px) {
+  html.ss-apila .lienzo-s:has(> svg.esq-h), html.ss-apila .ss-lienzo:has(> svg.esq-h) { height: auto; min-height: 0; }
+  html.ss-apila .lienzo-s > svg.esq-h, html.ss-apila .ss-lienzo > svg.esq-h { position: static; inset: auto; display: block; width: 100%; height: auto; margin: 0 auto; }
+}

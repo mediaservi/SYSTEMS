@@ -345,7 +345,7 @@ function esqLED(r, mov) {
     P.forEach((p, j) => { const sw = 330, sh = Math.max(30, Math.min(150, sw * p.H / p.W)), sx = (VW - sw) / 2; let ax = sx; let idx = P.slice(0, j).reduce((a, q) => a + q.n, 0);
       for (let c = 0; c < p.cols; c++) { const w = sw * p.anchos[c] / p.W; let ay = y; for (let f2 = 0; f2 < p.rows; f2++) { const h = sh * p.altos[f2] / p.H, i = idx + f2 * p.cols + c, col = COLS[i % 6]; s += `<rect x="${ax}" y="${ay}" width="${w}" height="${h}" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2"/>`; if (w > 26 && h > 18) s += `<text x="${ax + w / 2}" y="${ay + h / 2 + 5}" text-anchor="middle" font-size="15" class="t-mono">${i + 1}</text>`; ay += h; } ax += w; }
       y += sh + 24; s += `<text x="${VW / 2}" y="${y - 6}" text-anchor="middle" font-size="14" class="t-mono t-ten">${esc((P.length > 1 ? T('Pantalla {n}', { n: j + 1 }) + ' · ' : T('Pantalla LED') + ' · ') + N(p.W) + ' × ' + N(p.H) + ' px')}</text>`; y += 10; });
-    return `<svg viewBox="0 0 ${VW} ${y + 6}" role="img" aria-label="${esc(T('Esquema de la señal'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+    return `<svg class="esq-v" viewBox="0 0 ${VW} ${y + 6}" role="img" aria-label="${esc(T('Esquema de la señal'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
   }
   const VW = 960, VH = 520, cy = VH / 2;
   const fx = 8, fw = 160, fh = Math.min(460, 80 + k * 46), fy = cy - fh / 2;
@@ -379,7 +379,7 @@ function esqLED(r, mov) {
     s += `<text x="${(px0 + pw + sx0) / 2}" y="${cy - 18}" text-anchor="middle" font-size="15" class="t-mono">${esc(lin)}</text>`;
   }
   if (S.backup) s += `<text x="${(px0 + pw + (fib ? cvx : sx0)) / 2}" y="${cy + 28}" text-anchor="middle" font-size="12" class="t-mono t-ten">${esc(T('con backup'))}</text>`;
-  return `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(T('Esquema de la señal'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+  return `<svg class="esq-h" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(T('Esquema de la señal'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
 }
 /* fuentes → conmutador → destinos (proyectores o displays), con el cable o extensor de cada tramo */
 function esqDistrib(r, mov) {
@@ -394,7 +394,7 @@ function esqDistrib(r, mov) {
     for (let i = 0; i < (vw ? S.vwC * S.vwF : n); i++) { const cx = 20 + (i % cols) * (cw + 8), cyy = y + 10 + Math.floor(i / cols) * (chh + 10); s += `<rect x="${cx}" y="${cyy}" width="${cw}" height="${chh}" rx="${vw ? 2 : 8}" fill="${COLS[i % 6]}" fill-opacity=".2" stroke="${COLS[i % 6]}" stroke-width="2"/><text x="${cx + cw / 2}" y="${cyy + chh / 2 + 6}" text-anchor="middle" font-size="15" class="t-mono">${i + 1}</text>`; }
     y += 20 + filas * (chh + 10);
     s += `<text x="${VW / 2}" y="${y + 6}" text-anchor="middle" font-size="14" class="t-mono t-ten">${esc(proy ? r.n + ' ' + T('proyectores') : r.disp ? r.disp.marca + ' ' + r.disp.modelo : '')}</text>`;
-    return `<svg viewBox="0 0 ${VW} ${y + 20}" role="img" aria-label="${esc(T('Esquema de la señal'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+    return `<svg class="esq-v" viewBox="0 0 ${VW} ${y + 20}" role="img" aria-label="${esc(T('Esquema de la señal'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
   }
   const cy = VH / 2, fh = Math.min(440, 60 + f * 50), fy = cy - fh / 2;
   s += `<rect x="8" y="${fy}" width="150" height="${fh}" rx="10" fill="var(--blk2)" stroke="var(--linea)" stroke-width="2"/><text x="83" y="${fy + 28}" text-anchor="middle" font-size="19" font-weight="800" class="t">${esc(T('Fuentes'))}</text>`;
@@ -418,7 +418,7 @@ function esqDistrib(r, mov) {
     s += `<text x="${(x + dx) / 2 + 10}" y="${cy - 16}" text-anchor="middle" font-size="14" class="t-mono">${esc(T(tr.txt))}</text><text x="${(x + dx) / 2 + 10}" y="${cy + 26}" text-anchor="middle" font-size="13" class="t-mono t-ten">${esc(S.dist + ' ' + T('m de rack'))}</text>`;
     if (r.n > 8) s += `<text x="${dx + dw / 2}" y="${VH - 8}" text-anchor="middle" font-size="13" class="t-mono t-ten">+${r.n - 8}</text>`;
   }
-  return `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(T('Esquema de la señal'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+  return `<svg class="esq-h" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(T('Esquema de la señal'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
 }
 
 /* ---------- resultado ---------- */
