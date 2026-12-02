@@ -52,7 +52,17 @@ HTML, CSS y JavaScript sin dependencias externas. `index.html` carga la casa (`v
 - `beta`: última entrega en pruebas.
 - `beta-anterior`: la beta previa.
 
-## Cambios de la versión actual (v3.19)
+## Cambios de la versión actual (v3.20)
+- **Receptoras por puerto** (ELECTRÓNICA › LED, con «Cabinets»): nueva vista RECEPTORAS en el esquema. Cada cabinet con el color de su puerto, el recorrido del cable (columnas o filas enteras por puerto, como SCREENS), la entrada del cable y una tarjeta por puerto con los cabinets que lleva y una barra con su carga. Las líneas de datos salen ya de ese cosido.
+- **Alimentación**: nueva vista ALIMENTACIÓN y casilla «Consumo máx. por cabinet (W)». Reparte los cabinets en líneas de 16 A (230 V, factor de potencia 0,8 y cada línea cargada como mucho al 80 %, los mismos parámetros de BRIAN que SCREENS) y da los kW, los amperios y la carga de cada línea con su barra.
+- **Escalera de equipos por píxeles**: el procesador recomendado es el peldaño más pequeño que cubre el proyecto; en RESULTADO, una regla con todos los peldaños, el proyecto y el equipo elegido.
+- **Taurus pequeño para pantallas pequeñas**: hasta 650.000 px (BRIAN `elec.tbPequeno.maxPx`) va delante el reproductor más pequeño con entrada HDMI, que hace de controladora y escala la imagen del ordenador.
+- **Filtro por entrada**: los procesadores se eligen por las ENTRADAS pedidas (familia y generación que hace falta para la imagen de cada salida). Fuera los que no tienen esa entrada (p. ej. 12G-SDI); con adaptador o sin datos de entradas, detrás y avisado. En «Por qué no hay solución» sale la entrada que falta.
+- **Tarjetas de entrada mezcladas** en los equipos modulares (serie H y MX): una tarjeta por familia pedida (HDMI 2.0, DP, SDI…).
+- **Accesorios de las fuentes** en el despiece: conversores analógicos a HDMI, receptores HDBaseT, decodificadores NDI, pasarelas ST 2110, conversores HDMI por fibra y adaptadores DP ↔ HDMI.
+- Textos en español, inglés y catalán. Caché nueva `systems-v48`.
+
+## Cambios de la v3.19
 - **Contador de visitas anónimo y sin cookies**, el mismo de la portada de AVHUB: al abrir SYSTEMS en su dirección publicada manda al panel solo el sitio, la página, las etiquetas utm del enlace y el dominio de procedencia. Sin cookies, sin identificadores, sin guardar nada en el navegador; respeta «Do Not Track» y «Global Privacy Control»; no cuenta en beta, en local ni dentro de un marco. Va en `credito.js`, común a todas las apps.
 - **Aviso legal y PRIVACY.md al día:** ya no dicen «sin analítica», sino que solo se cuentan las visitas de forma anónima (es/en/ca).
 - Caché nueva `systems-v47`.

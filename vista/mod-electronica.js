@@ -64,15 +64,33 @@ textos({
   'bisel': ['bezel', 'bisell'], 'cada': ['each', 'cada'], 'm de rack': ['m to the rack', 'm de rack'],
   'Con más de 4 pantallas, calcúlalas por grupos.': ['With more than 4 screens, work them out in groups.', 'Amb més de 4 pantalles, calcula-les per grups.'],
   'Necesita escalador o un procesador de varias capas si las fuentes no tienen la misma resolución.': ['A scaler or a multi-layer processor is needed if the sources do not share the same resolution.', 'Cal un escalador o un processador de diverses capes si les fonts no tenen la mateixa resolució.'],
+  /* v3.20 · receptoras por puerto, alimentación, filtro por entrada, TB pequeño, accesorios y escalera */
+  'Entradas de {m}: {f}. Compruébalo en la ficha.': ['Inputs of {m}: {f}. Check the datasheet.', 'Entrades de {m}: {f}. Comprova-ho a la fitxa.'],
+  'Pantalla pequeña (hasta {p} px): un Taurus con entrada HDMI hace de controladora y escala la imagen del ordenador a toda la pantalla.': ['Small screen (up to {p} px): a Taurus with HDMI input acts as the controller and scales the computer image to the whole screen.', 'Pantalla petita (fins a {p} px): un Taurus amb entrada HDMI fa de controladora i escala la imatge de l’ordinador a tota la pantalla.'],
+  'Accesorios de las fuentes: {a}.': ['Source accessories: {a}.', 'Accessoris de les fonts: {a}.'],
+  'Falta el consumo del cabinet': ['Cabinet power is missing', 'Falta el consum del cabinet'], 'Escríbelo en PANTALLA (W)': ['Enter it in SCREEN (W)', 'Escriu-lo a PANTALLA (W)'],
+  'Escribe en PANTALLA su consumo máximo (W) para repartir las líneas': ['Enter its maximum power (W) in SCREEN to split the lines', 'Escriu a PANTALLA el seu consum màxim (W) per repartir les línies'],
+  '{n} líneas de {a} A · {kw} kW · {i} A': ['{n} lines of {a} A · {kw} kW · {i} A', '{n} línies de {a} A · {kw} kW · {i} A'],
+  '{n} puerto · hasta {c} cabinets por puerto · cosido {t}': ['{n} port · up to {c} cabinets per port · {t} daisy chain', '{n} port · fins a {c} cabinets per port · cosit {t}'],
+  '{n} línea de {a} A · {kw} kW · {i} A': ['{n} line of {a} A · {kw} kW · {i} A', '{n} línia de {a} A · {kw} kW · {i} A'],
+  '{n} puertos · hasta {c} cabinets por puerto · cosido {t}': ['{n} ports · up to {c} cabinets per port · {t} daisy chain', '{n} ports · fins a {c} cabinets per port · cosit {t}'],
+  'vertical': ['vertical', 'vertical'], 'horizontal': ['horizontal', 'horitzontal'], 'serpentina': ['serpentine', 'serpentina'],
+  'hasta {c} cabinets por línea · {w} W · {a} A cada uno': ['up to {c} cabinets per line · {w} W · {a} A each', 'fins a {c} cabinets per línia · {w} W · {a} A cadascun'],
+  '{p} px por puerto · {k} × {h} px por cabinet': ['{p} px per port · {k} × {h} px per cabinet', '{p} px per port · {k} × {h} px per cabinet'],
+  '… y {n} más': ['… and {n} more', '… i {n} més'],
+  '○ entrada de corriente · barra: carga de la línea': ['○ power input · bar: line load', '○ entrada de corrent · barra: càrrega de la línia'],
+  '○ entrada del cable · barra: carga del puerto': ['○ cable input · bar: port load', '○ entrada del cable · barra: càrrega del port'],
+  'Líneas de alimentación': ['Power lines', 'Línies d’alimentació'], 'Receptoras por puerto': ['Receiving cards per port', 'Receptores per port'], 'Receptoras': ['Receivers', 'Receptores'], 'Alimentación': ['Power', 'Alimentació'],
+  'Consumo máx. por cabinet (W)': ['Max. power per cabinet (W)', 'Consum màx. per cabinet (W)'], 'Escalera de equipos por píxeles': ['Unit ladder by pixels', 'Escala d’equips per píxels'], 'Proyecto': ['Project', 'Projecte'],
   'Una sola marca de display en el proyecto: {m}.': ['A single display brand in the project: {m}.', 'Una sola marca de display al projecte: {m}.'],
 });
 
 /* ---------- estado ---------- */
-const DEF = { procSel: '', fuenteL: 'pc', dest: 'led', cant: 'una', n: 2, pants: [[1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080]], cab: false, resW: 1920, resH: 1080, cabW: 640, cabH: 384, nW: 3, nH: 3, hz: 60, salidas: 1, tipo: 'HDMI', maxSal: '4K', conexion: 'directo', backup: false, marca: 'todas',
+const DEF = { procSel: '', fuenteL: 'pc', dest: 'led', cant: 'una', n: 2, pants: [[1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080]], cab: false, resW: 1920, resH: 1080, cabW: 640, cabH: 384, nW: 3, nH: 3, cabWatt: 0, hz: 60, salidas: 1, tipo: 'HDMI', maxSal: '4K', conexion: 'directo', backup: false, marca: 'todas',
   nproy: 2, modoP: 'espejo', resP: '4k', dist: 10, fuentes: 1, ndisp: 2, modoD: 'espejo', vwC: 2, vwF: 2, pulg: 55, uso: 'pared', horas: '24/7', marcaD: 'todas' };
 let S = Object.assign({}, DEF, (lee('systems_elec2') || {}));
 const guardaS = () => guarda('systems_elec2', S);
-const NUMS = { resW: [1, 65536], resH: [1, 65536], cabW: [8, 4096], cabH: [8, 4096], nW: [1, 200], nH: [1, 200], salidas: [1, 16], n: [2, 4], nproy: [1, 16], dist: [1, 1000], fuentes: [1, 16], ndisp: [1, 32], vwC: [1, 10], vwF: [1, 10], pulg: [10, 120] };
+const NUMS = { resW: [1, 65536], resH: [1, 65536], cabW: [8, 4096], cabH: [8, 4096], cabWatt: [0, 3000], nW: [1, 200], nH: [1, 200], salidas: [1, 16], n: [2, 4], nproy: [1, 16], dist: [1, 1000], fuentes: [1, 16], ndisp: [1, 32], vwC: [1, 10], vwF: [1, 10], pulg: [10, 120] };
 /* v3.8 · (auditoría LED, bloque 0, error 1) cada salida de la fuente se cuenta por ancho de banda, no con un tope fijo de 3840 px:
    Full HD (HDMI 1.4 · DVI · 3G-SDI), 4K60 (HDMI 2.0 · DP 1.2 · 12G-SDI: unos 8,85 Mpx = 4096 × 2160) y 8K (HDMI 2.1 · DP 1.4: 7680 × 4320).
    Píxeles por salida a 60 Hz (menos a más hercios) y ancho máximo de una salida, en BRIAN (elec.salida.*); la imagen se puede plegar en tiras */
@@ -84,6 +102,57 @@ const genSal = () => { const g = GEN()[S.maxSal] || GEN()['4K'], pxS = Math.roun
 const COLS = ['#c6e04a', '#00b4ff', '#a033ff', '#ffb000', '#4fdc62', '#ff4d5e'];
 const USOS = [['pared', 'Interior'], ['escaparate', 'Escaparate'], ['exterior', 'Exterior'], ['interactivo', 'Interactivo'], ['totem', 'Tótem']];
 const E = () => globalThis.SC_ELEC;
+/* v3.20 · (auditoría LED, bloque 1, puntos 4 y 5) con los cabinets conocidos: el cosido de cada puerto (columnas o filas enteras, como SCREENS)
+   y el reparto en líneas de alimentación. rutas: el orden en que el cable recorre los cabinets [columna, fila] (fila 0 = la de abajo) */
+function cosido(cols, rows, porLinea) {
+  const cp = Math.max(1, porLinea), cPP = Math.floor(cp / rows), fPP = Math.floor(cp / cols), v = cPP >= 1 ? Math.ceil(cols / cPP) : 0, h = fPP >= 1 ? Math.ceil(rows / fPP) : 0;
+  const tipo = v && h ? (h < v ? 'horizontal' : 'vertical') : v ? 'vertical' : h ? 'horizontal' : 'serpentina', n = tipo === 'vertical' ? v : tipo === 'horizontal' ? h : Math.ceil(cols * rows / cp);
+  const rutas = Array.from({ length: n }, () => []);
+  if (tipo === 'vertical') for (let c = 0; c < cols; c++) { const j = c % cPP; for (let q = 0; q < rows; q++) rutas[Math.floor(c / cPP)].push([c, j % 2 ? rows - 1 - q : q]); }
+  else if (tipo === 'horizontal') for (let f = 0; f < rows; f++) { const j = f % fPP; for (let q = 0; q < cols; q++) rutas[Math.floor(f / fPP)].push([j % 2 ? cols - 1 - q : q, f]); }
+  else for (let f = 0, k = 0; f < rows; f++) for (let q = 0; q < cols; q++, k++) rutas[Math.min(n - 1, Math.floor(k / cp))].push([f % 2 ? cols - 1 - q : q, f]);
+  return { n, tipo, rutas };
+}
+/* líneas de alimentación (BRIAN, las mismas reglas que SCREENS): corriente = W / (V · FP) y cada línea cargada hasta el uso máximo de su protección */
+function potencia(cols, rows) {
+  const W = +S.cabWatt || 0; if (!(W > 0)) return null;
+  const V = BP('led.linea.tension', 230), A = BP('led.linea.amperios', 16), FP = BP('led.linea.factorPotencia', 0.8), USO = BP('led.linea.usoMaximo', 0.8), amp = W / (V * FP);
+  const cabLinea = Math.max(1, Math.floor(A * USO / amp)), n = cols * rows;
+  return { W, V, A, USO, amp, cabLinea, cs: cosido(cols, rows, cabLinea), kw: n * W / 1000, ampT: n * amp, btu: n * W * BP('led.calor.btuPorW', 3.412) };
+}
+/* el mapa de receptoras por puerto (tipo «rec») o de líneas de alimentación («alim»): cada cabinet con el color de su puerto o línea, el recorrido del cable,
+   la entrada (círculo) y, debajo, una tarjeta por puerto o línea con su barra de carga */
+function mapaVista(r, mov, tipo) {
+  const M = r.mapa; if (!M) return '';
+  const el = tipo === 'alim', VW = mov ? 420 : 960, fs = mov ? 15 : 21;
+  if (el && !M.pot) return `<svg viewBox="0 0 ${VW} 200" role="img" preserveAspectRatio="xMidYMid meet"><rect x="10" y="40" width="${VW - 20}" height="120" rx="12" fill="var(--blk2)" stroke="var(--ambar)" stroke-width="2"/>`
+    + `<text x="${VW / 2}" y="${mov ? 86 : 92}" text-anchor="middle" font-size="${fs + 2}" font-weight="800" class="t">${esc(T('Falta el consumo del cabinet'))}</text><text x="${VW / 2}" y="${mov ? 116 : 126}" text-anchor="middle" font-size="${fs}" class="t-mono">${esc(T(mov ? 'Escríbelo en PANTALLA (W)' : 'Escribe en PANTALLA su consumo máximo (W) para repartir las líneas'))}</text></svg>`;
+  const cs = el ? M.pot.cs : M.cs, C = S.nW, F = S.nH, bk = !el && S.backup;
+  const porFila = mov ? 2 : 4, chips = Math.min(cs.n, 12), filasL = Math.ceil(chips / porFila), cabTop = mov ? 64 : 80, leyH = filasL * (mov ? 46 : 50) + (cs.n > 12 ? 26 : 0) + 30;
+  const maxW = VW - 40, maxH = mov ? 300 : 330, asp = (C * S.cabW) / (F * S.cabH), gw = Math.min(maxW, maxH * asp), gh = gw / asp, gx = (VW - gw) / 2, gy = cabTop, cw = gw / C, ch = gh / F;
+  const VH = gy + gh + 26 + leyH, cx = (c) => gx + c * cw + cw / 2, cy = (f) => gy + (F - 1 - f) * ch + ch / 2;
+  const de = {}; cs.rutas.forEach((ru, i) => ru.forEach(([c, f]) => { de[c + '_' + f] = i; }));
+  const tit = el ? T(cs.n === 1 ? '{n} línea de {a} A · {kw} kW · {i} A' : '{n} líneas de {a} A · {kw} kW · {i} A', { n: cs.n, a: M.pot.A, kw: N(M.pot.kw, 2), i: N(M.pot.ampT, 1) }) : T(cs.n === 1 && !bk ? '{n} puerto · hasta {c} cabinets por puerto · cosido {t}' : '{n} puertos · hasta {c} cabinets por puerto · cosido {t}', { n: bk ? cs.n + ' + ' + cs.n : cs.n, c: M.cp, t: T(cs.tipo) });
+  let s = `<text x="${VW / 2}" y="${mov ? 26 : 30}" text-anchor="middle" font-size="${fs + 2}" font-weight="800" class="t">${esc(tit)}</text>`;
+  s += `<text x="${VW / 2}" y="${mov ? 50 : 62}" text-anchor="middle" font-size="${fs}" class="t-mono t-ten">${esc(el ? T('hasta {c} cabinets por línea · {w} W · {a} A cada uno', { c: M.pot.cabLinea, w: N(M.pot.W), a: N(M.pot.amp, 2) }) : T('{p} px por puerto · {k} × {h} px por cabinet', { p: N(M.px), k: S.cabW, h: S.cabH }))}</text>`;
+  for (let f = 0; f < F; f++) for (let c = 0; c < C; c++) { const i = de[c + '_' + f] || 0, x = gx + c * cw, y = gy + (F - 1 - f) * ch;
+    s += `<rect x="${x + .6}" y="${y + .6}" width="${Math.max(.1, cw - 1.2)}" height="${Math.max(.1, ch - 1.2)}" fill="${COLS[i % 6]}" fill-opacity=".78" stroke="rgba(0,0,0,.35)"/>`;
+    const tf = Math.min(cw, ch) * .42; if (tf >= (mov ? 15 : 19)) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + tf * .36}" text-anchor="middle" font-size="${tf}" font-weight="800" fill="#0b0b10" fill-opacity=".75">${(el ? 'L' : 'P') + (i + 1)}</text>`; }
+  const gr = Math.max(1.4, Math.min(4, Math.min(cw, ch) * .08));
+  cs.rutas.forEach((ru) => { if (ru.length > 1) s += `<polyline points="${ru.map(([c, f]) => cx(c).toFixed(1) + ',' + cy(f).toFixed(1)).join(' ')}" fill="none" stroke="#0b0b10" stroke-opacity=".75" stroke-width="${gr}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (ru.length) s += `<circle cx="${cx(ru[0][0])}" cy="${cy(ru[0][1])}" r="${gr * 2.2}" fill="#fff" stroke="#0b0b10" stroke-width="${gr * .7}"/>`; });
+  /* tarjetas de puerto o línea con su barra de carga (verde hasta el 80 %, ámbar hasta el 100 %) */
+  const lw = (VW - 20) / porFila, y0 = gy + gh + 26, xL = 10 + (VW - 20 - Math.min(chips, porFila) * lw) / 2;
+  for (let i = 0; i < chips; i++) { const X = xL + (i % porFila) * lw, Y = y0 + Math.floor(i / porFila) * (mov ? 46 : 50), nc = cs.rutas[i].length;
+    const carga = el ? nc * M.pot.amp / M.pot.A : nc * M.pc / M.px, txt = (el ? 'L' : 'P') + (i + 1) + ' · ' + nc + ' cab' + (el ? ' · ' + N(nc * M.pot.amp, 1) + ' A' : ' · ' + N(carga * 100) + ' %') + (bk ? ' · +B' : '');
+    s += `<rect x="${X + 3}" y="${Y}" width="${lw - 6}" height="${mov ? 38 : 42}" rx="7" fill="var(--blk2)" stroke="${COLS[i % 6]}" stroke-width="2"/><rect x="${X + 3}" y="${Y + (mov ? 32 : 36)}" width="${Math.max(2, (lw - 6) * Math.min(1, carga))}" height="6" rx="3" fill="${carga > (el ? M.pot.USO : 1) + 1e-9 ? 'var(--rojo)' : carga > 0.8 ? 'var(--ambar)' : 'var(--verde-txt)'}"/>`
+      + `<text x="${X + lw / 2}" y="${Y + (mov ? 23 : 26)}" text-anchor="middle" font-size="${fs}" font-weight="700" class="t-mono">${esc(txt)}</text>`; }
+  if (cs.n > 12) s += `<text x="${VW / 2}" y="${y0 + filasL * (mov ? 46 : 50) + 18}" text-anchor="middle" font-size="${fs}" class="t-mono t-ten">${esc(T('… y {n} más', { n: cs.n - 12 }))}</text>`;
+  s += `<text x="${VW / 2}" y="${VH - 8}" text-anchor="middle" font-size="${fs}" class="t-mono t-ten">${esc(T(el ? '○ entrada de corriente · barra: carga de la línea' : '○ entrada del cable · barra: carga del puerto'))}</text>`;
+  return `<svg class="mapa-led" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(T(el ? 'Líneas de alimentación' : 'Receptoras por puerto'))}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+}
+let VE = 'senal';   /* vista del esquema LED: señal, receptoras por puerto o alimentación */
+const vistasLED = (r) => (r && r.mapa && S.dest === 'led' ? `<span class="vistas" role="group" aria-label="${esc(T('Vistas técnicas'))}">${[['senal', 'Señal'], ['rec', 'Receptoras'], ['alim', 'Alimentación']].map(([k, t]) => `<button type="button" data-acc="ve:${k}" aria-pressed="${VE === k}">${esc(T(t))}</button>`).join('')}</span>` : '');
 function reparte(total, partes) { const b = Math.floor(total / partes), x = total % partes; return Array.from({ length: partes }, (_, i) => b + (i < x ? 1 : 0)); }
 
 /* v3.14 · ENTRADAS como tarjetas de conector, igual que SCREENS v11.71 (comun/conectores.js): 20 tipos con su forma, color por generación
@@ -150,32 +219,41 @@ function calcLED() {
   ajustaEquipos(el);
   const una = S.cant === 'una', cab = una && S.cab;
   const P = una ? [[cab ? S.cabW * S.nW : S.resW, cab ? S.cabH * S.nH : S.resH]] : S.pants.slice(0, S.n);
-  const pant = P.map(([W, H], i) => { const c = corte(W, H, cab); const lines = cab ? Math.ceil((S.nW * S.nH) / Math.max(1, Math.floor(pxPuerto / (S.cabW * S.cabH)))) : Math.ceil(W * H / pxPuerto); return Object.assign({ i, W, H, px: W * H, lines }, c); });
+  const pant = P.map(([W, H], i) => { const c = corte(W, H, cab); const lines = cab ? cosido(S.nW, S.nH, Math.max(1, Math.floor(pxPuerto / (S.cabW * S.cabH)))).n : Math.ceil(W * H / pxPuerto); return Object.assign({ i, W, H, px: W * H, lines }, c); });
   if (pant.some((p) => !(p.W > 0 && p.H > 0))) return { error: T('Escribe la resolución de la pantalla.'), pant: [], av, sem: 'R' };
   const px = pant.reduce((a, p) => a + p.px, 0), lines = pant.reduce((a, p) => a + p.lines, 0), n = pant.reduce((a, p) => a + p.n, 0);
   const W = Math.max(...pant.map((p) => p.W)), H = Math.max(...pant.map((p) => p.H)), { mw, nom: genNom } = genSal();
   const r = { pant, px, lines, n, W, H, hz, pxPuerto, av, bk: S.backup ? 2 : 1, eq: pant.length === 1 ? Math.ceil(W / pant[0].cols) + ' × ' + Math.ceil(H / pant[0].rows) : '' };
   if (n > S.salidas) { r.faltan = true; r.error = T('Hacen falta {m} salidas {r} y la fuente tiene {n}.', { n: S.salidas, m: n, r: genNom }); }
   const st = { lines, totalPix: Math.round(px * hz / 60 / fBit), resW: W, resH: H };
-  const o = { escalador: n > 1 ? 'con' : 'indiferente', conexion: S.conexion, backup: S.backup, entradas: n, tipoEntrada: S.tipo, resEntrada: S.maxSal !== '2K' && n > 1 ? '4K' : '' };
+  /* v3.20 · (bloque 2) filtro por entrada: las tarjetas de ENTRADAS van al motor, con los píxeles que lleva cada salida de la fuente */
+  const pxEnt = Math.max(...pant.map((p) => Math.max(...p.anchos) * Math.max(...p.altos) * Math.max(1, p.pliega || 1)));
+  const o = { escalador: n > 1 ? 'con' : 'indiferente', conexion: S.conexion, backup: S.backup, entradas: n, tipoEntrada: S.tipo, resEntrada: S.maxSal !== '2K' && n > 1 ? '4K' : '', ent: entLista(), pxEntrada: pxEnt, tbPequeno: una };
   /* v3.5 · la fuente puede ser un ordenador (procesador) o un reproductor con la controladora dentro (sin ordenador): entonces solo reproductores */
   const repro = S.fuenteL === 'repro' && una;
-  let lista = el.calcularElectronicas(st, Object.assign({}, o, repro ? { escalador: 'indiferente', entradas: 1 } : {}), []).filter((x) => repro ? x.reproductor : !x.reproductor);
+  let lista = el.calcularElectronicas(st, Object.assign({}, o, repro ? { escalador: 'indiferente', entradas: 1, ent: null, tbPequeno: false } : {}), []).filter((x) => repro ? x.reproductor : !x.reproductor || x.tbPequeno);
+  r.st = st;
   if (S.marca !== 'todas') lista = lista.filter((x) => x.marca === S.marca);
   /* v3.14 · a 10 bit, fuera los equipos que solo trabajan a 8 bit (BRIAN: elec.bitMax.<MODELO>, según novastar.wiki) */
   if (bits > 8) lista = lista.filter((x) => !(BP('elec.bitMax.' + nzId(x), 0) && BP('elec.bitMax.' + nzId(x), 0) < bits));
-  const menciona = (x) => x.modular || /^MX(2000|6000)/.test(x.key || '') || new RegExp(S.tipo === 'DP' ? '\\bDP\\b' : S.tipo).test(x.resumen || '');
+  /* v3.20 · el motor ya pone delante los que aceptan las entradas pedidas (x.ent = 2) y, entre ellos, el peldaño más pequeño de la escalera */
+  const menciona = (x) => x.ent == null ? (x.modular || /^MX(2000|6000)/.test(x.key || '') || new RegExp(S.tipo === 'DP' ? '\\bDP\\b' : S.tipo).test(x.resumen || '')) : x.ent === 2;
   r.lista = lista; r.rec = repro ? lista[0] || null : lista.find(menciona) || lista[0] || null; r.repro = repro; r.auto = r.rec;
   /* v3.12 · (bloque 1) varias soluciones comparables: al tocar una alternativa pasa a ser la elegida; «Volver a la recomendada» la deshace */
   const elegido = S.procSel && lista.find((x) => (x.key || x.modelo) === S.procSel); if (elegido) r.rec = elegido; else S.procSel = '';
   if (repro) { if (r.faltan) { delete r.faltan; delete r.error; } r.n = 1; r.eq = '';
     if (r.rec) av.push(['info', T('Reproductor: guarda y reproduce los contenidos y lleva la controladora dentro, sin ordenador ni otro procesador.')]);
     else r.error = T('Ningún reproductor de la lista llega a {px} Mpx y {w} px de ancho.', { px: N(px / 1e6, 2), w: N(W) }) + ' ' + T('Con un ordenador como fuente y un procesador, sí.'); }
-  else if (r.rec) { r.lista = [r.rec].concat(lista.filter((x) => x !== r.rec)); if (!menciona(r.rec)) av.push(['', T('La ficha de {m} no nombra entradas {t}: hará falta un adaptador activo o comprobarlo.', { m: r.rec.modelo, t: S.tipo })]); }
+  else if (r.rec) { r.lista = [r.rec].concat(lista.filter((x) => x !== r.rec));
+    if (r.rec.ent != null && r.rec.ent < 2) av.push(['', T('Entradas de {m}: {f}. Compruébalo en la ficha.', { m: r.rec.modelo, f: TM((r.rec.entFalta || []).join(' · ')) })]);
+    else if (!menciona(r.rec)) av.push(['', T('La ficha de {m} no nombra entradas {t}: hará falta un adaptador activo o comprobarlo.', { m: r.rec.modelo, t: S.tipo })]);
+    if (r.rec.tbPequeno) av.push(['info', T('Pantalla pequeña (hasta {p} px): un Taurus con entrada HDMI hace de controladora y escala la imagen del ordenador a toda la pantalla.', { p: N(el.tbMax ? el.tbMax() : 650000) })]);
+    const acc = (r.rec.equipos || []).filter((q) => q.acc && q.cant > 0); if (acc.length) av.push(['info', T('Accesorios de las fuentes: {a}.', { a: acc.map((q) => q.cant + ' × ' + q.ref).join(' · ') })]); }
   if (!r.rec && !repro) r.porque = porQue(st, W, H, n);
   if (!r.error && !r.rec) r.error = n === 1 ? T('Ningún procesador de la lista llega a {px} Mpx y {w} px de ancho con una entrada {t}.', { px: N(px / 1e6, 1), w: N(W), t: S.tipo }) : T('Ningún procesador de la lista llega a {px} Mpx y {w} px de ancho con {m} entradas {t}.', { px: N(px / 1e6, 1), w: N(W), m: n, t: S.tipo });
   /* v1.1 · conversores de fibra CVT10 (10 líneas cada uno) junto a la pantalla: los del despiece del procesador o, si no los trae, los que salen de las líneas */
   if (S.conexion === 'fibra') { const d = r.rec && (r.rec.equipos || []).find((e) => /CVT/i.test(e.ref || '')); r.cvt = d ? { n: d.cant, ref: d.ref } : { n: Math.ceil(lines * r.bk / 10), ref: 'CVT10' }; }
+  if (cab && una) { const pc = S.cabW * S.cabH, cp = Math.max(1, Math.floor(pxPuerto / pc)), cs = cosido(S.nW, S.nH, cp); r.mapa = { cp, cs, pc, px: pxPuerto, pot: potencia(S.nW, S.nH) }; }
   if (!cab) av.push(['info', T('Líneas: mínimo teórico ({p} px por puerto a {hz} Hz). Con el cabinet salen las reales y el corte por columnas.', { p: N(pxPuerto), hz })]);
   if (n > 1 && !repro) av.push(['', T('La fuente tiene que sacar las {n} salidas sincronizadas: NVIDIA Mosaic (gráficas profesionales), Surround en GeForce (salidas iguales: {n} × {e}) o un reproductor que pinte en varias salidas.', { n, e: r.eq || (pant[0].anchos[0] + ' × ' + pant[0].altos[0]) })]);
   if (n > 1 && cab && !repro) av.push(['info', T('Corte por columnas de cabinet: {c}.', { c: pant[0].anchos.join(' + ') + ' px' + (pant[0].rows > 1 ? ' · ' + pant[0].altos.join(' + ') + ' px' : '') })]);
@@ -349,6 +427,7 @@ function porQue(st, W, H, n) {
   const D = (E().ELEC_DEVICES || []).filter((d) => !d.reproductor && (S.marca === 'todas' || d.marca === S.marca));
   return D.map((d) => { const f = []; if (d.capPx && st.totalPix > d.capPx) f.push(T('capacidad {c} Mpx', { c: N(d.capPx / 1e6, 1) })); if (d.maxW && W > d.maxW) f.push(T('ancho máximo {w} px', { w: N(d.maxW) })); if (d.maxH && H > d.maxH) f.push(T('alto máximo {h} px', { h: N(d.maxH) }));
     if (S.conexion === 'directo' && d.rj && st.lines * (S.backup ? 2 : 1) > d.rj) f.push(T('{p} puertos RJ45', { p: d.rj })); if (S.conexion === 'fibra' && !d.opt) f.push(T('sin salida de fibra'));
+    if (E().cubreEnt && !d.chasis) { const c = E().cubreEnt(d, E().pideEnt({ ent: entLista() }, st.totalPix)); if (c.k === 0) f.push(TM(c.falta.join(' · '))); }   /* v3.20 · y la entrada que le falta */
     return { d, f, k: (d.capPx ? st.totalPix / d.capPx : 1) }; }).filter((x) => x.f.length).sort((a, b) => Math.abs(1 - a.k) - Math.abs(1 - b.k)).slice(0, 4);
 }
 /* v3.13 · (bloque 1) la electrónica con fotos: el frontal y la trasera (sus conectores) del equipo, con zoom */
@@ -375,6 +454,8 @@ function resultado(r) {
   const tipo = r.error ? 'mal' : r.sem === 'A' ? 'aviso' : '';
   let h = `<div class="veredicto ${tipo}"><b>${esc(r.faltan ? T('Faltan salidas en la fuente') : r.semTxt)}</b><p>${esc(r.lineaTxt || '')}</p></div>`;
   if (S.dest === 'led') { if (r.rec) h += equipoHTML(r.rec, true, r.rec !== r.auto);
+    /* v3.20 · (bloque 2) la escalera de equipos por píxeles: dónde cae el proyecto y qué peldaño se ha elegido */
+    if (r.rec && !r.repro && !r.rec.reparto && r.st && E().svgEscalera) h += `<p class="alt-t">${esc(T('Escalera de equipos por píxeles'))}</p><div class="escalera-c">${E().svgEscalera(r.st.totalPix, { elegido: r.rec.capPx || 0, nombre: r.rec.modelo, t: T, dec: lang() === 'en' ? '.' : ',', marca: S.marca, colores: { linea: 'var(--linea)', texto: 'var(--txt)', proyecto: 'var(--rojo)', elegido: 'var(--verde-txt)', tb: 'var(--azul)' } })}</div>`;
     if (r.porque && r.porque.length) h += `<p class="alt-t">${esc(T('Por qué no hay solución'))}</p><table class="tabla-v porque"><tr><th>${esc(T('Equipo'))}</th><th>${esc(T('Le falta'))}</th></tr>${r.porque.map((q) => `<tr><td class="m">${esc(q.d.modelo)}</td><td>${esc(q.f.join(' · '))}</td></tr>`).join('')}</table><p class="nota-pq">${esc(T(S.conexion === 'directo' ? 'Prueba con fibra, con menos píxeles por salida o repartiendo la pantalla en varias zonas.' : 'Prueba repartiendo la pantalla en varias zonas o con otra marca.'))}</p>`; if (r.rec && softAplica(r.rec)) h += `<div class="soft-sys" data-soft="${esc(r.rec.key || r.rec.modelo || '')}">${softHTML(r.rec, lang())}</div>`; }
   else if (S.dest === 'proy') { h += eqSimple(r.blend, 1, 'Equipo de blending', true) + eqSimple(r.sel, 1, 'Conmutador', !r.blend) + eqSimple(r.conm || r.dist, 1, 'Conmutador', !r.blend && !r.sel) + tablaTramos(r); }
   else { h += eqSimple(r.disp, r.n, 'Display', true) + eqSimple(r.sel, 1, 'Conmutador') + eqSimple(r.conm || r.dist, 1, 'Conmutador') + tablaTramos(r); }
@@ -411,7 +492,7 @@ function datos() {
   const fuentes = (con) => etq('Fuentes') + `<div class="nums">${num(con ? 'salidas' : 'fuentes', con ? 'Salidas' : 'Fuentes', con ? S.salidas : S.fuentes, '', 1, 1, 16)}${con ? `<select class="sel" data-sel="tipo" aria-label="${esc(T('Tipo de salida'))}">${['DP', 'HDMI', 'SDI', 'NDI'].map((t) => `<option value="${t}"${S.tipo === t ? ' selected' : ''}>${t === 'DP' ? 'DisplayPort' : t}</option>`).join('')}</select>` : ''}</div>`;
   if (S.dest === 'led') {
     const pant = S.cant === 'una'
-      ? togs('cab', [[false, 'Resolución'], [true, 'Cabinets']], S.cab, 'dos') + (S.cab ? `<div class="nums">${num('cabW', 'Cabinet ancho (px)', S.cabW, 'px')}${num('cabH', 'Cabinet alto (px)', S.cabH, 'px')}${num('nW', 'Cabinets en ancho', S.nW, '')}${num('nH', 'Cabinets en alto', S.nH, '')}</div>` : `<div class="nums">${num('resW', 'Ancho (px)', S.resW, 'px')}${num('resH', 'Alto (px)', S.resH, 'px')}</div>`)
+      ? togs('cab', [[false, 'Resolución'], [true, 'Cabinets']], S.cab, 'dos') + (S.cab ? `<div class="nums">${num('cabW', 'Cabinet ancho (px)', S.cabW, 'px')}${num('cabH', 'Cabinet alto (px)', S.cabH, 'px')}${num('nW', 'Cabinets en ancho', S.nW, '')}${num('nH', 'Cabinets en alto', S.nH, '')}</div>${num('cabWatt', 'Consumo máx. por cabinet (W)', S.cabWatt || '', 'W', 10, 0, 3000)}` : `<div class="nums">${num('resW', 'Ancho (px)', S.resW, 'px')}${num('resH', 'Alto (px)', S.resH, 'px')}</div>`)
       : num('n', 'Cuántas', S.n, '', 1, 2, 4) + S.pants.slice(0, S.n).map((p, i) => `<p class="sub-t">${esc(T('Pantalla {n}', { n: i + 1 }))}</p><div class="nums">${num('pw' + i, 'Ancho (px)', p[0], 'px')}${num('ph' + i, 'Alto (px)', p[1], 'px')}</div>`).join('');
     return [{ tit: 'Destino', ic: 'led', html: dest + etq('Refresco') + togs('hz', [[50, '50 Hz'], [60, '60 Hz'], [120, '120 Hz']], S.hz) + (S.dest === 'led' ? etq('Color') + togs('bits', [[8, '8 bit'], [10, '10 bit']], +S.bits || 8, 'dos') : ''), ac: 'var(--verde-txt)' },
       { tit: 'Pantalla', ic: 'regla', html: pant, ac: 'var(--azul)' },
@@ -523,12 +604,15 @@ export default {
   id: 'elec', nom: 'Electrónica de pantalla', corto: 'ELECTRÓNICA', ic: 'led', ejemplo: 'Escríbela: «pantalla LED de 8960 x 1536 con 3 salidas DP por fibra»',
   info: 'Para quien ya tiene la pantalla y las fuentes: procesador LED, reparto de la señal, fibra y backup, o la señal hacia proyectores y displays.',
   calcula, filas, pasos, pregunta, datos, resultado, cifras, pide, reconoce, noEntendido,
-  esquema: (r, o = {}) => ({ tit: 'Esquema de la señal', ic: 'senal', html: S.dest === 'led' ? esqLED(r, !!o.vertical) : esqDistrib(r, !!o.vertical) }),
+  esquema: (r, o = {}) => { const v = S.dest === 'led' && r && r.mapa ? VE : 'senal';
+    return { tit: v === 'rec' ? 'Receptoras por puerto' : v === 'alim' ? 'Líneas de alimentación' : 'Esquema de la señal', ic: v === 'alim' ? 'rayo' : 'senal', extra: vistasLED(r),
+      html: v !== 'senal' ? mapaVista(r, !!o.vertical, v) : S.dest === 'led' ? esqLED(r, !!o.vertical) : esqDistrib(r, !!o.vertical) }; },
   set: (k, v) => { if (k === 'cant' && v === 'varias' && S.dest === 'led') S.cab = false; pon(k, v); },
   num: (k, v) => pon(k, v),
   pm: (k, d) => { const m = /^p([wh])(\d)$/.exec(k), cur = m ? S.pants[+m[2]][m[1] === 'w' ? 0 : 1] : +S[k]; pon(k, cur + d * (['dist'].includes(k) ? 5 : 1)); },
   accion: (a) => { if (a === 'reset') S = Object.assign({}, DEF, { dest: S.dest });
     else if (/^cn:/.test(a)) { const [, id, d] = a.split(':'); if (+d) cambiaEnt(id, +d); guardaS(); }
-    else if (/^proc:/.test(a)) { S.procSel = a.slice(5); guardaS(); } },
+    else if (/^proc:/.test(a)) { S.procSel = a.slice(5); guardaS(); }
+    else if (/^ve:/.test(a)) VE = a.slice(3); },
   reset: () => { S = Object.assign({}, DEF); },
 };

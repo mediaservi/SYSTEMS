@@ -403,3 +403,8 @@ svg a.prod:hover text { fill: var(--azul); }
 :root:not(.ss-apila) #cuerpo.rejilla .cns .cn { flex-basis: calc(var(--u) * 66); padding: calc(var(--u) * 3) calc(var(--u) * 2) calc(var(--u) * 2); gap: calc(var(--u) * 1); }
 :root:not(.ss-apila) #cuerpo.rejilla .cns .cn svg { width: calc(var(--u) * 26); height: calc(var(--u) * 16); }
 :root:not(.ss-apila) #cuerpo.rejilla .cns:has(.cn:nth-child(5)) .cn-g { display: none; }
+/* v3.20 · escalera de equipos por píxeles (RESULTADO) y mapas de receptoras y alimentación: en pantallas apiladas, a lo ancho y con su alto natural, para que la letra no baje de 11 px */
+.escalera-c { flex: none; margin: calc(var(--u) * 2) 0 calc(var(--u) * 6); }
+.escalera-c > svg { display: block; width: 100%; height: auto; max-height: calc(var(--u) * 150); }
+html.ss-apila .lienzo-s:has(> svg.mapa-led), html.ss-apila .ss-lienzo:has(> svg.mapa-led) { height: auto; min-height: 0; }
+html.ss-apila .lienzo-s > svg.mapa-led, html.ss-apila .ss-lienzo > svg.mapa-led { position: static; inset: auto; display: block; width: 100%; height: auto; margin: 0 auto; max-width: 560px; }
