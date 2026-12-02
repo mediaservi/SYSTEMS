@@ -2,7 +2,7 @@
 
 **SYSTEMS** es el apartado de [AVHUB](https://avhub.mediaservi.com) (mediaservi.com) que ayuda a técnicos e ingenieros a dar con la configuración correcta de cualquier proyecto: audio, vídeo, conectividad o videoconferencia.
 
-**Versión actual: v3.22** · Dirección definitiva: https://systems.mediaservi.com
+**Versión actual: v3.23** · Dirección definitiva: https://systems.mediaservi.com
 
 
 ## Icono
@@ -52,7 +52,10 @@ HTML, CSS y JavaScript sin dependencias externas. `index.html` carga la casa (`v
 - `beta`: última entrega en pruebas.
 - `beta-anterior`: la beta previa.
 
-## Cambios de la versión actual (v3.22)
+## Cambios de la versión actual (v3.23)
+- **3D y HDR en la electrónica LED** (PRO › Destino): **3D** en la fila de refresco (dos imágenes por cuadro: cada puerto carga la mitad de píxeles, BRIAN `elec.factor3D`) y **HDR** en la fila de color (va siempre a 10 bit). La petición escrita también los entiende («3D», «HDR»). Mismo criterio que SCREENS.
+
+## Cambios de la v3.22
 - **Esquema de la señal legible en el móvil:** en vertical y en apaisado, el esquema se dibuja a su tamaño natural (letra de 11 px o más) en lugar de encogerse dentro de la caja; se recorre desplazando la página.
 
 ## Cambios de la v3.21

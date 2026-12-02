@@ -2,7 +2,7 @@
 // LED: procesador, líneas, reparto de la señal, fibra con sus conversores CVT10 y backup (motor común de SCREENS, comun/electronica.js).
 // PROYECCIÓN y DISPLAYS: conmutador (selector, distribuidor o matriz), blending, videowall y el cable o extensor de cada tramo.
 // Solo con las marcas de las listas del panel. GPL-3.0 · mediaservi.com
-import { T, TM, N, esc, textos, lee, guarda, togs, num, etq, lang, formato } from './util.js';
+import { T, TM, N, esc, textos, lee, guarda, togs, tog, num, etq, lang, formato } from './util.js';
 import { equipos, esInterno, P as BP } from './listas.js';
 import { tramo, conmutador, RES } from './conectividad.js';
 import { TR_ELEC } from './tr-electronica.js';
@@ -26,7 +26,9 @@ textos({
   'Fibra: un conversor de fibra en cada extremo (300 m en multimodo, 10 km en monomodo).': ['Fibre: a fibre converter at each end (300 m multimode, 10 km single-mode).', 'Fibra: un convertidor de fibra a cada extrem (300 m en multimode, 10 km en monomode).'],
   'USB: el contenido se reproduce desde un reproductor con controladora o un procesador con puerto USB.': ['USB: the content plays from a player with a built-in controller or a processor with a USB port.', 'USB: el contingut es reprodueix des d\'un reproductor amb controladora o un processador amb port USB.'],
   'HDMI 2.1 y DP 1.4 (8K) necesitan un procesador con su tarjeta de entrada: serie H o MX.': ['HDMI 2.1 and DP 1.4 (8K) need a processor with its input card: H or MX series.', 'HDMI 2.1 i DP 1.4 (8K) necessiten un processador amb la seva targeta d\'entrada: sèrie H o MX.'],
-  'Color': ['Colour', 'Color'], '8 bit': ['8 bit', '8 bit'], '10 bit': ['10 bit', '10 bit'],
+  'Color': ['Colour', 'Color'], '8 bit': ['8 bit', '8 bit'], '10 bit': ['10 bit', '10 bit'], 'Imagen': ['Image', 'Imatge'], '3D': ['3D', '3D'], 'HDR': ['HDR', 'HDR'],
+  'Con 3D cada puerto carga la mitad de píxeles ({p} px): dos imágenes por cuadro.': ['With 3D each port carries half the pixels ({p} px): two images per frame.', 'Amb 3D cada port carrega la meitat de píxels ({p} px): dues imatges per quadre.'],
+  'HDR va siempre a 10 bit.': ['HDR always runs at 10 bit.', 'L\'HDR va sempre a 10 bit.'],
   'A 10 bit cada puerto carga menos píxeles (unos {p} a {hz} Hz) y quedan fuera los equipos que solo trabajan a 8 bit.': ['At 10 bit each port carries fewer pixels (about {p} at {hz} Hz) and units that only work at 8 bit are left out.', 'A 10 bit cada port carrega menys píxels (uns {p} a {hz} Hz) i queden fora els equips que només treballen a 8 bit.'],
   'Fuente': ['Source', 'Font'], 'Un reproductor con controladora': ['A player with built-in controller', 'Un reproductor amb controladora'], 'Guarda los contenidos, sin ordenador': ['Stores the content, no computer', 'Desa els continguts, sense ordinador'], 'Ordenador': ['Computer', 'Ordinador'], 'Reproductor': ['Player', 'Reproductor'], 'Contenidos': ['Content', 'Continguts'],
   'Reproductor: guarda y reproduce los contenidos y lleva la controladora dentro, sin ordenador ni otro procesador.': ['Player: it stores and plays the content and has the controller built in, with no computer or other processor.', 'Reproductor: desa i reprodueix els continguts i porta la controladora a dins, sense ordinador ni cap altre processador.'],
@@ -86,7 +88,7 @@ textos({
 });
 
 /* ---------- estado ---------- */
-const DEF = { procSel: '', fuenteL: 'pc', dest: 'led', cant: 'una', n: 2, pants: [[1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080]], cab: false, resW: 1920, resH: 1080, cabW: 640, cabH: 384, nW: 3, nH: 3, cabWatt: 0, hz: 60, salidas: 1, tipo: 'HDMI', maxSal: '4K', conexion: 'directo', backup: false, marca: 'todas',
+const DEF = { procSel: '', fuenteL: 'pc', dest: 'led', cant: 'una', n: 2, pants: [[1920, 1080], [1920, 1080], [1920, 1080], [1920, 1080]], cab: false, resW: 1920, resH: 1080, cabW: 640, cabH: 384, nW: 3, nH: 3, cabWatt: 0, hz: 60, v3d: false, hdr: false, salidas: 1, tipo: 'HDMI', maxSal: '4K', conexion: 'directo', backup: false, marca: 'todas',
   nproy: 2, modoP: 'espejo', resP: '4k', dist: 10, fuentes: 1, ndisp: 2, modoD: 'espejo', vwC: 2, vwF: 2, pulg: 55, uso: 'pared', horas: '24/7', marcaD: 'todas' };
 let S = Object.assign({}, DEF, (lee('systems_elec2') || {}));
 const guardaS = () => guarda('systems_elec2', S);
@@ -215,7 +217,8 @@ function ajustaEquipos(el) {
   (el.ELEC_DEVICES || []).forEach((d) => { const k = 'elec.equipo.' + nzId(d), w = BP(k + '.maxW', 0), h = BP(k + '.maxH', 0); if (w) d.maxW = w; if (h) d.maxH = h; });
 }
 function calcLED() {
-  const el = E(), av = [], hz = S.hz || 60, bits = +S.bits === 10 ? 10 : 8, fBit = bits === 10 ? BP('elec.factor10bit', 0.75) : 1, pxPuerto = Math.round(el.ELEC_PX_PUERTO * 60 / hz * fBit);
+  /* v3.23 · 3D (dos imágenes por cuadro: cada puerto carga la mitad, BRIAN elec.factor3D) y HDR (siempre a 10 bit), como en SCREENS */
+  const el = E(), av = [], hz = S.hz || 60, bits = S.hdr || +S.bits === 10 ? 10 : 8, fBit = bits === 10 ? BP('elec.factor10bit', 0.75) : 1, f3d = S.v3d ? BP('elec.factor3D', 0.5) : 1, pxPuerto = Math.round(el.ELEC_PX_PUERTO * 60 / hz * fBit * f3d);
   ajustaEquipos(el);
   const una = S.cant === 'una', cab = una && S.cab;
   const P = una ? [[cab ? S.cabW * S.nW : S.resW, cab ? S.cabH * S.nH : S.resH]] : S.pants.slice(0, S.n);
@@ -225,10 +228,10 @@ function calcLED() {
   const W = Math.max(...pant.map((p) => p.W)), H = Math.max(...pant.map((p) => p.H)), { mw, nom: genNom } = genSal();
   const r = { pant, px, lines, n, W, H, hz, pxPuerto, av, bk: S.backup ? 2 : 1, eq: pant.length === 1 ? Math.ceil(W / pant[0].cols) + ' × ' + Math.ceil(H / pant[0].rows) : '' };
   if (n > S.salidas) { r.faltan = true; r.error = T('Hacen falta {m} salidas {r} y la fuente tiene {n}.', { n: S.salidas, m: n, r: genNom }); }
-  const st = { lines, totalPix: Math.round(px * hz / 60 / fBit), resW: W, resH: H };
+  const st = { lines, totalPix: Math.round(px * hz / 60 / fBit / f3d), resW: W, resH: H };
   /* v3.20 · (bloque 2) filtro por entrada: las tarjetas de ENTRADAS van al motor, con los píxeles que lleva cada salida de la fuente */
   const pxEnt = Math.max(...pant.map((p) => Math.max(...p.anchos) * Math.max(...p.altos) * Math.max(1, p.pliega || 1)));
-  const o = { escalador: n > 1 ? 'con' : 'indiferente', conexion: S.conexion, backup: S.backup, entradas: n, tipoEntrada: S.tipo, resEntrada: S.maxSal !== '2K' && n > 1 ? '4K' : '', ent: entLista(), pxEntrada: pxEnt, tbPequeno: una };
+  const o = { escalador: n > 1 ? 'con' : 'indiferente', conexion: S.conexion, backup: S.backup, entradas: n, tipoEntrada: S.tipo, resEntrada: S.maxSal !== '2K' && n > 1 ? '4K' : '', ent: entLista(), pxEntrada: pxEnt * (S.v3d ? 2 : 1), tbPequeno: una };
   /* v3.5 · la fuente puede ser un ordenador (procesador) o un reproductor con la controladora dentro (sin ordenador): entonces solo reproductores */
   const repro = S.fuenteL === 'repro' && una;
   let lista = el.calcularElectronicas(st, Object.assign({}, o, repro ? { escalador: 'indiferente', entradas: 1, ent: null, tbPequeno: false } : {}), []).filter((x) => repro ? x.reproductor : !x.reproductor || x.tbPequeno);
@@ -264,6 +267,8 @@ function calcLED() {
   if (S.conexion === 'directo') av.push(['info', T('Cable de red Cat6 de hasta 100 m por línea; si el rack está más lejos, fibra.')]);
   if (S.backup) av.push(['info', T('Backup 1:1: cada línea lleva su retorno en bucle, así que se doblan los puertos.')]);
   if (hz > 60) av.push(['info', T('Con {hz} Hz cada puerto carga menos píxeles ({p} px).', { hz, p: N(pxPuerto) })]);
+  if (S.v3d) av.push(['info', T('Con 3D cada puerto carga la mitad de píxeles ({p} px): dos imágenes por cuadro.', { p: N(pxPuerto) })]);
+  if (S.hdr) av.push(['info', T('HDR va siempre a 10 bit.')]);
   r.sem = r.error ? 'R' : av.some((a) => !a[0]) ? 'A' : 'V';
   return r;
 }
@@ -494,7 +499,7 @@ function datos() {
     const pant = S.cant === 'una'
       ? togs('cab', [[false, 'Resolución'], [true, 'Cabinets']], S.cab, 'dos') + (S.cab ? `<div class="nums">${num('cabW', 'Cabinet ancho (px)', S.cabW, 'px')}${num('cabH', 'Cabinet alto (px)', S.cabH, 'px')}${num('nW', 'Cabinets en ancho', S.nW, '')}${num('nH', 'Cabinets en alto', S.nH, '')}</div>${num('cabWatt', 'Consumo máx. por cabinet (W)', S.cabWatt || '', 'W', 10, 0, 3000)}` : `<div class="nums">${num('resW', 'Ancho (px)', S.resW, 'px')}${num('resH', 'Alto (px)', S.resH, 'px')}</div>`)
       : num('n', 'Cuántas', S.n, '', 1, 2, 4) + S.pants.slice(0, S.n).map((p, i) => `<p class="sub-t">${esc(T('Pantalla {n}', { n: i + 1 }))}</p><div class="nums">${num('pw' + i, 'Ancho (px)', p[0], 'px')}${num('ph' + i, 'Alto (px)', p[1], 'px')}</div>`).join('');
-    return [{ tit: 'Destino', ic: 'led', html: dest + etq('Refresco') + togs('hz', [[50, '50 Hz'], [60, '60 Hz'], [120, '120 Hz']], S.hz) + (S.dest === 'led' ? etq('Color') + togs('bits', [[8, '8 bit'], [10, '10 bit']], +S.bits || 8, 'dos') : ''), ac: 'var(--verde-txt)' },
+    return [{ tit: 'Destino', ic: 'led', html: dest + etq('Refresco') + `<div class="fila" style="display:grid;grid-template-columns:repeat(${S.dest === 'led' ? 4 : 3},minmax(0,1fr))">${[[50, '50 Hz'], [60, '60 Hz'], [120, '120 Hz']].map((o) => tog(+S.hz === o[0], 'data-set="hz" data-v="' + o[0] + '"', esc(T(o[1])))).join('')}${S.dest === 'led' ? tog(S.v3d, 'data-set="v3d" data-v="' + !S.v3d + '" title="' + esc(T('Con 3D cada puerto carga la mitad de píxeles ({p} px): dos imágenes por cuadro.', { p: '' })).replace(/\s*\(\s*px\)/, '') + '"', esc(T('3D'))) : ''}</div>` + (S.dest === 'led' ? etq('Color') + `<div class="fila" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">${[[8, '8 bit'], [10, '10 bit']].map((o) => tog((S.hdr ? 10 : +S.bits || 8) === o[0], 'data-set="bits" data-v="' + o[0] + '"', esc(T(o[1])))).join('')}${tog(S.hdr, 'data-set="hdr" data-v="' + !S.hdr + '" title="' + esc(T('HDR va siempre a 10 bit.')) + '"', esc(T('HDR')))}</div>` : ''), ac: 'var(--verde-txt)' },
       { tit: 'Pantalla', ic: 'regla', html: pant, ac: 'var(--azul)' },
       { tit: 'Fuentes', ic: 'media', html: (S.cant === 'una' ? togs('fuenteL', [['pc', 'Ordenador'], ['repro', 'Reproductor']], S.fuenteL, 'dos') : '') + (S.cant === 'una' && S.fuenteL === 'repro' ? '' : etq('Entradas') + entCtl()), ac: 'var(--violeta)' },
       { tit: 'Instalación', ic: 'red', html: togs('conexion', [['directo', 'Cable de red'], ['fibra', 'Fibra']], S.conexion, 'dos') + togs('backup', [[false, 'Sin backup'], [true, 'Backup 1:1']], S.backup, 'dos') + etq('Marca') + togs('marca', [['todas', 'Todas'], ['NOVASTAR', 'NOVASTAR'], ['COEX', 'COEX']], S.marca) + `<div class="pie-b"><button type="button" data-acc="reset">${esc(T('RESTABLECER'))}</button></div>`, ac: 'var(--ambar)' }];
@@ -563,8 +568,8 @@ function pide(t) {
   const s = t.toLowerCase().replace(/,/g, '.'); let ok = false;
   /* v3.8 · (auditoría LED, bloque 0, error 2) cada petición parte de cero: 60 Hz, sin backup, cable de red, una salida HDMI 4K60 y ordenador,
      salvo lo que diga el texto */
-  Object.assign(S, { hz: 60, bits: 8, backup: false, conexion: 'directo', salidas: 1, tipo: 'HDMI', maxSal: '4K', fuenteL: 'pc', marca: 'todas', procSel: '', ent: '' });
-  if (/10\s*-?bit|10\s*bits/.test(s)) S.bits = 10; NOENT = [];
+  Object.assign(S, { hz: 60, bits: 8, v3d: false, hdr: false, backup: false, conexion: 'directo', salidas: 1, tipo: 'HDMI', maxSal: '4K', fuenteL: 'pc', marca: 'todas', procSel: '', ent: '' });
+  if (/10\s*-?bit|10\s*bits/.test(s)) S.bits = 10; if (/\b3d\b|estereosc|stereosc/.test(s)) S.v3d = true; if (/\bhdr\b/.test(s)) S.hdr = true; NOENT = [];
   /* «pantalla LED» se queda en LED aunque diga DisplayPort (antes «display» de «displayport» lo mandaba a DISPLAYS) */
   if (/\bled\b|cabinet|procesador led|led processor/.test(s)) { S.dest = 'led'; ok = true; }
   else if (/proyector|projector|proyecci|blending/.test(s)) { S.dest = 'proy'; ok = true; } else if (/monitor|\bdisplays?\b|samsung|\blg\b|clever|videowall|video wall/.test(s)) { S.dest = 'disp'; ok = true; } else if (/pantalla|screen|nsign|procesador/.test(s)) { S.dest = 'led'; ok = true; }
