@@ -2,7 +2,7 @@
 
 **SYSTEMS** es el apartado de [AVHUB](https://avhub.mediaservi.com) (mediaservi.com) que ayuda a técnicos e ingenieros a dar con la configuración correcta de cualquier proyecto: audio, vídeo, conectividad o videoconferencia.
 
-**Versión actual: v3.18** · Dirección definitiva: https://systems.mediaservi.com
+**Versión actual: v3.19** · Dirección definitiva: https://systems.mediaservi.com
 
 
 ## Icono
@@ -52,7 +52,12 @@ HTML, CSS y JavaScript sin dependencias externas. `index.html` carga la casa (`v
 - `beta`: última entrega en pruebas.
 - `beta-anterior`: la beta previa.
 
-## Cambios de la versión actual (v3.18)
+## Cambios de la versión actual (v3.19)
+- **Contador de visitas anónimo y sin cookies**, el mismo de la portada de AVHUB: al abrir SYSTEMS en su dirección publicada manda al panel solo el sitio, la página, las etiquetas utm del enlace y el dominio de procedencia. Sin cookies, sin identificadores, sin guardar nada en el navegador; respeta «Do Not Track» y «Global Privacy Control»; no cuenta en beta, en local ni dentro de un marco. Va en `credito.js`, común a todas las apps.
+- **Aviso legal y PRIVACY.md al día:** ya no dicen «sin analítica», sino que solo se cuentan las visitas de forma anónima (es/en/ca).
+- Caché nueva `systems-v47`.
+
+## Cambios de la v3.18
 - **Pantallas LED enormes repartidas en varios procesadores** (motor común con SCREENS): si ningún equipo solo cubre la pantalla, se reparte en zonas (columnas, o columnas y filas si es muy alta) y cada zona puede llevar también un procesador modular de la serie H. Hasta 8 equipos (parámetro de BRIAN `elec.reparto.maxEquipos`).
 
 ## Cambios de la v3.17
