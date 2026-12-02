@@ -2,7 +2,7 @@
 
 **SYSTEMS** es el apartado de [AVHUB](https://avhub.mediaservi.com) (mediaservi.com) que ayuda a técnicos e ingenieros a dar con la configuración correcta de cualquier proyecto: audio, vídeo, conectividad o videoconferencia.
 
-**Versión actual: v3.19** · Dirección definitiva: https://systems.mediaservi.com
+**Versión actual: v3.20** · Dirección definitiva: https://systems.mediaservi.com
 
 
 ## Icono
