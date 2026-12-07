@@ -1,0 +1,80 @@
+# SYSTEMS · historial de cambios
+
+Versiones anteriores a la actual (la actual está en el README).
+
+## v3.38
+- Lista de material en hoja de cálculo (CSV o XLSX) desde la cabecera: marca, modelo, referencia, cantidad, descripción, módulo y enlace a la ficha, sin precios.
+- RESULTADO y PDF dicen de dónde sale la lista de equipos y de cuándo es (en vivo, copia guardada o de fábrica).
+- En el móvil vertical de 390 a 419 px, los iconos de la cabecera pasan a 27 px para que quepan los botones nuevos.
+
+## v3.37
+- SONIDO: tabla de retardos con la distancia, el tiempo geométrico, el tiempo con Haas y las muestras a 48 y 96 kHz (también en el PDF).
+- El margen de Haas (10 ms de fábrica) se cambia en la propia tabla; RESTABLECER lo devuelve al de fábrica.
+
+## v3.36
+- SEÑAL: tabla «Cadena HDCP» con la versión que da la lista de cada conmutador y extensor, y aviso si alguno se queda corto (4K pide HDCP 2.2).
+- Aviso fijo en los tramos HDBaseT: cable directo, sin empalmes ni rosetas pasantes, en Cat6A rígido.
+- Aviso para fuentes USB-C: vídeo por el puerto y adaptador con HDCP.
+
+## v3.35
+- SEÑAL: croma (4:4:4, 4:2:2, 4:2:0) y profundidad de color (8, 10, 12 bit), con los Gbps reales del formato.
+- Cada tramo dice qué parte de su capacidad usa («usa el 99 % de 18 Gbps»), en la tabla, el esquema y el PDF.
+- Aviso cuando HDBaseT no puede llevar el formato sin compresión (propone 4:2:0 o fibra) y cuando 8K pide más de 48 Gbps.
+
+## v3.34
+- SONIDO: nueva tabla «Carga de las etapas» en RESULTADO y en el PDF, con los ohmios por canal o la suma de tomas en 100 V.
+- Aviso si una etapa pasa del 80 % de su potencia en 100 V o baja de 4 Ω por canal (límites ajustables).
+
+## v3.33
+- Botón «Copiar enlace» en la cabecera: el enlace abre el mismo cálculo en cualquier dispositivo, sin cuenta.
+- Al abrir un enlace, los valores se comprueban uno a uno y los que no valen quedan como de fábrica.
+
+## v3.32
+- El resultado cabe entero en escritorio y TV: una línea por equipo y un botón «+N» que abre el despiece completo.
+- El PDF y la vista 3D también funcionan sin conexión desde la primera visita.
+- El idioma de SYSTEMS se guarda aparte del de las demás apps.
+
+## v3.31
+- Vistas FRONTAL y LATERAL de DISPLAYS sin texto por debajo de 11 px, también en el móvil tumbado.
+
+## v3.30
+- Simulación a escala en PRO sin texto por debajo de 11 px en ningún formato.
+
+## v3.29
+- La simulación de DISPLAYS ya no tapa el dibujo; títulos de esquema enteros y móviles estrechos legibles.
+
+## v3.28
+- SIMPLE se lee bien en portátiles, tablet y móvil: ningún texto por debajo de 11 px.
+
+## v3.27
+- Factor de potencia por defecto 0,8 en el cálculo de kVA; PRO más compacto en portátiles.
+
+## v3.26
+- Correcciones de cálculo (kVA en monofásico, retardos, SPL a menos de 1 m) y letra legible en tablet horizontal.
+
+## v3.25
+- Pie de la app en el idioma de la interfaz.
+
+## v3.24
+- CÁMARAS calcula el zoom con la cámara elegida.
+
+## v3.23
+- 3D y HDR en la electrónica LED.
+
+## v3.20 a v3.22
+- Vista de receptoras por puerto con cabinets, escalera de equipos por píxeles y esquema de señal legible en el móvil; entradas de los procesadores según la ficha del fabricante.
+
+## v3.10 a v3.19
+- Pantallas LED muy grandes repartidas en varios procesadores, conectores de entrada y salida como tarjetas, fotos de la electrónica, formato estándar en las proporciones, nuevos iconos y contador de visitas anónimo sin cookies.
+
+## v3.0 a v3.9
+- Simulación a escala que llena su caja, accesos directos a cada módulo, aplicaciones de los reproductores LED, pantallas de proyección reales, ficha de producto en las cifras y VIDEOCONF. para salas de presentaciones.
+
+## v2.0 a v2.9
+- Módulos SONORIZACIÓN, CÁMARAS y CONTROL; simulación a escala y 3D de la sala; vistas técnicas; ficha de producto; petición escrita más completa; parámetros de cálculo ajustables.
+
+## v1.0 a v1.9
+- Consola común con ELECTRÓNICA LED, DISPLAYS, SEÑAL y VIDEOCONFERENCIA; PDF del proyecto; listas de equipos de audio; móvil vertical más limpio; app instalable.
+
+## v0.1 a v0.16
+- Primeras versiones: los 26 calculadores de audio y escenario en una sola pantalla.
