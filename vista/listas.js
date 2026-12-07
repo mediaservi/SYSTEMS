@@ -60,7 +60,7 @@ export async function cargar(alLlegar) {
       const j = await r.json(); if (!j || !j.params) throw new Error('sin params');
       BRIAN = j; try { localStorage.setItem('sc_brian1', JSON.stringify(j)); } catch (e) {} fijaElec();
       if (alLlegar) alLlegar();
-    } catch (e) { console.warn('[SYSTEMS] BRIAN sin respuesta del panel: reglas de la copia guardada o de fábrica', e && (e.name + ' ' + e.message)); BRIAN_FALLO = true; if (!BRIAN && alLlegar) alLlegar(); }
+    } catch (e) { console.warn('[SYSTEMS] parámetros sin respuesta: se usan los guardados o los de fábrica', e && (e.name + ' ' + e.message)); BRIAN_FALLO = true; if (!BRIAN && alLlegar) alLlegar(); }
   })();
   try {
     const r = await fetch(ADMIN_URL + '?accion=equipos', { cache: 'no-store', signal: LIMITE() }); if (!r.ok) return brian;

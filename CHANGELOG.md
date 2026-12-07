@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.39
+- AUDIO › Acústica: calculador nuevo «Ganancia antes de la realimentación (PAG / NAG)» con las distancias boca–micrófono, micrófono–altavoz, altavoz–oyente y boca–oyente, y los micrófonos abiertos.
+- Da el margen de ganancia, la distancia máxima del micrófono a la boca y cuántos micrófonos pueden estar abiertos a la vez, con su gráfica.
+- También se pide por escrito («PAG NAG», «acople», «realimentación»).
+
 ## v3.38
 - Lista de material en hoja de cálculo (CSV o XLSX) desde la cabecera: marca, modelo, referencia, cantidad, descripción, módulo y enlace a la ficha, sin precios.
 - RESULTADO y PDF dicen de dónde sale la lista de equipos y de cuándo es (en vivo, copia guardada o de fábrica).

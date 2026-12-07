@@ -60,7 +60,7 @@ textos({
   'Petición pegada: pulsa CALCULAR.': ['Request pasted: press CALCULATE.', 'Petició enganxada: prem CALCULAR.'],
   'Este navegador no deja pegar con el botón: usa Ctrl+V en la casilla.': ['This browser does not allow pasting with the button: use Ctrl+V in the box.', 'Aquest navegador no deixa enganxar amb el botó: fes servir Ctrl+V a la casella.'],
   'Nuevo cálculo: todo vuelve a como al empezar.': ['New calculation: everything is back to how it started.', 'Nou càlcul: tot torna a com en començar.'], 'DESHACER': ['UNDO', 'DESFER'], 'Recuperado lo de antes.': ['Previous work restored.', 'Recuperat el d\'abans.'],
-  'Reglas de cálculo de fábrica: no se ha podido leer BRIAN.': ['Factory calculation rules: BRIAN could not be read.', 'Regles de càlcul de fàbrica: no s\'ha pogut llegir BRIAN.'],
+  'No se han podido cargar los parámetros de cálculo; se usan los de fábrica.': ['The calculation parameters could not be loaded; factory values are used.', 'No s\'han pogut carregar els paràmetres de càlcul; s\'usen els de fàbrica.'],
   '+1 equipo · ver el despiece entero': ['+1 item · see the full parts list', '+1 equip · veure el desglossament sencer'],
   '+{n} equipos · ver el despiece entero': ['+{n} items · see the full parts list', '+{n} equips · veure el desglossament sencer'],
   '+{n} más · ver el resultado entero': ['+{n} more · see the full result', '+{n} més · veure el resultat sencer'],
@@ -153,7 +153,7 @@ function textoLista() { const i = infoLista(), l = idioma(), f = i.fecha ? new D
 const MQ = matchMedia('(orientation: portrait), (max-width: 1199px), (max-height: 560px)');   /* v3.26 · tableta hasta 1199 px */
 function pinta() {
   const m = M(); R = m.calcula(); RES_HTML = '';
-  if (brianDeFabrica() && R && Array.isArray(R.av)) R.av.push(['info', T('Reglas de cálculo de fábrica: no se ha podido leer BRIAN.')]);   /* v3.26 · M-8 */
+  if (brianDeFabrica() && R && Array.isArray(R.av)) R.av.push(['info', T('No se han podido cargar los parámetros de cálculo; se usan los de fábrica.')]);   /* v3.26 · M-8 */
   if (R && Array.isArray(R.av)) R.av.push(['info', textoLista()]);   /* v3.38 · de dónde sale la lista de equipos y de cuándo es */
   document.documentElement.classList.toggle('sc-simple', G.vista === 'simple');
   document.documentElement.classList.toggle('ss-apila', MQ.matches);

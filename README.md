@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.39 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.40 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,10 +14,8 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.39)
-- AUDIO › Acústica: calculador nuevo «Ganancia antes de la realimentación (PAG / NAG)» con las distancias boca–micrófono, micrófono–altavoz, altavoz–oyente y boca–oyente, y los micrófonos abiertos.
-- Da el margen de ganancia, la distancia máxima del micrófono a la boca y cuántos micrófonos pueden estar abiertos a la vez, con su gráfica.
-- También se pide por escrito («PAG NAG», «acople», «realimentación»).
+## Cambios de la versión actual (v3.40)
+- El aviso de parámetros sin cargar ya no muestra nombres internos: «No se han podido cargar los parámetros de cálculo; se usan los de fábrica».
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
