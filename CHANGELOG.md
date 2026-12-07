@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.40
+- El aviso de parámetros sin cargar ya no muestra nombres internos: «No se han podido cargar los parámetros de cálculo; se usan los de fábrica».
+
 ## v3.39
 - AUDIO › Acústica: calculador nuevo «Ganancia antes de la realimentación (PAG / NAG)» con las distancias boca–micrófono, micrófono–altavoz, altavoz–oyente y boca–oyente, y los micrófonos abiertos.
 - Da el margen de ganancia, la distancia máxima del micrófono a la boca y cuántos micrófonos pueden estar abiertos a la vez, con su gráfica.

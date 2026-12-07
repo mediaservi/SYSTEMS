@@ -580,3 +580,6 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
   .sim-caja > .simctl { --u: calc(100vw / 430); }   /* los mandos de la simulación (miniaturas, sin más texto que «VÍDEO» a 11 px) siguen a escala del ancho y caben */   /* sin el círculo del icono, el título de la cifra («ALTAVOCES», «COMANDAMENTS») cabe a 11 px */
 }
 .ss-cd b i { font-size: max(11px, .5em); }   /* v3.29 · la unidad de las cifras («dB SPL», «Mpx») tampoco baja de 11 px cuando la cifra se encoge */
+/* v3.41 · escritorio y portátil: la columna de los botones de la cabecera mide al menos lo que ocupan, así los logos de la familia no se montan sobre el botón «i» */
+@media (min-width: 1200px) { :root:is(.sc-simple, :not(.sc-simple)) .f-h1 { grid-template-columns: 400fr 1120fr minmax(max-content, 400fr); } }
+@media (min-width: 1200px) and (min-height: 561px) and (max-height: 900px) { :root:is(.sc-simple, :not(.sc-simple)) .f-h1 { grid-template-columns: 380fr 620fr minmax(max-content, 280fr); } }

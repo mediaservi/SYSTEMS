@@ -632,3 +632,9 @@ table.mat a { color: inherit; text-decoration: underline; text-underline-offset:
 @media (min-width: 390px) and (max-width: 419px) and (orientation: portrait) { .f-h1 > [data-blk="H1R"] { gap: 2px !important; } .f-h1 .h1r .ic-bt.g { width: 27px !important; height: 27px !important; } }
 @media (max-width: 359px) and (orientation: portrait) { .f-h1 .h1r [data-nuevo] { display: none !important; } }
 @media (max-width: 359px) and (orientation: portrait) { .f-hm > [data-blk="HM1"] .tog { font-size: 9px !important; padding: 0 2px !important; } .f-hm > [data-blk="HM1"], .f-hm > [data-blk="HM1"] .fila.grupo { gap: 3px !important; } }   /* el isotipo ya empieza un cálculo nuevo */
+/* v3.41 · los logos de la familia encogen dentro de su hueco y no se montan sobre los botones de la derecha (portátil, tablet y móvil tumbado) */
+.fam { overflow: hidden; } .fam a { flex: 0 1 auto; min-width: 0; } .fam img { max-width: 100%; object-fit: contain; }
+@media (max-width: 1199px), (max-height: 520px) { .fam { gap: calc(var(--u) * 8); } }
+/* v3.41 · móvil vertical estrecho (hasta 419 px): los 7 botones de la cabecera caben en su hueco y el botón «i» ya no tapa el interruptor SIMPLE / PRO */
+@media (max-width: 419px) and (orientation: portrait) { .f-h1 { gap: 4px !important; } .f-h1 .ss-bur { padding: 0 7px; } .f-h1 > [data-blk="H1R"] { gap: 1px !important; } .f-h1 .h1r .ic-bt.g { width: 26px !important; height: 26px !important; } }
+@media (max-width: 389px) and (orientation: portrait) { .f-h1 .h1r .ic-bt.g { width: 25px !important; height: 25px !important; } }
