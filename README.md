@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.41 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.42 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,9 +14,9 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.41)
-- Cabecera: el logo de MSGAME ya no se monta sobre el botón «i» en portátil, tablet y móvil tumbado; los logos de la familia se ajustan a su hueco.
-- Móvil vertical estrecho: el botón «i» ya no tapa el interruptor SIMPLE / PRO.
+## Cambios de la versión actual (v3.42)
+- El botón de avisar de un fallo manda un número al azar de un solo uso (`v`), que cambia en cada visita y no se guarda, para que los topes contra abusos del servidor no frenen a los demás usuarios.
+- El contador de visitas manda ese mismo número de un solo uso.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

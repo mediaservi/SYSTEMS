@@ -2,6 +2,10 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.41
+- Cabecera: el logo de MSGAME ya no se monta sobre el botón «i» en portátil, tablet y móvil tumbado; los logos de la familia se ajustan a su hueco.
+- Móvil vertical estrecho: el botón «i» ya no tapa el interruptor SIMPLE / PRO.
+
 ## v3.40
 - El aviso de parámetros sin cargar ya no muestra nombres internos: «No se han podido cargar los parámetros de cálculo; se usan los de fábrica».
 
