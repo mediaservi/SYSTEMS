@@ -23,7 +23,7 @@ const ADMIN_URL = 'https://script.google.com/macros/s/AKfycbwkc12y4LODbFe-kQidnR
 const MODS = [ELEC, DISP, SENAL, AUDIO, SONIDO, VIDEO, CAMARAS, CONTROL];   // v1.4 · DISPLAYS, pestaña propia para señalética y digital signage · v2.0 · SONORIZACIÓN · v2.2 · CÁMARAS y CONTROL
 fijarIdioma(idiomaInicial());
 
-textos({ 'Ficha del recomendado': ['Recommended unit datasheet', 'Fitxa del recomanat'], 'No puedo usar {x}: revisa la resolución (de 8 a 65.536 px por lado).': ['I cannot use {x}: check the resolution (8 to 65,536 px per side).', 'No puc fer servir {x}: revisa la resolució (de 8 a 65.536 px per costat).'], 'ACCESOS DIRECTOS': ['DIRECT LINKS', 'ACCESSOS DIRECTES'], 'COPIAR': ['COPY', 'COPIAR'], 'Copiar': ['Copy', 'Copiar'], 'Dirección copiada: {u}': ['Address copied: {u}', 'Adreça copiada: {u}'] });
+textos({ 'Ficha del recomendado': ['Recommended unit datasheet', 'Fitxa del recomanat'], 'No puedo usar {x}: revisa la resolución (de 8 a 65.536 px por lado).': ['I cannot use {x}: check the resolution (8 to 65,536 px per side).', 'No puc fer servir {x}: revisa la resolució (de 8 a 65.536 px per costat).'], 'ACCESOS DIRECTOS': ['DIRECT LINKS', 'ACCESSOS DIRECTES'], 'Qué es Systems': ['What is Systems', 'Què és Systems'], 'COPIAR': ['COPY', 'COPIAR'], 'Copiar': ['Copy', 'Copiar'], 'Dirección copiada: {u}': ['Address copied: {u}', 'Adreça copiada: {u}'] });
 textos({
   'Nuevo cálculo: lo deja todo como al empezar': ['New calculation: back to the start', 'Nou càlcul: ho deixa tot com al començar'],
   'Qué es esto y cómo se usa': ['What this is and how to use it', 'Què és això i com es fa servir'],
@@ -385,7 +385,7 @@ const movilV = () => matchMedia('(max-width: 559px) and (orientation: portrait)'
 const cierra = () => { GRANDE = false; const ic = $('#info-comun'), hc = $('#hueco-comun'); if (ic && hc) [...ic.children].forEach((x) => hc.insertBefore(x, hc.querySelector('.admin-esq'))); const v = $('#velo'); v.classList.remove('on'); v.innerHTML = ''; };
 function info() {
   ventana('SYSTEMS', `<p>${esc(T('Calcula la electrónica, la señal, el audio y la videoconferencia de un proyecto con los equipos de las marcas del catálogo.'))}</p><p>${esc(T('Elige arriba el módulo. En SIMPLE te pregunto lo justo y te doy la solución; en PRO ves y cambias todos los datos, el esquema y el despiece.'))}</p><p>${esc(T('También puedes escribir lo que necesitas en la casilla y pulsar CALCULAR.'))}</p><p class="nota">${esc(T('Solo se calcula y se propone con las marcas y los fabricantes de las listas del panel.'))}</p>` +
-    MODS.map((m) => `<p><b>${esc(T(m.nom))}</b> · ${esc(T(m.info))}</p>`).join('') + accesos());
+    MODS.map((m) => `<p><b>${esc(T(m.nom))}</b> · ${esc(T(m.info))}</p>`).join('') + '<p class="que-es"><a href="https://systems.mediaservi.com/que-es.html">' + esc(T('Qué es Systems')) + '</a></p>' + accesos());
 }
 /* v3.7 · ACCESOS DIRECTOS (27-11): al final de la información, la dirección general y la de cada módulo (la del módulo abierto, primero
    y resaltada); cada línea con su nombre (abre), la dirección entera y COPIAR. Solo direcciones públicas que funcionan */
