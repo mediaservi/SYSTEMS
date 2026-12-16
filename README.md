@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.49 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.50 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,10 +14,10 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.49)
-- Carga del amplificador: campo «Potencia admisible de cada altavoz» con aviso si se supera; rótulos de ohmios bajo cada altavoz (sin solapes); el estado lo da el cálculo, no el texto.
-- Línea de 70 / 100 V: tercer tipo de toma en «Mis altavoces»; el enlace compartido ya no manda el margen de BRIAN (sin falso aviso de dato descartado).
-- Estado guardado de AUDIO validado del todo (últimos usados, valores por calculador); texto en catalán corregido; rojo y ámbar con más contraste; matriz de red cabe entera en pantallas bajas.
+## Cambios de la versión actual (v3.50)
+- Arreglo: el estado guardado de ELECTRÓNICA ya no pierde la entrada del procesador ni los bits (la validación recorre también las claves con regla).
+- La página principal pide `casa.js`, `casa.css` y `blocks.css` con el número de versión actual (antes quedaban versiones viejas en caché).
+- SIMPLE: «Mis altavoces» (tercer tipo y tensión) y la potencia admisible son alcanzables; el buscador ya no confunde «en paralelo» con la carga; ejes de la curva traducidos y colores que se adaptan al tema claro.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

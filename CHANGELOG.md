@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.49
+- Potencia admisible por altavoz en la carga; tercera toma; estado de AUDIO validado; esquema sin solapes; rojo y ámbar con más contraste.
+
 ## v3.48
 - El estado guardado en el navegador se valida al abrir; matriz de red en `comun/red-audio.js`; esquema de carga más grande.
 

@@ -132,7 +132,7 @@ textos({
   "Etapa sugerida": ["Suggested amplifier", "Etapa suggerida"],
   "tamaño estándar": ["standard size", "mida estàndard"],
   "más de 2400 W: reparte en varias líneas": ["over 2400 W: split into several lines", "més de 2400 W: reparteix en diverses línies"],
-  "Carga de la etapa": ["Amplifier utilisation", "Ocupació de l'etapa"],
+  "Carga de la etapa": ["Amplifier utilization", "Ocupació de l'etapa"],
   "Corriente de la línea": ["Line current", "Corrent de la línia"],
   "Total": ["Total", "Total"],
   "0,75 W": ["0.75 W", "0,75 W"],
@@ -157,7 +157,7 @@ function grafLinea(g) {
   marcas.forEach(x => { h += `<line x1="${X(x)}" x2="${X(x)}" y1="${mt}" y2="${H - mb}" stroke="rgba(255,255,255,.08)"/><text x="${X(x)}" y="${H - mb + 15}" font-size="11" text-anchor="middle" style="fill:var(--txt)">${x >= 1000 ? F(x / 1000, 1) + 'k' : F(x, 1)}</text>`; });
   if (g.marca && g.marca >= x0 && g.marca <= x1) h += `<line x1="${X(g.marca)}" x2="${X(g.marca)}" y1="${mt}" y2="${H - mb}" stroke="#9900ff" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   g.series.forEach(s => { h += `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" points="${s.ys.map((y, i) => X(xs[i]).toFixed(1) + ',' + Y(y).toFixed(1)).join(' ')}"/>`; });
-  h += `<text x="${W - mr}" y="${H - 4}" font-size="11" text-anchor="end" style="fill:var(--txt)">${esc(g.xlab || '')}</text><text x="6" y="${mt - 9}" font-size="11" style="fill:var(--txt)">${esc(g.ylab || '')}</text></svg>`;
+  h += `<text x="${W - mr}" y="${H - 4}" font-size="11" text-anchor="end" style="fill:var(--txt)">${esc(T(g.xlab || ''))}</text><text x="6" y="${mt - 9}" font-size="11" style="fill:var(--txt)">${esc(T(g.ylab || ''))}</text></svg>`;
   if (g.series.length > 1) h += `<div class="ley">${g.series.map(s => `<span><i style="background:${s.color}"></i>${esc(T(s.nom))}</span>`).join('')}</div>`;
   return h;
 }
@@ -315,14 +315,14 @@ function datos(r) {
   return [{ tit: 'Calculadores', ic: 'lista', ac: 'var(--verde-txt)', html: `<select class="sel" data-sel="grupo" aria-label="${esc(T('Grupo'))}">${GRUPOS.map((g) => `<option value="${g[0]}"${g[0] === c.g ? ' selected' : ''}>${esc(T(g[1]))}</option>`).join('')}</select><div class="lista-c">${lista.map((x) => `<button type="button" class="tog" aria-pressed="${x.id === c.id}" data-acc="c:${x.id}"><i></i><span>${esc(T(x.nom))}</span></button>`).join('')}</div>` },
     { tit: 'Datos', ic: 'regla', ac: 'var(--azul)', html: (campos.length ? campos.map((f) => campoHTML(f, v)).join('') : `<p class="ayuda">${T('Sin datos que introducir')}</p>`) + `<div class="pie-b"><button type="button" data-acc="reset">${esc(T('RESTABLECER'))}</button></div>` }];
 }
-function filas(r) { const c = porId(E.sel), v = valores(c); return [['grupo', 'lista', 'Grupo', T(grupoDe(c)[1])], ['calc', 'res', 'Calculador', T(c.nom)]].concat(visibles(c, v).slice(0, 5).map((f) => ['f:' + f.k, f.ops ? 'lista' : 'regla', f.lab, fmtV(f, v)])); }
-const pasos = () => { const c = porId(E.sel); return ['grupo', 'calc'].concat(visibles(c, valores(c)).slice(0, 4).map((f) => 'f:' + f.k)); };
+function filas(r) { const c = porId(E.sel), v = valores(c); return [['grupo', 'lista', 'Grupo', T(grupoDe(c)[1])], ['calc', 'res', 'Calculador', T(c.nom)]].concat(visibles(c, v).slice(0, c.filasMax || 5).map((f) => ['f:' + f.k, f.ops ? 'lista' : 'regla', f.lab, fmtV(f, v)])); }
+const pasos = () => { const c = porId(E.sel); return ['grupo', 'calc'].concat(visibles(c, valores(c)).slice(0, c.pasosMax || 4).map((f) => 'f:' + f.k)); };
 function pregunta(k) {
   const c = porId(E.sel), v = valores(c);
   if (k === 'grupo') return { q: '¿De qué tema?', val: c.g, ops: GRUPOS.map((g) => [g[0], g[1], '', 'lista']), aplica: (g) => { if (g !== c.g) { const p = CALC.find((x) => x.g === g); if (p) E.sel = (E.ult && E.ult[g]) || p.id; } } };
   if (k === 'calc') return { q: '¿Qué quieres calcular?', val: c.id, ops: CALC.filter((x) => x.g === c.g).map((x) => [x.id, x.nom, '', 'res']), aplica: (id) => { E.sel = id; E.ult = E.ult || {}; E.ult[c.g] = id; } };
   if (k.startsWith('f:')) { const f = c.campos.find((x) => x.k === k.slice(2)); if (!f || (f.si && !f.si(v))) return null;
-    if (f.ops) return { q: f.lab, val: v[f.k], ops: f.ops.map((o) => [o[0], o[1], '', 'lista']), aplica: (y) => { v[f.k] = y; } };
+    if (f.ops) return { q: f.lab, val: v[f.k], ops: f.ops.map((o) => [o[0], o[1], '', 'lista']), aplica: (y) => { v[f.k] = y; if (c.alCambiar) c.alCambiar(f.k, v); } };
     return { q: f.lab, nums: [[f.k, f.lab, v[f.k], f.min, f.max, f.uni || '']], aplica: (o) => { v[f.k] = o[f.k]; } }; }
   return null;
 }
@@ -332,7 +332,7 @@ function pon(k, val) {
   if (k.startsWith('op:')) { const f = c.campos.find((x) => x.k === k.slice(3)); if (f) { v[f.k] = f.ops[+val][0]; if (c.alCambiar) c.alCambiar(f.k, v); } return; }
   const f = c.campos.find((x) => x.k === k); if (f && isFinite(val)) v[f.k] = Math.min(f.max, Math.max(f.min, +val));
 }
-const CLAVES = [[/\bdante\b|matriz de audio|suscripci|red de audio|quién escucha|network matrix|who listens|xarxa|matriu/, 'dante'], [/\btomas\b.*(altavoz|transformador|línea)|transformador|suma de vatios|speaker taps|\btomes\b/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo|amplifier load|series.?parallel|càrrega|sèrie.?paral/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
+const CLAVES = [[/\bdante\b|matriz de audio|suscripci|red de audio|quién escucha|network matrix|who listens|xarxa|matriu/, 'dante'], [/\btomas\b.*(altavoz|transformador|línea)|transformador|suma de vatios|speaker taps|\btomes\b/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|amplifier load|series.?parallel|càrrega|sèrie.?paral/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
   [/dbu|dbv|voltios/, 'dbu'], [/\bq\b|ancho de banda/, 'qbw'], [/limitador|limiter/, 'limitador'], [/ganancia|amplificador/, 'ampli'], [/70 ?v|100 ?v|línea de/, 'linea100'], [/cable de altavoz|sección|speaker cable/, 'cable'], [/dmx/, 'dmx'], [/rgb|cmy|color/, 'color'], [/proyector/, 'proyector'],
   [/ohm|joule/, 'ohm'], [/kva|kw|amperios|amps/, 'kva'], [/bpm|tempo/, 'bpm'], [/grabaci|recording/, 'grabacion'], [/nota|note/, 'nota'], [/convert|unidades|units/, 'medidas'], [/pines|pinout|xlr|rj45|jack/, 'pines'], [/polar|micrófono|microphone/, 'micros']];
 function pide(t) {

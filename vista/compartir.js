@@ -38,10 +38,11 @@ function valor(E, k, v) {
 export function saneaEstado(m, x) {
   const E = m && m.estado; if (!E || !E.DEF || E.valida || !x || typeof x !== 'object' || Array.isArray(x)) return null;
   const N = E.NUMS || {}, O = E.OPS || {}, B = E.BOOL || [], X = E.TXT || {}, P = E.PARES || {}, o = JSON.parse(JSON.stringify(E.DEF));
-  Object.keys(o).forEach((k) => {
+  const claves = new Set([...Object.keys(o), ...Object.keys(N), ...Object.keys(O), ...B, ...Object.keys(X), ...Object.keys(P)]);
+  claves.forEach((k) => {
     if (!Object.prototype.hasOwnProperty.call(x, k)) return;
     if (N[k] || O[k] || B.includes(k) || X[k] || P[k]) { const v = valor(E, k, x[k]); if (v !== undefined) o[k] = v; }
-    else if (typeof x[k] === typeof o[k] && (typeof o[k] !== 'number' || isFinite(x[k])) && (typeof o[k] !== 'string' || x[k].length <= 300) && (typeof o[k] !== 'object' || (x[k] !== null && Array.isArray(x[k]) === Array.isArray(o[k]) && JSON.stringify(x[k]).length <= 4000))) o[k] = x[k];
+    else if (Object.prototype.hasOwnProperty.call(o, k) && typeof x[k] === typeof o[k] && (typeof o[k] !== 'number' || isFinite(x[k])) && (typeof o[k] !== 'string' || x[k].length <= 300) && (typeof o[k] !== 'object' || (x[k] !== null && Array.isArray(x[k]) === Array.isArray(o[k]) && JSON.stringify(x[k]).length <= 6000))) o[k] = x[k];
   });
   return o;
 }

@@ -129,7 +129,7 @@ select.sel { width: 100%; min-width: 0; border: 1px solid var(--verde-txt); back
 /* temas más grises: el oscuro ya no es negro y el claro ya no es casi blanco */
 :root { --fondo: #2b2c31; --franja: #2b2c31; --franja2: #2b2c31; --blk: #313238; --blk2: #3a3c43; --linea: #53555e; --txt: #eeeef1; --tenue: #abadb7; --campo: #1f2024; }
 :root[data-tema="claro"] { --fondo: #a6a9b0; --franja: #a6a9b0; --franja2: #a6a9b0; --blk: #b3b6bc; --blk2: #babdc3; --linea: #83868f; --txt: #141519; --tenue: #3c3f47; --campo: #ced1d6;
-  --verde-txt: #05480a; --violeta: #5a0aa8; --azul: #004f85; --ambar: #5a3800; --rojo: #880b1b; }
+  --verde-txt: #05480a; --violeta: #5a0aa8; --azul: #00467a; --ambar: #5a3800; --rojo: #880b1b; }
 /* los bloques no enseñan su marco: la plantilla ordena, no se dibuja */
 .franja, .f-f1 { border: 0; }
 .franja > * + * { border-left: 0; }
