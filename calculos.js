@@ -90,7 +90,7 @@ const RED_ESC = { l: [], v: [[6, 0], [7, 1]], s: [[0, 0], [1, 1], [2, 2], [6, 3]
 /* devuelve la lista de «rx>tx» válida (un emisor por receptor, nunca dentro del mismo equipo); si cambia el escenario, recarga el preajuste */
 export function matrizDe(v) {
   const ok = (x) => typeof x === 'string' && /^(0|[1-9]\d?)>(0|[1-9]\d?)$/.test(x) && (([r, t]) => r < RED_RX.length && t < RED_TX.length && RED_RX[r][0] !== RED_TX[t][0])(x.split('>').map(Number));
-  if (!Array.isArray(v.m) || v.mEsc !== v.esc) { v.mEsc = v.esc; v.m = (RED_ESC[v.esc] || []).map(([r, t]) => r + '>' + t); }
+  if (!Array.isArray(v.m) || v.mEsc !== v.esc) { v.mEsc = v.esc; v.m = (Object.hasOwn(RED_ESC, v.esc) ? RED_ESC[v.esc] : []).map(([r, t]) => r + '>' + t); }
   const vistos = new Set(); v.m = v.m.filter((x) => ok(x) && !vistos.has(x.split('>')[0]) && vistos.add(x.split('>')[0]));
   return v.m;
 }
@@ -209,18 +209,18 @@ export const CALC = [
       return { res: [['Pérdida de nivel', F(20 * log10(z / (z + r)), 2), 'dB', ''], ['Potencia perdida', F(perd * 100, 1), '%', ''], ['Impedancia de la línea', F(z, 1), 'Ω', 'carga total'], ['Corriente', F(v.pot / v.u, 2), 'A', ''], ['Longitud máxima', F(lmax(0.5), 0), 'm', 'para perder 0,5 dB'], ['Longitud máxima', F(lmax(1), 0), 'm', 'para perder 1 dB']],
         tabla: { cab: ['Sección', 'Pérdida', 'Máx. para 0,5 dB', 'Máx. para 1 dB'], filas: SECC.map(([s, t]) => { const rr = 2 * COBRE * v.L / s; return [t, F(20 * log10(z / (z + rr)), 2) + ' dB', F(z * (Math.pow(10, 0.5 / 20) - 1) * s / (2 * COBRE), 0) + ' m', F(z * (Math.pow(10, 1 / 20) - 1) * s / (2 * COBRE), 0) + ' m']; }) },
         notas: ['Toda la carga al final de la línea (el caso más desfavorable). Deja al amplificador un 20 % de potencia de reserva sobre la suma de los altavoces.'] }; } },
-  { id: 'carga', g: 'cableado', nom: 'Carga del amplificador · altavoces en serie y paralelo',
+  { id: 'carga', g: 'cableado', nom: 'Carga del amplificador (serie / paralelo)',
     campos: [{ k: 'n', lab: 'Número de altavoces', uni: 'u', def: 4, min: 1, max: 64, paso: 1 }, { k: 'z', lab: 'Ohmios de cada altavoz', ops: [[4, '4 Ω'], [8, '8 Ω'], [16, '16 Ω']], def: 8 },
       { k: 'con', lab: 'Cómo los conecto', ops: [['p', 'Paralelo'], ['s', 'Serie'], ['sp', 'Serie-paralelo']], def: 'p' }, { k: 'min', lab: 'Mínimo que aguanta el amplificador', ops: [[2, '2 Ω'], [4, '4 Ω'], [8, '8 Ω']], def: 4 },
       { k: 'pot', lab: 'Potencia del amplificador a esa carga', uni: 'W', def: 800, min: 1, max: 20000, paso: 50 }],
     calc(v, F) {
       const nn = Math.max(1, Math.round(v.n)); v = { ...v, n: nn }; const z = cargaZ(v.n, v.z, v.con), est = z < v.min - 1e-9 ? 'P' : z < v.min * 1.25 ? 'L' : z <= v.min * 4 ? 'I' : 'H', P = v.pot, V = Math.sqrt(P * z);
       const TX = { P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' }, AY = { P: 'Demasiada corriente: el amplificador se calienta, se protege o se apaga. Cambia la conexión o usa una línea de 100 V.', L: 'Funciona, pero sin margen: cuida la ventilación y el volumen.', I: 'Zona cómoda: el amplificador trabaja tranquilo y da buen volumen.', H: 'Seguro, pero con tantos ohmios el amplificador entrega menos potencia: sonará con menos volumen.' };
-      const CORTO = { P: 'Corriente excesiva', L: 'Sin margen', I: 'Zona cómoda', H: 'Menos potencia' }, ns = Array.from({ length: 24 }, (_, i) => i + 1);
+      const CORTO = { P: 'Corriente excesiva', L: 'Sin margen', I: 'Zona cómoda', H: 'Menos potencia' }, ns = Array.from({ length: Math.max(24, v.n) }, (_, i) => i + 1), solos = v.con === 'sp' ? v.n % 2 : 0, Pmax = solos ? P / (Math.floor(v.n / 2) / 2 + 1) : P / v.n;
       const serie = (c) => ({ nom: ({ p: 'Paralelo', s: 'Serie', sp: 'Serie-paralelo' })[c], color: ({ p: '#00ff04', s: '#ffb000', sp: '#00b4ff' })[c], ys: ns.map(n => cargaZ(n, v.z, c)) });
-      return { res: [['El amplificador ve', F(z, 2), 'Ω', TX[est]], ['Estado', TX[est], '', CORTO[est]], ['Potencia por altavoz', F(P / v.n, 1), 'W', 'reparto por igual'], ['Tensión en la línea', F(V, 1), 'V', 'RMS a esa potencia'], ['Corriente del amplificador', F(V / z, 2), 'A', 'RMS'], ['Mínimo del amplificador', F(v.min, 0), 'Ω', '']],
+      return { res: [['El amplificador ve', F(z, 2), 'Ω', TX[est]], ['Estado', TX[est], '', CORTO[est]], ['Potencia por altavoz', F(Pmax, 1), 'W', solos ? 'el solitario, el más cargado' : 'reparto por igual'], ['Tensión en la línea', F(V, 1), 'V', 'RMS a esa potencia'], ['Corriente del amplificador', F(V / z, 2), 'A', 'RMS'], ['Mínimo del amplificador', F(v.min, 0), 'Ω', '']],
         grafs: [{ tipo: 'circuito', tit: 'Esquema de conexión', n: v.n, z: v.z, con: v.con, zt: z, est }, { tipo: 'linea', tit: 'Carga según el número de altavoces', log: false, xs: ns, xlab: 'altavoces', ylab: 'Ω', marca: v.n, ymin: 0, ymax: Math.min(64, Math.max(16, v.min * 4, z * 1.2)), series: [serie('p'), serie('s'), serie('sp')] }],
-        notas: [AY[est], 'En serie los ohmios se suman; en paralelo se dividen. Serie-paralelo: ramas de dos altavoces en serie conectadas en paralelo (si el número es impar, una rama queda con un solo altavoz).', 'Con altavoces idénticos el reparto de potencia es igual en todas las conexiones. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.', 'IDEAL: entre el mínimo y 4 veces el mínimo; AL LÍMITE: hasta un 25 % por encima del mínimo; PELIGRO: por debajo del mínimo.'] }; } },
+        notas: [AY[est], 'En serie los ohmios se suman; en paralelo se dividen. Serie-paralelo: ramas de dos altavoces en serie conectadas en paralelo (si el número es impar, una rama queda con un solo altavoz).', 'Con altavoces idénticos el reparto de potencia es igual, salvo en serie-paralelo con número impar: el altavoz solitario recibe más. Usa un número par. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.', 'IDEAL: entre el mínimo y 4 veces el mínimo; AL LÍMITE: hasta un 25 % por encima del mínimo; PELIGRO: por debajo del mínimo.'] }; } },
   { id: 'tomas100', g: 'cableado', nom: 'Línea de 70 / 100 V · suma de tomas del transformador',
     campos: [{ k: 'ej', lab: 'Ejemplo', ops: [['h', 'Hotel'], ['t', 'Tienda'], ['c', 'Colegio'], ['x', 'Mis altavoces']], def: 'h' },
       { k: 'n1', lab: 'Altavoces del tipo 1', uni: 'u', def: 20, min: 0, max: 500, paso: 1, si: v => v.ej === 'x' }, { k: 'w1', lab: 'Toma del tipo 1', ops: TOMAS, def: 6, sel: true, si: v => v.ej === 'x' },
@@ -228,7 +228,7 @@ export const CALC = [
       { k: 'u', lab: 'Tensión de la línea', ops: [[100, '100 V'], [70, '70 V']], def: 100 },
       { k: 'mar', lab: 'Margen de potencia del amplificador', uni: '%', def: 20, min: 0, max: 100, paso: 5, brian: 'sonido.margen100V', si: () => false }],   /* el margen sale de los parámetros (BRIAN), 20 % de fábrica */
     calc(v, F) {
-      const L = v.ej === 'x' ? [[v.n1, v.w1], [v.n2, v.w2]] : EJ100[v.ej], tot = L.reduce((a, [n, w]) => a + n * w, 0), u = v.mar / 100, nec = tot * (1 + u), eta = ETAPAS.find(e => e >= nec), nAlt = L.reduce((a, [n]) => a + n, 0);
+      const L = v.ej === 'x' ? [[Math.round(v.n1), v.w1], [Math.round(v.n2), v.w2]] : EJ100[v.ej], tot = L.reduce((a, [n, w]) => a + n * w, 0), u = v.mar / 100, nec = tot * (1 + u), eta = tot > 0 ? ETAPAS.find(e => e >= nec) : undefined, nAlt = L.reduce((a, [n]) => a + n, 0);
       return { res: [['Suma de vatios de la línea', F(tot, 0), 'W', 'suma de todas las tomas'], ['Con el margen', F(nec, 0), 'W', 'potencia mínima del amplificador'], ['Etapa sugerida', eta ? F(eta, 0) : '—', eta ? 'W' : '', eta ? 'tamaño estándar' : 'más de 2400 W: reparte en varias líneas'], ['Carga de la etapa', eta ? F(tot / eta * 100, 0) : '—', eta ? '%' : '', ''], ['Corriente de la línea', F(tot / v.u, 2), 'A', ''], ['Impedancia de la línea', tot ? F(v.u * v.u / tot, 1) : '—', tot ? 'Ω' : '', 'carga total']],
         tabla: { cab: ['Tipo', 'Altavoces', 'Toma', 'Total'], filas: L.filter(([n]) => n > 0).map(([n, w], i) => [String(i + 1), F(n, 0), F(w, 1) + ' W', F(n * w, 1) + ' W']).concat([['Σ', F(nAlt, 0), '', F(tot, 1) + ' W']]) },
         notas: ['En 70 / 100 V no se calculan ohmios de cada altavoz: cada uno lleva un transformador y un selector de potencia (toma). Se suman los vatios de todas las tomas y se añade el margen (20 % de fábrica).', 'La etapa se elige de la serie estándar 60 · 120 · 240 · 320 · 480 · 640 · 960 · 1200 · 1600 · 2400 W. Para la pérdida en el cable usa «Cable de altavoz · línea de 70 / 100 V».', 'Los ejemplos de hotel, tienda y colegio son orientativos.'] }; } },
@@ -290,17 +290,17 @@ export const CALC = [
       const U = UNIDADES[v.mag], base = v.x * U.find(u => u[0] === v['u_' + v.mag])[1], cif = (x) => { const a = Math.abs(x); return F(x, a >= 100 ? 1 : a >= 1 ? 3 : 5); };
       return { res: U.map(u => [u[0], cif(base / u[1]), '', '']) }; } },
   // ---------- RED DE AUDIO ----------
-  { id: 'dante', g: 'red', nom: 'Matriz de audio en red · quién escucha a quién',
-    campos: [{ k: 'esc', lab: 'Escenario de partida', ops: [['v', 'Vídeo a la sala'], ['s', 'Procesar con DSP'], ['d', 'Dos salas'], ['g', 'Grabar'], ['l', 'Vacío']], def: 'v', sel: true }, { k: 'fs', lab: 'Frecuencia de muestreo', ops: [[1, '48 kHz'], [2, '96 kHz']], def: 1 }],
+  { id: 'dante', g: 'red', nom: 'Matriz de audio en red',
+    campos: [{ k: 'esc', lab: 'Cargar escenario (borra tus cambios)', ops: [['v', 'Vídeo a la sala'], ['s', 'Procesar con DSP'], ['d', 'Dos salas'], ['g', 'Grabar'], ['l', 'Vacío']], def: 'v', sel: true }, { k: 'fs', lab: 'Frecuencia de muestreo', ops: [[1, '48 kHz'], [2, '96 kHz']], def: 1 }],
     calc(v, F) {
       const m = matrizDe(v).map((x) => x.split('>').map(Number)), mb = v.fs === 2 ? 3 : 1.5;
       const pares = new Map(); m.forEach(([r, t]) => { const k = RED_TX[t][0] + '>' + RED_RX[r][0]; pares.set(k, (pares.get(k) || 0) + 1); });
-      const envia = new Array(RED_EQ.length).fill(0); pares.forEach((n, k) => { envia[+k.split('>')[0]] += n; });
-      const pico = Math.max(0, ...envia), sinFuente = RED_RX.length - m.length, usados = new Set(m.map((x) => x[1])), sinUso = RED_TX.length - usados.size;
+      const envia = new Array(RED_EQ.length).fill(0), recibe = new Array(RED_EQ.length).fill(0); pares.forEach((n, k) => { const [a, b] = k.split('>').map(Number); envia[a] += n; recibe[b] += n; });
+      const pico = Math.max(0, ...envia, ...recibe), sinFuente = RED_RX.length - m.length, usados = new Set(m.map((x) => x[1])), sinUso = RED_TX.length - usados.size;
       const dspSale = m.some(([, t]) => RED_TX[t][0] === 2), dspEntra = m.some(([r]) => RED_RX[r][0] === 2);
       const avisos = []; if (dspSale && !dspEntra) avisos.push('El procesador reparte audio pero no recibe ninguna señal.'); if (!m.length) avisos.push('Matriz vacía: ningún receptor escucha a nadie.');
-      return { res: [['Suscripciones', String(m.length), '', 'canales escuchando'], ['Flujos entre equipos', String(pares.size), '', 'parejas emisor → receptor'], ['Receptores sin señal', String(sinFuente), '', 'entradas sin suscripción'], ['Emisores sin uso', String(sinUso), '', 'salidas que nadie escucha'],
-        ['Carga máxima de un equipo', F(pico * mb, 1), 'Mbps', 'el equipo que más envía'], ['Ocupación del enlace', F(pico * mb / 10, 2), '% de 1 Gbps', 'estimación'], ['Avisos', avisos.length ? String(avisos.length) : 'Ninguno', '', avisos[0] || 'Todo coherente']],
+      return { res: [['Suscripciones', String(m.length), '', 'canales escuchando'], ['Flujos entre equipos', String([...pares.values()].reduce((a, n) => a + Math.ceil(n / 4), 0)), '', 'de hasta 4 canales cada uno'], ['Receptores sin señal', String(sinFuente), '', 'entradas sin suscripción'], ['Emisores sin uso', String(sinUso), '', 'salidas que nadie escucha'],
+        ['Carga máxima de un equipo', F(pico * mb, 1), 'Mbps', 'el equipo que más envía o recibe'], ['Ocupación del enlace', F(pico * mb / 10, 2), '%', 'del enlace de 1 Gbps (estimado)'], ['Avisos', avisos.length ? String(avisos.length) : 'Ninguno', '', avisos[0] || 'Todo coherente']],
         tabla: { cab: ['Emisor', 'Receptor', 'Canales', 'Mbps'], filas: [...pares].map(([k, n]) => { const [a, b] = k.split('>').map(Number); return [RED_EQ[a], RED_EQ[b], String(n), F(n * mb, 1)]; }) },
         grafs: [{ tipo: 'matriz', tit: 'Matriz de suscripciones', m }],
         notas: ['Cada receptor escucha a un solo emisor; un emisor puede llegar a muchos receptores. Pulsa una casilla para suscribir o quitar. Las casillas rayadas no valen: un equipo no se escucha a sí mismo.', ...avisos,

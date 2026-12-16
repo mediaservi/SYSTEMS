@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.45 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.46 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,9 +14,11 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.45)
-- AUDIO › nuevo grupo «Red de audio»: calculador «Matriz de audio en red · quién escucha a quién». Casillas para suscribir cada receptor a un emisor (uno por receptor, sin escucharse a sí mismo), cinco escenarios de partida (vídeo a la sala, procesar con DSP, dos salas, grabar, vacío), flujos entre equipos, canales sin uso, carga estimada por equipo a 48 / 96 kHz y avisos; tabla de flujos.
-- Equipos genéricos, sin marcas; cifras de ancho de banda orientativas. Español, inglés y catalán.
+## Cambios de la versión actual (v3.46)
+- Revisión con 8 jueces de v3.44 y v3.45. Matriz de audio en red: casillas que ya no se solapan en móvil, ≥ 26 px (40 px en táctil), contraste y foco conservados; los flujos cuentan hasta 4 canales cada uno y la carga mira también lo que recibe cada equipo.
+- Carga del amplificador: en serie-paralelo con número impar se muestra la potencia del altavoz solitario (el más cargado); la gráfica llega hasta el número de altavoces elegido.
+- Línea de 70 / 100 V: sin altavoces no sugiere etapa; números enteros.
+- Seguridad: el estado guardado o compartido se valida más (tipos, enteros, longitud, campos de BRIAN); traducciones corregidas (HOLGADO).
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.45
+- AUDIO › grupo «Red de audio»: «Matriz de audio en red» (suscripciones, flujos, carga estimada a 48 / 96 kHz, avisos).
+
 ## v3.44
 - AUDIO › Cableado: calculador «Carga del amplificador» (altavoces en serie, paralelo o serie-paralelo; esquema, estado IDEAL / HOLGADO / AL LÍMITE / PELIGRO, potencia, tensión y corriente).
 - AUDIO › Cableado: calculador «Línea de 70 / 100 V · suma de tomas» (margen del 20 % de BRIAN `sonido.margen100V`, etapa sugerida de serie estándar).

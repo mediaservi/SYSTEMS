@@ -13,7 +13,7 @@ textos({
   'Resumen': ['Summary', 'Resum'], 'Tabla': ['Table', 'Taula'], 'Notas': ['Notes', 'Notes'], 'Curva': ['Curve', 'Corba'], 'Polar': ['Polar', 'Polar'], 'Mapa': ['Map', 'Mapa'], 'Planta': ['Plan', 'Planta'], 'Conector': ['Connector', 'Connector'], 'Color': ['Colour', 'Color'], 'Gráfica': ['Chart', 'Gràfica'],
   '¿De qué tema?': ['Which topic?', 'De quin tema?'], '¿Qué quieres calcular?': ['What do you want to work out?', 'Què vols calcular?'], 'Sin más cifras': ['No more figures', 'Sense més xifres'], 'Sin datos que introducir': ['No data to enter', 'Sense dades per introduir'],
   /* v3.44 · carga del amplificador y tomas de la línea de 100 V */
-  "Carga del amplificador · altavoces en serie y paralelo": ["Amplifier load · speakers in series and parallel", "Càrrega de l'amplificador · altaveus en sèrie i paral·lel"],
+  "Carga del amplificador (serie / paralelo)": ["Amplifier load (series / parallel)", "Càrrega de l'amplificador · altaveus en sèrie i paral·lel"],
   "Línea de 70 / 100 V · suma de tomas del transformador": ["70 / 100 V line · sum of transformer taps", "Línia de 70 / 100 V · suma de preses del transformador"],
   "Número de altavoces": ["Number of speakers", "Nombre d'altaveus"],
   "Ohmios de cada altavoz": ["Ohms of each speaker", "Ohms de cada altaveu"],
@@ -28,7 +28,7 @@ textos({
   "PELIGRO": ["DANGER", "PERILL"],
   "AL LÍMITE": ["AT THE LIMIT", "AL LÍMIT"],
   "IDEAL": ["IDEAL", "IDEAL"],
-  "HOLGADO": ["COMFORTABLE", "ESCAIENT"],
+  "HOLGADO": ["LOOSE LOAD", "FOLGAT"],
   "Demasiada corriente: el amplificador se calienta, se protege o se apaga. Cambia la conexión o usa una línea de 100 V.": ["Too much current: the amplifier overheats, protects itself or shuts down. Change the connection or use a 100 V line.", "Massa corrent: l'amplificador s'escalfa, es protegeix o s'apaga. Canvia la connexió o fes servir una línia de 100 V."],
   "Funciona, pero sin margen: cuida la ventilación y el volumen.": ["It works, but with no margin: mind ventilation and volume.", "Funciona, però sense marge: vigila la ventilació i el volum."],
   "Zona cómoda: el amplificador trabaja tranquilo y da buen volumen.": ["Comfortable zone: the amplifier runs easily and gives good volume.", "Zona còmoda: l'amplificador treballa tranquil i dona bon volum."],
@@ -39,6 +39,7 @@ textos({
   "Menos potencia": ["Less power", "Menys potència"],
   "Potencia por altavoz": ["Power per speaker", "Potència per altaveu"],
   "reparto por igual": ["shared equally", "repartiment igual"],
+  "el solitario, el más cargado": ["the lone one, most loaded", "el solitari, el més carregat"],
   "Tensión en la línea": ["Line voltage", "Tensió a la línia"],
   "RMS a esa potencia": ["RMS at that power", "RMS amb aquesta potència"],
   "Corriente del amplificador": ["Amplifier current", "Corrent de l'amplificador"],
@@ -46,8 +47,8 @@ textos({
   "Esquema de conexión": ["Connection diagram", "Esquema de connexió"],
   /* v3.45 · matriz de audio en red */
   "Red de audio": ["Audio network", "Xarxa d'àudio"],
-  "Matriz de audio en red · quién escucha a quién": ["Audio network matrix · who listens to whom", "Matriu d'àudio en xarxa · qui escolta a qui"],
-  "Escenario de partida": ["Starting scenario", "Escenari de partida"],
+  "Matriz de audio en red": ["Audio network matrix", "Matriu d'àudio en xarxa"],
+  "Cargar escenario (borra tus cambios)": ["Load scenario (discards your edits)", "Carrega escenari (esborra els canvis)"],
   "Vídeo a la sala": ["Video to the room", "Vídeo a la sala"],
   "Procesar con DSP": ["Process with DSP", "Processar amb DSP"],
   "Dos salas": ["Two rooms", "Dues sales"],
@@ -81,15 +82,15 @@ textos({
   "Suscripciones": ["Subscriptions", "Subscripcions"],
   "canales escuchando": ["channels listening", "canals escoltant"],
   "Flujos entre equipos": ["Flows between devices", "Fluxos entre equips"],
-  "parejas emisor → receptor": ["sender → receiver pairs", "parelles emissor → receptor"],
+  "de hasta 4 canales cada uno": ["of up to 4 channels each", "de fins a 4 canals cadascun"],
   "Receptores sin señal": ["Receivers with no signal", "Receptors sense senyal"],
   "entradas sin suscripción": ["inputs with no subscription", "entrades sense subscripció"],
   "Emisores sin uso": ["Unused senders", "Emissors sense ús"],
   "salidas que nadie escucha": ["outputs nobody listens to", "sortides que ningú escolta"],
   "Carga máxima de un equipo": ["Highest load on one device", "Càrrega màxima d'un equip"],
-  "el equipo que más envía": ["the device that sends most", "l'equip que més envia"],
+  "el equipo que más envía o recibe": ["the device that sends or receives most", "l'equip que més envia o rep"],
   "Ocupación del enlace": ["Link usage", "Ocupació de l'enllaç"],
-  "% de 1 Gbps": ["% of 1 Gbps", "% d'1 Gbps"],
+  "del enlace de 1 Gbps (estimado)": ["of a 1 Gbps link (estimate)", "de l'enllaç d'1 Gbps (estimat)"],
   "estimación": ["estimate", "estimació"],
   "Avisos": ["Warnings", "Avisos"],
   "Ninguno": ["None", "Cap"],
@@ -106,7 +107,7 @@ textos({
   "altavoces": ["speakers", "altaveus"],
   "AMPLI": ["AMP", "AMPLI"],
   "En serie los ohmios se suman; en paralelo se dividen. Serie-paralelo: ramas de dos altavoces en serie conectadas en paralelo (si el número es impar, una rama queda con un solo altavoz).": ["In series the ohms add; in parallel they divide. Series-parallel: branches of two speakers in series connected in parallel (with an odd number, one branch has a single speaker).", "En sèrie els ohms se sumen; en paral·lel es divideixen. Sèrie-paral·lel: branques de dos altaveus en sèrie connectades en paral·lel (si el nombre és senar, una branca té un sol altaveu)."],
-  "Con altavoces idénticos el reparto de potencia es igual en todas las conexiones. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.": ["With identical speakers the power is shared equally in every connection. Indicative values: always confirm the minimum load on the amplifier data sheet.", "Amb altaveus idèntics el repartiment de potència és igual en totes les connexions. Valors orientatius: confirma sempre la càrrega mínima a la fitxa de l'amplificador."],
+  "Con altavoces idénticos el reparto de potencia es igual, salvo en serie-paralelo con número impar: el altavoz solitario recibe más. Usa un número par. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.": ["With identical speakers the power is shared equally, except in series-parallel with an odd number: the lone speaker gets more. Use an even number. Indicative values: always confirm the minimum load on the amplifier data sheet.", "Amb altaveus idèntics el repartiment de potència és igual en totes les connexions. Valors orientatius: confirma sempre la càrrega mínima a la fitxa de l'amplificador."],
   "IDEAL: entre el mínimo y 4 veces el mínimo; AL LÍMITE: hasta un 25 % por encima del mínimo; PELIGRO: por debajo del mínimo.": ["IDEAL: between the minimum and 4 times the minimum; AT THE LIMIT: up to 25 % above the minimum; DANGER: below the minimum.", "IDEAL: entre el mínim i 4 vegades el mínim; AL LÍMIT: fins a un 25 % per sobre del mínim; PERILL: per sota del mínim."],
   "Ejemplo": ["Example", "Exemple"],
   "Mis altavoces": ["My speakers", "Els meus altaveus"],
@@ -117,8 +118,6 @@ textos({
   "Toma del tipo 1": ["Tap of type 1", "Presa del tipus 1"],
   "Altavoces del tipo 2": ["Speakers of type 2", "Altaveus del tipus 2"],
   "Toma del tipo 2": ["Tap of type 2", "Presa del tipus 2"],
-  "Altavoces del tipo 3": ["Speakers of type 3", "Altaveus del tipus 3"],
-  "Toma del tipo 3": ["Tap of type 3", "Presa del tipus 3"],
   "Margen de potencia del amplificador": ["Amplifier power margin", "Marge de potència de l'amplificador"],
   "Suma de vatios de la línea": ["Sum of line watts", "Suma de watts de la línia"],
   "Con el margen": ["With the margin", "Amb el marge"],
@@ -126,7 +125,7 @@ textos({
   "Etapa sugerida": ["Suggested amplifier", "Etapa suggerida"],
   "tamaño estándar": ["standard size", "mida estàndard"],
   "más de 2400 W: reparte en varias líneas": ["over 2400 W: split into several lines", "més de 2400 W: reparteix en diverses línies"],
-  "Carga de la etapa": ["Amplifier load", "Càrrega de l'etapa"],
+  "Carga de la etapa": ["Amplifier utilisation", "Ocupació de l'etapa"],
   "Corriente de la línea": ["Line current", "Corrent de la línia"],
   "Total": ["Total", "Total"],
   "0,75 W": ["0.75 W", "0,75 W"],
@@ -173,6 +172,7 @@ function grafPlanta(g) {
 /* v3.45 · matriz de suscripciones: filas = receptores, columnas = emisores; cada casilla es un botón con estado (aria-pressed) */
 function grafMatriz(g) {
   const on = new Set(g.m.map((x) => x.join('>'))), nt = RED_TX.length, nr = RED_RX.length, primero = (L, i) => !i || L[i - 1][0] !== L[i][0];
+  const rxL = RED_RX.map(([d, n]) => T(RED_EQ[d]) + ' · ' + T(n)), txL = RED_TX.map(([d, n]) => T(RED_EQ[d]) + ' · ' + T(n));
   let h = `<div class="dm" role="group" aria-label="${esc(T(g.tit))}" style="--nt:${nt};--nr:${nr}">`;
   RED_TX.forEach(([d], i) => { if (!primero(RED_TX, i)) return; let n = 1; while (RED_TX[i + n] && RED_TX[i + n][0] === d) n++; h += `<div class="dm-h dm-eq${n > 1 ? '' : ' vacio'}" style="grid-column:${i + 2}/span ${n};grid-row:1">${n > 1 ? esc(T(RED_EQ[d])) : ''}</div>`; });
   RED_TX.forEach(([, nom], i) => { h += `<div class="dm-h dm-tx" style="grid-column:${i + 2};grid-row:2"><span>${esc(T(nom))}</span></div>`; });
@@ -182,14 +182,14 @@ function grafMatriz(g) {
     RED_TX.forEach(([dt, tn], t) => {
       const st = `style="grid-row:${r + 3};grid-column:${t + 2}"`;
       if (dr === dt) h += `<div class="dm-c no${cl}" ${st} aria-hidden="true"></div>`;
-      else { const a = on.has(r + '>' + t); h += `<button type="button" class="dm-c${a ? ' on' : ''}${cl}" ${st} data-acc="dm:${r}:${t}" aria-pressed="${a}" aria-label="${esc(T(RED_EQ[dr]) + ' · ' + T(nom) + ' ← ' + T(RED_EQ[dt]) + ' · ' + T(tn))}">${a ? '●' : ''}</button>`; }
+      else { const a = on.has(r + '>' + t); h += `<button type="button" class="dm-c${a ? ' on' : ''}${cl}" ${st} data-acc="dm:${r}:${t}" aria-pressed="${a}" aria-label="${esc(rxL[r] + ' ← ' + txL[t])}">${a ? '●' : ''}</button>`; }
     });
   });
   return h + '</div>';
 }
 function grafCircuito(g) {
   const col = { P: 'var(--rojo)', L: 'var(--ambar)', I: 'var(--verde-txt)', H: 'var(--verde-txt)' }[g.est] || 'var(--verde-txt)', MAXD = 8, W = 480, TOP = 46, BOT = 204, X0 = 128;
-  const sp = (x, y, z, lado) => `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 20 : x}" y="${lado ? y + 4 : y + 30}" font-size="14" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt)">${z} Ω</text></g>`;
+  const sp = (x, y, z, lado) => `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 20 : x}" y="${lado ? y + 4 : y + 30}" font-size="14" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt)">${esc(String(z))} Ω</text></g>`;
   const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
   const n = Math.max(1, Math.round(g.n)), z = g.z;
   let h = `<svg viewBox="0 0 ${W} 250" role="img" aria-label="${esc(T(g.tit) + ': ' + n + ' × ' + z + ' Ω · ' + T({ p: 'Paralelo', s: 'Serie', sp: 'Serie-paralelo' }[g.con] || '') + ' = ' + F(g.zt, 2) + ' Ω · ' + T(({ P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' })[g.est] || ''))}">`, mas = '';
@@ -249,11 +249,11 @@ function pintarMapa(cv, g) {
 }
 /* ---------- estado (el mismo de la versión clásica: se comparte) ---------- */
 let E = { sel: 'spl', vals: {}, vis: {} };
-try { const g = lee('systems_estado'); if (g && g.vals && CALC.some((c) => c.id === g.sel)) E = Object.assign({ vis: {} }, g); } catch (e) {}
+try { const g = lee('systems_estado'); const ob = (x) => x && typeof x === 'object' && !Array.isArray(x); if (ob(g) && ob(g.vals) && CALC.some((c) => c.id === g.sel)) E = Object.assign({}, g, { vis: ob(g.vis) ? g.vis : {} }); } catch (e) {}
 const porId = (id) => CALC.find((c) => c.id === id) || CALC[0];
 /* v3.27 · un campo con «brian» toma su valor por defecto del servidor, y si no llega, el del código */
 const defDe = (f) => { if (!f.brian) return f.def; const n = BP(f.brian, f.def); return typeof n === 'number' && isFinite(n) && n >= (f.min ?? -Infinity) && n <= (f.max ?? Infinity) ? n : f.def; };
-const valores = (c) => { const g = (E.vals[c.id] && typeof E.vals[c.id] === 'object') ? E.vals[c.id] : (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); return g; };
+const valores = (c) => { const g = (E.vals[c.id] && typeof E.vals[c.id] === 'object') ? E.vals[c.id] : (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.paso === 1 && typeof g[f.k] === 'number' && !Number.isInteger(g[f.k])) || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); return g; };
 const visibles = (c, v) => c.campos.filter((f) => !f.si || f.si(v));
 const grupoDe = (c) => GRUPOS.find((g) => g[0] === c.g) || GRUPOS[0];
 const fmtV = (f, v) => f.ops ? T((f.ops.find((o) => o[0] === v[f.k]) || ['', ''])[1]) : F(v[f.k], 3) + (f.uni ? ' ' + f.uni : '');
@@ -273,7 +273,7 @@ function vistaHTML(x, r) {
   if (x.k === 'notas') return `<div class="vis texto notas">${(r.notas || []).map((n) => `<p>${esc(T(n))}</p>`).join('')}</div>`;
   const g = x.g, cab = `<h3>${esc(T(g.tit))}${g.sub ? `<small>${esc(T(g.sub))}</small>` : ''}</h3>`;
   const cu = { linea: grafLinea, polar: grafPolar, planta: grafPlanta, dip: grafDip, circuito: grafCircuito, conector: grafConector, matriz: grafMatriz }[g.tipo];
-  if (cu) return `<div class="vis">${g.tipo === 'matriz' ? '' : cab}${cu(g)}</div>`;
+  if (cu) return `<div class="vis${g.tipo === 'matriz' ? ' vis-dm' : ''}">${g.tipo === 'matriz' ? '' : cab}${cu(g)}</div>`;
   if (g.tipo === 'mapa') return `<div class="vis">${cab}<canvas width="440" height="440" data-mapa="${x.i}" role="img" aria-label="${esc(T(g.tit))}"></canvas><div class="escala"><span>−30 dB</span><span class="b"></span><span>+6 dB</span></div></div>`;
   if (g.tipo === 'color') return `<div class="vis">${cab}<div class="muestra" style="background:${g.hex}"></div></div>`;
   return '';
@@ -325,7 +325,7 @@ function pon(k, val) {
   if (k.startsWith('op:')) { const f = c.campos.find((x) => x.k === k.slice(3)); if (f) { v[f.k] = f.ops[+val][0]; if (f.k === 'esc') delete v.mEsc; } return; }
   const f = c.campos.find((x) => x.k === k); if (f && isFinite(val)) v[f.k] = Math.min(f.max, Math.max(f.min, +val));
 }
-const CLAVES = [[/dante|matriz de audio|suscripci|red de audio|quién escucha/, 'dante'], [/tomas|transformador|suma de vatios/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
+const CLAVES = [[/\bdante\b|matriz de audio|suscripci|red de audio|quién escucha/, 'dante'], [/\btomas\b.*(altavoz|transformador|línea)|transformador|suma de vatios/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
   [/dbu|dbv|voltios/, 'dbu'], [/\bq\b|ancho de banda/, 'qbw'], [/limitador|limiter/, 'limitador'], [/ganancia|amplificador/, 'ampli'], [/70 ?v|100 ?v|línea de/, 'linea100'], [/cable de altavoz|sección|speaker cable/, 'cable'], [/dmx/, 'dmx'], [/rgb|cmy|color/, 'color'], [/proyector/, 'proyector'],
   [/ohm|joule/, 'ohm'], [/kva|kw|amperios|amps/, 'kva'], [/bpm|tempo/, 'bpm'], [/grabaci|recording/, 'grabacion'], [/nota|note/, 'nota'], [/convert|unidades|units/, 'medidas'], [/pines|pinout|xlr|rj45|jack/, 'pines'], [/polar|micrófono|microphone/, 'micros']];
 function pide(t) {
@@ -339,8 +339,8 @@ export default {
   estado: {
     reduce: (x) => { const o = { sel: x.sel }; if (x.vals && x.vals[x.sel]) o.vals = { [x.sel]: x.vals[x.sel] }; if (x.vis && x.vis[x.sel]) o.vis = { [x.sel]: x.vis[x.sel] }; return o; },
     valida: (x) => { const c = CALC.find((k) => k.id === x.sel); if (!c) return null; const o = { sel: c.id, vals: {}, vis: {} }; let fuera = 0;
-      const v = x.vals && x.vals[c.id]; if (v && typeof v === 'object') { const g = {}; Object.keys(v).forEach((k) => { const f = c.campos.find((q) => q.k === k), y = v[k]; if (c.id === 'dante' && (k === 'm' || k === 'mEsc')) { if (k === 'm' && Array.isArray(y) && y.length <= 64 && y.every((z) => typeof z === 'string')) g.m = y; else if (k === 'mEsc' && typeof y === 'string' && y.length < 3) g.mEsc = y; else fuera++; return; }
-        if (f && f.ops ? f.ops.some((op) => op[0] === y) : f && typeof y === 'number' && isFinite(y) && y >= f.min && y <= f.max) g[k] = y; else fuera++; }); o.vals[c.id] = g; }
+      const v = x.vals && x.vals[c.id]; if (v && typeof v === 'object') { const g = {}; Object.keys(v).forEach((k) => { const f = c.campos.find((q) => q.k === k), y = v[k]; if (f && f.brian) { fuera++; return; } if (c.id === 'dante' && (k === 'm' || k === 'mEsc')) { if (k === 'm' && Array.isArray(y) && y.length <= 64 && y.every((z) => typeof z === 'string' && z.length <= 6)) g.m = y; else if (k === 'mEsc' && typeof y === 'string' && y.length < 3) g.mEsc = y; else fuera++; return; }
+        if (f && f.ops ? f.ops.some((op) => op[0] === y) : f && typeof y === 'number' && isFinite(y) && y >= f.min && y <= f.max && !(f.paso === 1 && !Number.isInteger(y))) g[k] = y; else fuera++; }); o.vals[c.id] = g; }
       const w = x.vis && x.vis[c.id]; if (Array.isArray(w) && typeof w[0] === 'string' && /^[\w-]{1,24}$/.test(w[0])) o.vis[c.id] = [w[0]]; else if (w) fuera++;
       return { estado: o, descartados: fuera }; } },
   id: 'audio', nom: 'Audio y escenario', corto: 'AUDIO', ic: 'onda', ejemplo: 'Escríbela: «SPL a 20 m con 98 dB y 1000 W»',
