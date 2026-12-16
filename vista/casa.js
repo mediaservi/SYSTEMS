@@ -485,7 +485,7 @@ document.addEventListener('click', (e) => {
   /* PRO */
   if ((b = q('[data-set]'))) { M().set(b.dataset.set, b.dataset.v); pinta(); return; }
   if ((b = q('[data-pm]'))) { const enV = !!b.closest('#velo .res-todo'); M().pm(b.dataset.pm, +b.dataset.d); pinta(); if (enV) resTodo(); return; }
-  if ((b = q('[data-acc]'))) { M().accion(b.dataset.acc, b); pinta(); return; }
+  if ((b = q('[data-acc]'))) { const ac = b.dataset.acc; M().accion(ac, b); pinta(); if (ac.startsWith('dm:')) { const n = [...document.querySelectorAll('[data-acc]')].find((e) => e.dataset.acc === ac); if (n) n.focus({ preventScroll: true }); } return; }
 });
 /* v3.26 · el idioma acompaña al salto a otra app de la familia (?lang=es|en|ca) */
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('nav.fam a'); if (a) { try { const u = new URL(a.href); u.searchParams.set('lang', idioma()); a.href = u.href; } catch (x) {} } }, true);

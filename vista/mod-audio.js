@@ -1,7 +1,7 @@
-// SYSTEMS · módulo AUDIO: los 29 calculadores de SYSTEMS (calculos.js: acústica, arrays, electrónica de audio, cableado, iluminación y vídeo,
+// SYSTEMS · módulo AUDIO: los 30 calculadores de SYSTEMS (calculos.js: acústica, arrays, electrónica de audio, cableado, iluminación y vídeo,
 // electricidad, música, medidas y referencia) dentro de la misma consola. Las gráficas son las de la versión clásica.
 // Licencia GPL-3.0 · mediaservi.com
-import { CALC, GRUPOS } from '../calculos.js';
+import { CALC, GRUPOS, matrizDe, RED_EQ, RED_TX, RED_RX } from '../calculos.js';
 import { idioma } from '../textos.js';
 import { T, esc, textos, lee, guarda, togs, num, etq } from './util.js';
 import { P as BP } from './listas.js';
@@ -44,6 +44,63 @@ textos({
   "Corriente del amplificador": ["Amplifier current", "Corrent de l'amplificador"],
   "Mínimo del amplificador": ["Amplifier minimum", "Mínim de l'amplificador"],
   "Esquema de conexión": ["Connection diagram", "Esquema de connexió"],
+  /* v3.45 · matriz de audio en red */
+  "Red de audio": ["Audio network", "Xarxa d'àudio"],
+  "Matriz de audio en red · quién escucha a quién": ["Audio network matrix · who listens to whom", "Matriu d'àudio en xarxa · qui escolta a qui"],
+  "Escenario de partida": ["Starting scenario", "Escenari de partida"],
+  "Vídeo a la sala": ["Video to the room", "Vídeo a la sala"],
+  "Procesar con DSP": ["Process with DSP", "Processar amb DSP"],
+  "Dos salas": ["Two rooms", "Dues sales"],
+  "Grabar": ["Record", "Gravar"],
+  "Vacío": ["Empty", "Buit"],
+  "Frecuencia de muestreo": ["Sample rate", "Freqüència de mostreig"],
+  "Matriz de suscripciones": ["Subscription matrix", "Matriu de subscripcions"],
+  "Matriz": ["Matrix", "Matriu"],
+  "Reproductor de vídeo": ["Video player", "Reproductor de vídeo"],
+  "Micrófono de sala": ["Room microphone", "Micròfon de sala"],
+  "Procesador DSP": ["DSP processor", "Processador DSP"],
+  "Grabador": ["Recorder", "Gravador"],
+  "Amplificador A": ["Amplifier A", "Amplificador A"],
+  "Amplificador B": ["Amplifier B", "Amplificador B"],
+  "Vídeo L": ["Video L", "Vídeo L"],
+  "Vídeo R": ["Video R", "Vídeo R"],
+  "Micro sala": ["Room mic", "Micro sala"],
+  "Sala A L": ["Room A L", "Sala A L"],
+  "Sala A R": ["Room A R", "Sala A R"],
+  "Sala B": ["Room B", "Sala B"],
+  "Mezcla grab.": ["Rec. mix", "Mescla grav."],
+  "Entrada 1": ["Input 1", "Entrada 1"],
+  "Entrada 2": ["Input 2", "Entrada 2"],
+  "Entrada 3": ["Input 3", "Entrada 3"],
+  "Entrada 4": ["Input 4", "Entrada 4"],
+  "Grabación L": ["Record L", "Gravació L"],
+  "Grabación R": ["Record R", "Gravació R"],
+  "Altavoz izq.": ["Speaker L", "Altaveu esq."],
+  "Altavoz der.": ["Speaker R", "Altaveu dre."],
+  "Altavoz": ["Speaker", "Altaveu"],
+  "Suscripciones": ["Subscriptions", "Subscripcions"],
+  "canales escuchando": ["channels listening", "canals escoltant"],
+  "Flujos entre equipos": ["Flows between devices", "Fluxos entre equips"],
+  "parejas emisor → receptor": ["sender → receiver pairs", "parelles emissor → receptor"],
+  "Receptores sin señal": ["Receivers with no signal", "Receptors sense senyal"],
+  "entradas sin suscripción": ["inputs with no subscription", "entrades sense subscripció"],
+  "Emisores sin uso": ["Unused senders", "Emissors sense ús"],
+  "salidas que nadie escucha": ["outputs nobody listens to", "sortides que ningú escolta"],
+  "Carga máxima de un equipo": ["Highest load on one device", "Càrrega màxima d'un equip"],
+  "el equipo que más envía": ["the device that sends most", "l'equip que més envia"],
+  "Ocupación del enlace": ["Link usage", "Ocupació de l'enllaç"],
+  "% de 1 Gbps": ["% of 1 Gbps", "% d'1 Gbps"],
+  "estimación": ["estimate", "estimació"],
+  "Avisos": ["Warnings", "Avisos"],
+  "Ninguno": ["None", "Cap"],
+  "Todo coherente": ["All consistent", "Tot coherent"],
+  "Emisor": ["Sender", "Emissor"],
+  "Receptor": ["Receiver", "Receptor"],
+  "Canales": ["Channels", "Canals"],
+  "El procesador reparte audio pero no recibe ninguna señal.": ["The processor outputs audio but receives no signal.", "El processador reparteix àudio però no rep cap senyal."],
+  "Matriz vacía: ningún receptor escucha a nadie.": ["Empty matrix: no receiver listens to anyone.", "Matriu buida: cap receptor no escolta ningú."],
+  "Cada receptor escucha a un solo emisor; un emisor puede llegar a muchos receptores. Pulsa una casilla para suscribir o quitar. Las casillas rayadas no valen: un equipo no se escucha a sí mismo.": ["Each receiver listens to one sender only; one sender can reach many receivers. Tap a cell to subscribe or remove. Hatched cells are not allowed: a device does not listen to itself.", "Cada receptor escolta un sol emissor; un emissor pot arribar a molts receptors. Prem una casella per subscriure o treure. Les caselles ratllades no valen: un equip no s'escolta a si mateix."],
+  "Cifras orientativas: unos 1,5 Mbps por canal a 48 kHz y el doble a 96 kHz. En la práctica: conmutador gigabit gestionado, reloj PTP único, QoS por DSCP y cableado Cat 5e o superior.": ["Indicative figures: about 1.5 Mbps per channel at 48 kHz and double at 96 kHz. In practice: managed gigabit switch, a single PTP clock, DSCP QoS and Cat 5e or better cabling.", "Xifres orientatives: uns 1,5 Mbps per canal a 48 kHz i el doble a 96 kHz. A la pràctica: commutador gigabit gestionat, un sol rellotge PTP, QoS per DSCP i cablejat Cat 5e o superior."],
   "Esquema": ["Diagram", "Esquema"],
   "Carga según el número de altavoces": ["Load by number of speakers", "Càrrega segons el nombre d'altaveus"],
   "altavoces": ["speakers", "altaveus"],
@@ -113,6 +170,23 @@ function grafPlanta(g) {
   return h + `</g><text x="${W / 2}" y="${H - 1}" font-size="11" text-anchor="middle" style="fill:var(--txt)">${F(g.L, 1)} × ${F(g.W, 1)} m</text></svg>`;
 }
 /* v3.44 · esquema de conexión de los altavoces (serie, paralelo o serie-paralelo) y de la carga que ve el amplificador */
+/* v3.45 · matriz de suscripciones: filas = receptores, columnas = emisores; cada casilla es un botón con estado (aria-pressed) */
+function grafMatriz(g) {
+  const on = new Set(g.m.map((x) => x.join('>'))), nt = RED_TX.length, nr = RED_RX.length, primero = (L, i) => !i || L[i - 1][0] !== L[i][0];
+  let h = `<div class="dm" role="group" aria-label="${esc(T(g.tit))}" style="--nt:${nt};--nr:${nr}">`;
+  RED_TX.forEach(([d], i) => { if (!primero(RED_TX, i)) return; let n = 1; while (RED_TX[i + n] && RED_TX[i + n][0] === d) n++; h += `<div class="dm-h dm-eq${n > 1 ? '' : ' vacio'}" style="grid-column:${i + 2}/span ${n};grid-row:1">${n > 1 ? esc(T(RED_EQ[d])) : ''}</div>`; });
+  RED_TX.forEach(([, nom], i) => { h += `<div class="dm-h dm-tx" style="grid-column:${i + 2};grid-row:2"><span>${esc(T(nom))}</span></div>`; });
+  RED_RX.forEach(([dr, nom], r) => {
+    const pr = primero(RED_RX, r), cl = pr ? ' dm-1' : '';
+    h += `<div class="dm-h dm-rx${cl}" style="grid-row:${r + 3};grid-column:1">${pr ? `<small>${esc(T(RED_EQ[dr]))}</small>` : ''}<span>${esc(T(nom))}</span></div>`;
+    RED_TX.forEach(([dt, tn], t) => {
+      const st = `style="grid-row:${r + 3};grid-column:${t + 2}"`;
+      if (dr === dt) h += `<div class="dm-c no${cl}" ${st} aria-hidden="true"></div>`;
+      else { const a = on.has(r + '>' + t); h += `<button type="button" class="dm-c${a ? ' on' : ''}${cl}" ${st} data-acc="dm:${r}:${t}" aria-pressed="${a}" aria-label="${esc(T(RED_EQ[dr]) + ' · ' + T(nom) + ' ← ' + T(RED_EQ[dt]) + ' · ' + T(tn))}">${a ? '●' : ''}</button>`; }
+    });
+  });
+  return h + '</div>';
+}
 function grafCircuito(g) {
   const col = { P: 'var(--rojo)', L: 'var(--ambar)', I: 'var(--verde-txt)', H: 'var(--verde-txt)' }[g.est] || 'var(--verde-txt)', MAXD = 8, W = 480, TOP = 46, BOT = 204, X0 = 128;
   const sp = (x, y, z, lado) => `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 20 : x}" y="${lado ? y + 4 : y + 30}" font-size="14" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt)">${z} Ω</text></g>`;
@@ -179,13 +253,13 @@ try { const g = lee('systems_estado'); if (g && g.vals && CALC.some((c) => c.id 
 const porId = (id) => CALC.find((c) => c.id === id) || CALC[0];
 /* v3.27 · un campo con «brian» toma su valor por defecto del servidor, y si no llega, el del código */
 const defDe = (f) => { if (!f.brian) return f.def; const n = BP(f.brian, f.def); return typeof n === 'number' && isFinite(n) && n >= (f.min ?? -Infinity) && n <= (f.max ?? Infinity) ? n : f.def; };
-const valores = (c) => { const g = E.vals[c.id] || (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); return g; };
+const valores = (c) => { const g = (E.vals[c.id] && typeof E.vals[c.id] === 'object') ? E.vals[c.id] : (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); return g; };
 const visibles = (c, v) => c.campos.filter((f) => !f.si || f.si(v));
 const grupoDe = (c) => GRUPOS.find((g) => g[0] === c.g) || GRUPOS[0];
 const fmtV = (f, v) => f.ops ? T((f.ops.find((o) => o[0] === v[f.k]) || ['', ''])[1]) : F(v[f.k], 3) + (f.uni ? ' ' + f.uni : '');
 
 function vistasDe(r) {
-  const CORTO = { polar: 'Polar', mapa: 'Mapa', linea: 'Curva', planta: 'Planta', dip: 'DIP', color: 'Color', circuito: 'Esquema', conector: 'Conector' };
+  const CORTO = { polar: 'Polar', mapa: 'Mapa', linea: 'Curva', planta: 'Planta', dip: 'DIP', color: 'Color', circuito: 'Esquema', conector: 'Conector', matriz: 'Matriz' };
   const L = (r.grafs || []).map((g, i) => ({ k: 'g' + i, nom: T(g.tit), corto: T(CORTO[g.tipo] || 'Gráfica'), g, i })).filter((x) => x.g.tipo !== 'conector' || grafConector(x.g));
   if (r.tabla) L.push({ k: 'tabla', nom: T('Tabla'), corto: T('Tabla') });
   L.push({ k: 'notas', nom: T('Notas'), corto: T('Notas') }); L.push({ k: 'resumen', nom: T('Resumen'), corto: T('Resumen') });
@@ -198,8 +272,8 @@ function vistaHTML(x, r) {
   if (x.k === 'resumen') return `<div class="vis texto"><div class="resumen">${(r.res || []).map((q) => `<div><div class="t">${esc(T(q[0]))}</div><div class="v${ESTADO[q[1]] ? " " + ESTADO[q[1]] : ""}">${esc(T(String(q[1])))}<small>${esc(T(q[2] || ''))}</small></div>${q[3] ? `<div class="s">${esc(T(q[3]))}</div>` : ''}</div>`).join('') || `<p class="ayuda">${T('Sin más cifras')}</p>`}</div></div>`;
   if (x.k === 'notas') return `<div class="vis texto notas">${(r.notas || []).map((n) => `<p>${esc(T(n))}</p>`).join('')}</div>`;
   const g = x.g, cab = `<h3>${esc(T(g.tit))}${g.sub ? `<small>${esc(T(g.sub))}</small>` : ''}</h3>`;
-  const cu = { linea: grafLinea, polar: grafPolar, planta: grafPlanta, dip: grafDip, circuito: grafCircuito, conector: grafConector }[g.tipo];
-  if (cu) return `<div class="vis">${cab}${cu(g)}</div>`;
+  const cu = { linea: grafLinea, polar: grafPolar, planta: grafPlanta, dip: grafDip, circuito: grafCircuito, conector: grafConector, matriz: grafMatriz }[g.tipo];
+  if (cu) return `<div class="vis">${g.tipo === 'matriz' ? '' : cab}${cu(g)}</div>`;
   if (g.tipo === 'mapa') return `<div class="vis">${cab}<canvas width="440" height="440" data-mapa="${x.i}" role="img" aria-label="${esc(T(g.tit))}"></canvas><div class="escala"><span>−30 dB</span><span class="b"></span><span>+6 dB</span></div></div>`;
   if (g.tipo === 'color') return `<div class="vis">${cab}<div class="muestra" style="background:${g.hex}"></div></div>`;
   return '';
@@ -248,10 +322,10 @@ function pregunta(k) {
 function pon(k, val) {
   const c = porId(E.sel), v = valores(c);
   if (k === 'grupo') { const p = CALC.find((x) => x.g === val); if (p && p.g !== c.g) E.sel = (E.ult && E.ult[val]) || p.id; return; }
-  if (k.startsWith('op:')) { const f = c.campos.find((x) => x.k === k.slice(3)); if (f) v[f.k] = f.ops[+val][0]; return; }
+  if (k.startsWith('op:')) { const f = c.campos.find((x) => x.k === k.slice(3)); if (f) { v[f.k] = f.ops[+val][0]; if (f.k === 'esc') delete v.mEsc; } return; }
   const f = c.campos.find((x) => x.k === k); if (f && isFinite(val)) v[f.k] = Math.min(f.max, Math.max(f.min, +val));
 }
-const CLAVES = [[/tomas|transformador|suma de vatios/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
+const CLAVES = [[/dante|matriz de audio|suscripci|red de audio|quién escucha/, 'dante'], [/tomas|transformador|suma de vatios/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
   [/dbu|dbv|voltios/, 'dbu'], [/\bq\b|ancho de banda/, 'qbw'], [/limitador|limiter/, 'limitador'], [/ganancia|amplificador/, 'ampli'], [/70 ?v|100 ?v|línea de/, 'linea100'], [/cable de altavoz|sección|speaker cable/, 'cable'], [/dmx/, 'dmx'], [/rgb|cmy|color/, 'color'], [/proyector/, 'proyector'],
   [/ohm|joule/, 'ohm'], [/kva|kw|amperios|amps/, 'kva'], [/bpm|tempo/, 'bpm'], [/grabaci|recording/, 'grabacion'], [/nota|note/, 'nota'], [/convert|unidades|units/, 'medidas'], [/pines|pinout|xlr|rj45|jack/, 'pines'], [/polar|micrófono|microphone/, 'micros']];
 function pide(t) {
@@ -265,7 +339,7 @@ export default {
   estado: {
     reduce: (x) => { const o = { sel: x.sel }; if (x.vals && x.vals[x.sel]) o.vals = { [x.sel]: x.vals[x.sel] }; if (x.vis && x.vis[x.sel]) o.vis = { [x.sel]: x.vis[x.sel] }; return o; },
     valida: (x) => { const c = CALC.find((k) => k.id === x.sel); if (!c) return null; const o = { sel: c.id, vals: {}, vis: {} }; let fuera = 0;
-      const v = x.vals && x.vals[c.id]; if (v && typeof v === 'object') { const g = {}; Object.keys(v).forEach((k) => { const f = c.campos.find((q) => q.k === k), y = v[k];
+      const v = x.vals && x.vals[c.id]; if (v && typeof v === 'object') { const g = {}; Object.keys(v).forEach((k) => { const f = c.campos.find((q) => q.k === k), y = v[k]; if (c.id === 'dante' && (k === 'm' || k === 'mEsc')) { if (k === 'm' && Array.isArray(y) && y.length <= 64 && y.every((z) => typeof z === 'string')) g.m = y; else if (k === 'mEsc' && typeof y === 'string' && y.length < 3) g.mEsc = y; else fuera++; return; }
         if (f && f.ops ? f.ops.some((op) => op[0] === y) : f && typeof y === 'number' && isFinite(y) && y >= f.min && y <= f.max) g[k] = y; else fuera++; }); o.vals[c.id] = g; }
       const w = x.vis && x.vis[c.id]; if (Array.isArray(w) && typeof w[0] === 'string' && /^[\w-]{1,24}$/.test(w[0])) o.vis[c.id] = [w[0]]; else if (w) fuera++;
       return { estado: o, descartados: fuera }; } },
@@ -275,7 +349,7 @@ export default {
   reconoce: (t) => CLAVES.some(([re]) => re.test(t.toLowerCase())),
   set: pon, num: pon,
   pm: (k, d) => { const c = porId(E.sel), f = c.campos.find((x) => x.k === k); if (!f) return; const v = valores(c), dec = (String(f.paso).split('.')[1] || '').length; v[f.k] = Math.min(f.max, Math.max(f.min, +(v[f.k] + d * f.paso).toFixed(dec))); },
-  accion: (a) => { const c = porId(E.sel); if (a === 'reset') delete E.vals[c.id]; else if (a.startsWith('c:')) { E.sel = a.slice(2); E.ult = E.ult || {}; E.ult[c.g] = E.sel; } else if (a.startsWith('v:')) { E.vis[c.id] = [a.slice(2)]; } },
+  accion: (a) => { const c = porId(E.sel); if (a === 'reset') delete E.vals[c.id]; else if (a.startsWith('c:')) { E.sel = a.slice(2); E.ult = E.ult || {}; E.ult[c.g] = E.sel; } else if (a.startsWith('v:')) { E.vis[c.id] = [a.slice(2)]; } else if (a.startsWith('dm:') && c.id === 'dante') { const [r, t] = a.slice(3).split(':').map(Number), m = matrizDe(valores(c)), k = r + '>' + t, v = valores(c); if (RED_RX[r] && RED_TX[t] && RED_RX[r][0] !== RED_TX[t][0]) v.m = m.includes(k) ? m.filter((x) => x !== k) : m.filter((x) => x.split('>')[0] !== String(r)).concat(k); } },
   reset: () => { E = { sel: 'spl', vals: {}, vis: {} }; }, foto: () => JSON.parse(JSON.stringify(E)), vuelve: (x) => { if (x) E = x; },
   despues: (raiz, r) => { (r.grafs || []).forEach((g, i) => { if (g.tipo === 'mapa') raiz.querySelectorAll(`canvas[data-mapa="${i}"]`).forEach((cv) => pintarMapa(cv, g)); }); },
 };

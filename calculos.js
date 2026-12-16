@@ -3,7 +3,7 @@
 // Cada calculador declara sus campos y una función calc(v) que devuelve cifras, tablas, gráficas y notas; la interfaz es común (app.js).
 // Los textos van en español y se traducen al pintar (textos.js). Licencia GPL-3.0 · mediaservi.com
 
-export const GRUPOS = [['acustica', 'Acústica'], ['arrays', 'Arrays'], ['electronica', 'Electrónica de audio'], ['cableado', 'Cableado'],
+export const GRUPOS = [['acustica', 'Acústica'], ['arrays', 'Arrays'], ['electronica', 'Electrónica de audio'], ['cableado', 'Cableado'], ['red', 'Red de audio'],
   ['luz', 'Iluminación y vídeo'], ['electricidad', 'Electricidad'], ['musica', 'Música y grabación'], ['medidas', 'Pesos y medidas'], ['referencia', 'Referencia']];
 
 const log10 = Math.log10, PI = Math.PI, RAD = PI / 180;
@@ -81,6 +81,19 @@ const PINES = {
 };
 // tiempos de limitador orientativos según la frecuencia de corte inferior de la vía (release = 16 × ataque)
 const ATAQUES = [[31, 45], [63, 16], [125, 8], [250, 4], [500, 2], [1000, 1], [2000, 0.5], [Infinity, 0.3]];
+
+// ---------- v3.45 · MATRIZ DE AUDIO EN RED (suscripciones tipo Dante) ----------
+export const RED_EQ = ['Reproductor de vídeo', 'Micrófono de sala', 'Procesador DSP', 'Grabador', 'Amplificador A', 'Amplificador B'];
+export const RED_TX = [[0, 'Vídeo L'], [0, 'Vídeo R'], [1, 'Micro sala'], [2, 'Sala A L'], [2, 'Sala A R'], [2, 'Sala B'], [2, 'Mezcla grab.']];
+export const RED_RX = [[2, 'Entrada 1'], [2, 'Entrada 2'], [2, 'Entrada 3'], [2, 'Entrada 4'], [3, 'Grabación L'], [3, 'Grabación R'], [4, 'Altavoz izq.'], [4, 'Altavoz der.'], [5, 'Altavoz']];
+const RED_ESC = { l: [], v: [[6, 0], [7, 1]], s: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4]], d: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4], [8, 5]], g: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4], [8, 5], [4, 6], [5, 6]] };
+/* devuelve la lista de «rx>tx» válida (un emisor por receptor, nunca dentro del mismo equipo); si cambia el escenario, recarga el preajuste */
+export function matrizDe(v) {
+  const ok = (x) => typeof x === 'string' && /^(0|[1-9]\d?)>(0|[1-9]\d?)$/.test(x) && (([r, t]) => r < RED_RX.length && t < RED_TX.length && RED_RX[r][0] !== RED_TX[t][0])(x.split('>').map(Number));
+  if (!Array.isArray(v.m) || v.mEsc !== v.esc) { v.mEsc = v.esc; v.m = (RED_ESC[v.esc] || []).map(([r, t]) => r + '>' + t); }
+  const vistos = new Set(); v.m = v.m.filter((x) => ok(x) && !vistos.has(x.split('>')[0]) && vistos.add(x.split('>')[0]));
+  return v.m;
+}
 
 export const CALC = [
   // ---------- ACÚSTICA ----------
@@ -276,6 +289,23 @@ export const CALC = [
     calc(v, F) { if (v.mag === 'temp') { const c = v.u_temp === 'C' ? v.x : v.u_temp === 'F' ? (v.x - 32) / 1.8 : v.x - 273.15; return { res: [['Celsius', F(c, 2), '°C', ''], ['Fahrenheit', F(c * 1.8 + 32, 2), '°F', ''], ['Kelvin', F(c + 273.15, 2), 'K', '']] }; }
       const U = UNIDADES[v.mag], base = v.x * U.find(u => u[0] === v['u_' + v.mag])[1], cif = (x) => { const a = Math.abs(x); return F(x, a >= 100 ? 1 : a >= 1 ? 3 : 5); };
       return { res: U.map(u => [u[0], cif(base / u[1]), '', '']) }; } },
+  // ---------- RED DE AUDIO ----------
+  { id: 'dante', g: 'red', nom: 'Matriz de audio en red · quién escucha a quién',
+    campos: [{ k: 'esc', lab: 'Escenario de partida', ops: [['v', 'Vídeo a la sala'], ['s', 'Procesar con DSP'], ['d', 'Dos salas'], ['g', 'Grabar'], ['l', 'Vacío']], def: 'v', sel: true }, { k: 'fs', lab: 'Frecuencia de muestreo', ops: [[1, '48 kHz'], [2, '96 kHz']], def: 1 }],
+    calc(v, F) {
+      const m = matrizDe(v).map((x) => x.split('>').map(Number)), mb = v.fs === 2 ? 3 : 1.5;
+      const pares = new Map(); m.forEach(([r, t]) => { const k = RED_TX[t][0] + '>' + RED_RX[r][0]; pares.set(k, (pares.get(k) || 0) + 1); });
+      const envia = new Array(RED_EQ.length).fill(0); pares.forEach((n, k) => { envia[+k.split('>')[0]] += n; });
+      const pico = Math.max(0, ...envia), sinFuente = RED_RX.length - m.length, usados = new Set(m.map((x) => x[1])), sinUso = RED_TX.length - usados.size;
+      const dspSale = m.some(([, t]) => RED_TX[t][0] === 2), dspEntra = m.some(([r]) => RED_RX[r][0] === 2);
+      const avisos = []; if (dspSale && !dspEntra) avisos.push('El procesador reparte audio pero no recibe ninguna señal.'); if (!m.length) avisos.push('Matriz vacía: ningún receptor escucha a nadie.');
+      return { res: [['Suscripciones', String(m.length), '', 'canales escuchando'], ['Flujos entre equipos', String(pares.size), '', 'parejas emisor → receptor'], ['Receptores sin señal', String(sinFuente), '', 'entradas sin suscripción'], ['Emisores sin uso', String(sinUso), '', 'salidas que nadie escucha'],
+        ['Carga máxima de un equipo', F(pico * mb, 1), 'Mbps', 'el equipo que más envía'], ['Ocupación del enlace', F(pico * mb / 10, 2), '% de 1 Gbps', 'estimación'], ['Avisos', avisos.length ? String(avisos.length) : 'Ninguno', '', avisos[0] || 'Todo coherente']],
+        tabla: { cab: ['Emisor', 'Receptor', 'Canales', 'Mbps'], filas: [...pares].map(([k, n]) => { const [a, b] = k.split('>').map(Number); return [RED_EQ[a], RED_EQ[b], String(n), F(n * mb, 1)]; }) },
+        grafs: [{ tipo: 'matriz', tit: 'Matriz de suscripciones', m }],
+        notas: ['Cada receptor escucha a un solo emisor; un emisor puede llegar a muchos receptores. Pulsa una casilla para suscribir o quitar. Las casillas rayadas no valen: un equipo no se escucha a sí mismo.', ...avisos,
+          'Cifras orientativas: unos 1,5 Mbps por canal a 48 kHz y el doble a 96 kHz. En la práctica: conmutador gigabit gestionado, reloj PTP único, QoS por DSCP y cableado Cat 5e o superior.'] };
+    } },
   // ---------- REFERENCIA ----------
   { id: 'pines', g: 'referencia', nom: 'Asignación de pines',
     campos: [{ k: 'con', lab: 'Conector', ops: Object.keys(PINES).map(k => [k, PINES[k][0]]), def: 'xlr3', sel: true }],
