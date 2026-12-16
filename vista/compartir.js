@@ -41,7 +41,7 @@ export function saneaEstado(m, x) {
   Object.keys(o).forEach((k) => {
     if (!Object.prototype.hasOwnProperty.call(x, k)) return;
     if (N[k] || O[k] || B.includes(k) || X[k] || P[k]) { const v = valor(E, k, x[k]); if (v !== undefined) o[k] = v; }
-    else if (typeof x[k] === typeof o[k] && (typeof o[k] !== 'number' || isFinite(x[k])) && (typeof o[k] !== 'string' || x[k].length <= 300) && (typeof o[k] !== 'object' || (Array.isArray(x[k]) === Array.isArray(o[k]) && JSON.stringify(x[k]).length <= 4000))) o[k] = x[k];
+    else if (typeof x[k] === typeof o[k] && (typeof o[k] !== 'number' || isFinite(x[k])) && (typeof o[k] !== 'string' || x[k].length <= 300) && (typeof o[k] !== 'object' || (x[k] !== null && Array.isArray(x[k]) === Array.isArray(o[k]) && JSON.stringify(x[k]).length <= 4000))) o[k] = x[k];
   });
   return o;
 }

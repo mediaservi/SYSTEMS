@@ -528,7 +528,7 @@ html.ss-apila .ss-res .ss-bt2 { font-size: max(11px, calc(var(--s) * 14)); }
 @media (max-height: 560px) { .ss-op-t small { font-size: max(11px, calc(var(--s) * 12)); } }
 /* v3.28 · PRO y la casa común: los mismos rótulos con 11 px como mínimo (en ordenador y TV casi todos ya pasan de 11 px y no cambian) */
 .ic-bt .cod { font-size: max(11px, calc(var(--u) * 9.5)); }
-.num .pm button { font-size: max(11px, calc(var(--u) * 11)); }
+.num .pm button { font-size: max(12px, calc(var(--u) * 11)); }
 .blk-cu .num label { font-size: max(11px, calc(var(--u) * 12)) !important; }
 .sub-t { font-size: max(11px, calc(var(--u) * 11.5)); }
 .alt-t { font-size: max(11px, calc(var(--u) * 11.5)); }
@@ -604,3 +604,4 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 .dm-c.on { background: var(--verde-txt); border-color: var(--verde-txt); }
 .dm-c.no { opacity: .55; border-color: var(--linea); background: repeating-linear-gradient(45deg, transparent 0 4px, var(--tenue) 4px 5px); border-style: dashed; cursor: not-allowed; }
 @media (pointer: coarse) { .dm-c { min-height: 40px; } }
+@media (max-height: 800px) and (pointer: fine) { .dm { grid-template-rows: auto auto repeat(var(--nr), minmax(22px, 1fr)); } .dm-c { min-height: 22px; } }

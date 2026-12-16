@@ -39,6 +39,10 @@ textos({
   "Sin margen": ["No margin", "Sense marge"],
   "Zona cómoda": ["Comfortable zone", "Zona còmoda"],
   "Menos potencia": ["Less power", "Menys potència"],
+  "Potencia admisible de cada altavoz": ["Power rating of each speaker", "Potència admissible de cada altaveu"],
+  "Cada altavoz recibiría más potencia de la que admite: baja la potencia del amplificador o cambia la conexión.": ["Each speaker would receive more power than it can take: lower the amplifier power or change the connection.", "Cada altaveu rebria més potència de la que admet: baixa la potència de l'amplificador o canvia la connexió."],
+  "Altavoces del tipo 3": ["Speakers of type 3", "Altaveus del tipus 3"],
+  "Toma del tipo 3": ["Tap of type 3", "Presa del tipus 3"],
   "añade altavoces": ["add speakers", "afegeix altaveus"],
   "Potencia por altavoz": ["Power per speaker", "Potència per altaveu"],
   "reparto por igual": ["shared equally", "repartiment igual"],
@@ -110,7 +114,7 @@ textos({
   "altavoces": ["speakers", "altaveus"],
   "AMPLI": ["AMP", "AMPLI"],
   "En serie los ohmios se suman; en paralelo se dividen. Serie-paralelo: ramas de dos altavoces en serie conectadas en paralelo (si el número es impar, una rama queda con un solo altavoz).": ["In series the ohms add; in parallel they divide. Series-parallel: branches of two speakers in series connected in parallel (with an odd number, one branch has a single speaker).", "En sèrie els ohms se sumen; en paral·lel es divideixen. Sèrie-paral·lel: branques de dos altaveus en sèrie connectades en paral·lel (si el nombre és senar, una branca té un sol altaveu)."],
-  "Con altavoces idénticos el reparto de potencia es igual, salvo en serie-paralelo con número impar: el altavoz solitario recibe más. Usa un número par. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.": ["With identical speakers the power is shared equally, except in series-parallel with an odd number: the lone speaker gets more. Use an even number. Indicative values: always confirm the minimum load on the amplifier data sheet.", "Amb altaveus idèntics el repartiment de potència és igual en totes les connexions. Valors orientatius: confirma sempre la càrrega mínima a la fitxa de l'amplificador."],
+  "Con altavoces idénticos el reparto de potencia es igual, salvo en serie-paralelo con número impar: el altavoz solitario recibe más. Usa un número par. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.": ["With identical speakers the power is shared equally, except in series-parallel with an odd number: the lone speaker gets more. Use an even number. Indicative values: always confirm the minimum load on the amplifier data sheet.", "Amb altaveus idèntics el repartiment de potència és igual, tret de sèrie-paral·lel amb nombre senar: l'altaveu solitari rep més. Fes servir un nombre parell. Valors orientatius: confirma sempre la càrrega mínima a la fitxa de l'amplificador."],
   "IDEAL: entre el mínimo y 4 veces el mínimo; AL LÍMITE: hasta un 25 % por encima del mínimo; PELIGRO: por debajo del mínimo.": ["IDEAL: between the minimum and 4 times the minimum; AT THE LIMIT: up to 25 % above the minimum; DANGER: below the minimum.", "IDEAL: entre el mínim i 4 vegades el mínim; AL LÍMIT: fins a un 25 % per sobre del mínim; PERILL: per sota del mínim."],
   "Ejemplo": ["Example", "Exemple"],
   "Mis altavoces": ["My speakers", "Els meus altaveus"],
@@ -192,7 +196,7 @@ function grafMatriz(g) {
 }
 function grafCircuito(g) {
   const col = { P: 'var(--rojo)', L: 'var(--ambar)', I: 'var(--verde-txt)', H: 'var(--verde-txt)' }[g.est] || 'var(--verde-txt)', MAXD = 5, W = 380, TOP = 46, BOT = 204, X0 = 134;
-  const sp = (x, y, z, lado) => `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 20 : x}" y="${lado ? y + 4 : y + 30}" font-size="17" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt)">${esc(String(z))} Ω</text></g>`;
+  const sp = (x, y, z, lado) => `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 18 : x}" y="${lado ? y + 4 : y + 30}" font-size="15" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt);paint-order:stroke;stroke:var(--blk);stroke-width:4px">${esc(String(z))} Ω</text></g>`;
   const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
   const n = Math.max(1, Math.round(g.n)), z = g.z;
   let h = `<svg viewBox="0 0 ${W} 236" role="img" aria-label="${esc(T(g.tit) + ': ' + n + ' × ' + z + ' Ω · ' + T(CONEXIONES[g.con] || '') + ' = ' + F(g.zt, 2) + ' Ω · ' + T(ESTADOS_CARGA[g.est] || ''))}">`, mas = '';
@@ -213,7 +217,7 @@ function grafCircuito(g) {
   } else {
     const k = Math.min(n, 4), dx = (W - X0 - 40) / k, xe = X0 + dx * (k - .5);
     h += ln(X0, TOP, xe, TOP) + ln(X0, BOT, xe, BOT);
-    for (let i = 0; i < k; i++) { const x = X0 + dx * (i + .5); h += ln(x, TOP, x, (TOP + BOT) / 2 - 17) + ln(x, (TOP + BOT) / 2 + 17, x, BOT) + sp(x, (TOP + BOT) / 2, z, 1); }
+    for (let i = 0; i < k; i++) { const x = X0 + dx * (i + .5); h += ln(x, TOP, x, (TOP + BOT) / 2 - 17) + ln(x, (TOP + BOT) / 2 + 36, x, BOT) + sp(x, (TOP + BOT) / 2, z, 0); }
     if (n > k) mas = `+${n - k}`;
   }
   if (mas) h += `<text x="${W - 16}" y="${(TOP + BOT) / 2 + 4}" font-size="17" font-weight="800" text-anchor="end" style="fill:var(--tenue)">${mas}</text>`;
@@ -252,11 +256,11 @@ function pintarMapa(cv, g) {
 }
 /* ---------- estado (el mismo de la versión clásica: se comparte) ---------- */
 let E = { sel: 'spl', vals: {}, vis: {} };
-try { const g = lee('systems_estado'); const ob = (x) => x && typeof x === 'object' && !Array.isArray(x); if (ob(g) && ob(g.vals) && CALC.some((c) => c.id === g.sel)) E = Object.assign({}, g, { vis: ob(g.vis) ? g.vis : {} }); } catch (e) {}
+try { const g = lee('systems_estado'); const ob = (x) => x && typeof x === 'object' && !Array.isArray(x); if (ob(g) && ob(g.vals) && CALC.some((c) => c.id === g.sel)) { const ids = new Set(CALC.map((c) => c.id)), vals = {}; Object.keys(g.vals).forEach((k) => { if (ids.has(k) && ob(g.vals[k])) vals[k] = g.vals[k]; }); const ult = {}; if (ob(g.ult)) Object.keys(g.ult).forEach((k) => { if (ids.has(g.ult[k]) && typeof k === 'string') ult[k] = g.ult[k]; }); E = { sel: g.sel, vals, vis: ob(g.vis) ? g.vis : {}, ult }; } } catch (e) {}
 const porId = (id) => CALC.find((c) => c.id === id) || CALC[0];
 /* v3.27 · un campo con «brian» toma su valor por defecto del servidor, y si no llega, el del código */
 const defDe = (f) => { if (!f.brian) return f.def; const n = BP(f.brian, f.def); return typeof n === 'number' && isFinite(n) && n >= (f.min ?? -Infinity) && n <= (f.max ?? Infinity) ? n : f.def; };
-const valores = (c) => { const g = (E.vals[c.id] && typeof E.vals[c.id] === 'object') ? E.vals[c.id] : (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.paso === 1 && typeof g[f.k] === 'number' && !Number.isInteger(g[f.k])) || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); if (c.norm) c.norm(g); return g; };
+const valores = (c) => { const g = (E.vals[c.id] && typeof E.vals[c.id] === 'object' && !Array.isArray(E.vals[c.id])) ? E.vals[c.id] : (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.paso === 1 && typeof g[f.k] === 'number' && !Number.isInteger(g[f.k])) || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); if (c.norm) c.norm(g); return g; };
 const visibles = (c, v) => c.campos.filter((f) => !f.si || f.si(v));
 const grupoDe = (c) => GRUPOS.find((g) => g[0] === c.g) || GRUPOS[0];
 const fmtV = (f, v) => f.ops ? T((f.ops.find((o) => o[0] === v[f.k]) || ['', ''])[1]) : F(v[f.k], 3) + (f.uni ? ' ' + f.uni : '');
@@ -268,11 +272,11 @@ function vistasDe(r) {
   L.push({ k: 'notas', nom: T('Notas'), corto: T('Notas') }); L.push({ k: 'resumen', nom: T('Resumen'), corto: T('Resumen') });
   return L;
 }
-const ESTADO = { [ESTADOS_CARGA.P]: 'mal', [ESTADOS_CARGA.L]: 'av', [ESTADOS_CARGA.I]: 'ok', [ESTADOS_CARGA.H]: 'ok' };
+const COLEST = { mal: 'var(--rojo)', av: 'var(--ambar)', ok: 'var(--verde-txt)' }, CLASE_EST = { P: 'mal', L: 'av', I: 'ok', H: 'ok' };
 function vistaHTML(x, r) {
   if (!x) return '';
   if (x.k === 'tabla') return `<div class="vis texto"><table class="tabla"><thead><tr>${r.tabla.cab.map((h) => `<th>${esc(T(h))}</th>`).join('')}</tr></thead><tbody>${r.tabla.filas.map((f) => `<tr>${f.map((c) => `<td>${esc(T(String(c)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  if (x.k === 'resumen') return `<div class="vis texto"><div class="resumen">${(r.res || []).map((q) => `<div><div class="t">${esc(T(q[0]))}</div><div class="v${ESTADO[q[1]] ? " " + ESTADO[q[1]] : ""}">${esc(T(String(q[1])))}<small>${esc(T(q[2] || ''))}</small></div>${q[3] ? `<div class="s">${esc(T(q[3]))}</div>` : ''}</div>`).join('') || `<p class="ayuda">${T('Sin más cifras')}</p>`}</div></div>`;
+  if (x.k === 'resumen') return `<div class="vis texto"><div class="resumen">${(r.res || []).map((q, i) => `<div><div class="t">${esc(T(q[0]))}</div><div class="v${r.est && i === r.estFila ? " " + CLASE_EST[r.est] : ""}">${esc(T(String(q[1])))}<small>${esc(T(q[2] || ''))}</small></div>${q[3] ? `<div class="s">${esc(T(q[3]))}</div>` : ''}</div>`).join('') || `<p class="ayuda">${T('Sin más cifras')}</p>`}</div></div>`;
   if (x.k === 'notas') return `<div class="vis texto notas">${(r.notas || []).map((n) => `<p>${esc(T(n))}</p>`).join('')}</div>`;
   const g = x.g, cab = `<h3>${esc(T(g.tit))}${g.sub ? `<small>${esc(T(g.sub))}</small>` : ''}</h3>`;
   const cu = { linea: grafLinea, polar: grafPolar, planta: grafPlanta, dip: grafDip, circuito: grafCircuito, conector: grafConector, matriz: grafMatriz }[g.tipo];
@@ -300,8 +304,7 @@ function resultado(r) {
   const L = vistasDe(r).filter((x) => x.k === 'resumen' || x.k === 'notas' || x.k === 'tabla').reverse();
   return L.map((x) => vistaHTML(x, r).replace('class="vis texto', 'class="vis texto vis-r')).join('');
 }
-const COLEST = { mal: 'var(--rojo)', av: 'var(--ambar)', ok: 'var(--verde-txt)' };
-const cifras = (r) => (r.res || []).slice(0, 6).map((q, i) => ({ c: r.c && (r.c.id === 'carga') ? (ESTADO[q[1]] ? COLEST[ESTADO[q[1]]] : 'var(--azul)') : undefined, t: q[0], v: T(String(q[1])), u: T(q[2] || ''), s: q[3] ? T(q[3]) : (i === 5 && r.res.length > 6 ? r.res.slice(6).map((z) => T(z[0]) + ' ' + T(String(z[1])) + ' ' + T(z[2] || '')).join(' · ') : ''), ic: 'grafica' }));
+const cifras = (r) => (r.res || []).slice(0, 6).map((q, i) => ({ c: r.est ? (i === r.estFila ? COLEST[CLASE_EST[r.est]] : 'var(--azul)') : undefined, t: q[0], v: T(String(q[1])), u: T(q[2] || ''), s: q[3] ? T(q[3]) : (i === 5 && r.res.length > 6 ? r.res.slice(6).map((z) => T(z[0]) + ' ' + T(String(z[1])) + ' ' + T(z[2] || '')).join(' · ') : ''), ic: 'grafica' }));
 function campoHTML(f, v) {
   if (f.ops) { if (f.sel || f.ops.length > 4) return etq(f.lab) + `<select class="sel" data-sel="op:${f.k}" aria-label="${esc(T(f.lab))}">${f.ops.map((o, i) => `<option value="${i}"${o[0] === v[f.k] ? ' selected' : ''}>${esc(T(o[1]))}</option>`).join('')}</select>`;
     return etq(f.lab) + togs('op:' + f.k, f.ops.map((o, i) => [i, o[1]]), f.ops.findIndex((o) => o[0] === v[f.k]), f.ops.length === 2 ? 'dos' : ''); }
@@ -341,7 +344,7 @@ function pide(t) {
 export default {
   /* v3.32 · el enlace compartido lleva el calculador abierto, sus valores y su vista; al abrirlo se validan con los del calculador */
   estado: {
-    reduce: (x) => { const o = { sel: x.sel }; if (x.vals && x.vals[x.sel]) o.vals = { [x.sel]: x.vals[x.sel] }; if (x.vis && x.vis[x.sel]) o.vis = { [x.sel]: x.vis[x.sel] }; return o; },
+    reduce: (x) => { const o = { sel: x.sel }; if (x.vals && x.vals[x.sel]) { const v = Object.assign({}, x.vals[x.sel]), c0 = CALC.find((k) => k.id === x.sel); (c0 ? c0.campos : []).forEach((f) => { if (f.brian) delete v[f.k]; }); o.vals = { [x.sel]: v }; } if (x.vis && x.vis[x.sel]) o.vis = { [x.sel]: x.vis[x.sel] }; return o; },
     valida: (x) => { const c = CALC.find((k) => k.id === x.sel); if (!c) return null; const o = { sel: c.id, vals: {}, vis: {} }; let fuera = 0;
       const v = x.vals && x.vals[c.id]; if (v && typeof v === 'object') { const g = {}; Object.keys(v).forEach((k) => { const f = c.campos.find((q) => q.k === k), y = v[k]; if (f && f.brian) { fuera++; return; } if (c.extra && Object.hasOwn(c.extra, k)) { const z = c.extra[k](y); if (z !== undefined) g[k] = z; else fuera++; return; }
         if (f && f.ops ? f.ops.some((op) => op[0] === y) : f && typeof y === 'number' && isFinite(y) && y >= f.min && y <= f.max && !(f.paso === 1 && !Number.isInteger(y))) g[k] = y; else fuera++; }); o.vals[c.id] = g; }

@@ -10,7 +10,7 @@
 @font-face { font-family: 'Share Tech Mono'; font-weight: 400; font-display: swap; src: url(../assets/fonts/share-tech-mono-latin-400-normal.woff2) format('woff2'); }
 :root { --u: min(calc(100vw / 1920), calc(100dvh / 1080)); color-scheme: dark;
   --fondo: #0e0e11; --franja: #17171b; --franja2: #1c1c21; --blk: #1b1b20; --blk2: #232329; --linea: #34343c; --txt: #f1f1f4; --tenue: #9a9aa5; --campo: #101013;
-  --verde: #00ff04; --verde-txt: #00ff04; --violeta: #a033ff; --azul: #00b4ff; --ambar: #ffb000; --rojo: #ff4d5e; --sombra: 0 calc(var(--u) * 6) calc(var(--u) * 18) rgba(0, 0, 0, .45); }
+  --verde: #00ff04; --verde-txt: #00ff04; --violeta: #a033ff; --azul: #00b4ff; --ambar: #ffb000; --rojo: #ff6674; --sombra: 0 calc(var(--u) * 6) calc(var(--u) * 18) rgba(0, 0, 0, .45); }
 /* modo claro: gris claro, no blanco */
 :root[data-tema="claro"] { color-scheme: light; --fondo: #b9bcc3; --franja: #d3d5da; --franja2: #c8cad0; --blk: #e3e4e8; --blk2: #d6d8dd; --linea: #a4a7b0; --txt: #17181c; --tenue: #555963; --campo: #f0f1f3;
   --verde-txt: #0a7f0d; --violeta: #7a14d6; --azul: #0071b8; --ambar: #a86a00; --rojo: #c8182c; --sombra: 0 calc(var(--u) * 5) calc(var(--u) * 14) rgba(40, 44, 56, .28); }
@@ -129,7 +129,7 @@ select.sel { width: 100%; min-width: 0; border: 1px solid var(--verde-txt); back
 /* temas más grises: el oscuro ya no es negro y el claro ya no es casi blanco */
 :root { --fondo: #2b2c31; --franja: #2b2c31; --franja2: #2b2c31; --blk: #313238; --blk2: #3a3c43; --linea: #53555e; --txt: #eeeef1; --tenue: #abadb7; --campo: #1f2024; }
 :root[data-tema="claro"] { --fondo: #a6a9b0; --franja: #a6a9b0; --franja2: #a6a9b0; --blk: #b3b6bc; --blk2: #babdc3; --linea: #83868f; --txt: #141519; --tenue: #3c3f47; --campo: #ced1d6;
-  --verde-txt: #05480a; --violeta: #5a0aa8; --azul: #004f85; --ambar: #6b4300; --rojo: #9a0f20; }
+  --verde-txt: #05480a; --violeta: #5a0aa8; --azul: #004f85; --ambar: #5a3800; --rojo: #880b1b; }
 /* los bloques no enseñan su marco: la plantilla ordena, no se dibuja */
 .franja, .f-f1 { border: 0; }
 .franja > * + * { border-left: 0; }

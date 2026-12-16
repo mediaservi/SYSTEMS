@@ -87,7 +87,7 @@ textos({
 /* ---------- estado de la casa ---------- */
 const G = Object.assign({ mod: 'elec', vista: 'simple', tema: 'oscuro', texto: '' }, lee('systems_casa') || {});
 /* v3.48 · lo guardado en el navegador se valida: un valor fuera de su lista o de tipo raro vuelve al de fábrica */
-if (!['elec', 'disp', 'senal', 'audio', 'sonido', 'video', 'camaras', 'control'].includes(G.mod)) G.mod = 'elec';
+if (!MODS.some((m) => m.id === G.mod)) G.mod = 'elec';
 if (!['simple', 'pro'].includes(G.vista)) G.vista = 'simple';
 if (!['oscuro', 'claro'].includes(G.tema)) G.tema = 'oscuro';
 if (typeof G.texto !== 'string') G.texto = ''; G.texto = G.texto.slice(0, 300);

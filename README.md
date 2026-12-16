@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.48 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.49 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,11 +14,10 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.48)
-- Lo guardado en el navegador (los 8 módulos, la casa, el proyecto y las copias de equipos y BRIAN) se valida al abrir con las mismas reglas que un enlace compartido: lo que no vale vuelve al valor de fábrica.
-- Esquema de carga del amplificador más grande y legible; la matriz de red cabe entera a 1280 × 720.
-- Limpieza interna: la matriz de red vive en `comun/red-audio.js` y se engancha a la vista con ganchos del calculador (sin casos especiales); estados y conexiones de carga en un solo sitio; el cálculo de la matriz ya no modifica sus datos.
-- Comprobado: los 30 calculadores dan exactamente los mismos resultados que en v3.47 (valores por defecto, mínimos y máximos) y los 8 módulos se pintan igual en SIMPLE y PRO.
+## Cambios de la versión actual (v3.49)
+- Carga del amplificador: campo «Potencia admisible de cada altavoz» con aviso si se supera; rótulos de ohmios bajo cada altavoz (sin solapes); el estado lo da el cálculo, no el texto.
+- Línea de 70 / 100 V: tercer tipo de toma en «Mis altavoces»; el enlace compartido ya no manda el margen de BRIAN (sin falso aviso de dato descartado).
+- Estado guardado de AUDIO validado del todo (últimos usados, valores por calculador); texto en catalán corregido; rojo y ámbar con más contraste; matriz de red cabe entera en pantallas bajas.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

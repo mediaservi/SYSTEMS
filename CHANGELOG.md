@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.48
+- El estado guardado en el navegador se valida al abrir; matriz de red en `comun/red-audio.js`; esquema de carga más grande.
+
 ## v3.47
 - Altavoces de 2 y 6 Ω en la carga; cifras con el color del estado; buscador en inglés y catalán para los calculadores nuevos.
 
