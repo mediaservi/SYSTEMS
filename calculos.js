@@ -3,9 +3,11 @@
 // Cada calculador declara sus campos y una función calc(v) que devuelve cifras, tablas, gráficas y notas; la interfaz es común (app.js).
 // Los textos van en español y se traducen al pintar (textos.js). Licencia GPL-3.0 · mediaservi.com
 
+import { RED_EQ, RED_TX, RED_RX, matrizDe, normaliza, accionMatriz, REDEXTRA } from './comun/red-audio.js';
 export const GRUPOS = [['acustica', 'Acústica'], ['arrays', 'Arrays'], ['electronica', 'Electrónica de audio'], ['cableado', 'Cableado'], ['red', 'Red de audio'],
   ['luz', 'Iluminación y vídeo'], ['electricidad', 'Electricidad'], ['musica', 'Música y grabación'], ['medidas', 'Pesos y medidas'], ['referencia', 'Referencia']];
 
+export const ESTADOS_CARGA = { P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' }, CONEXIONES = { p: 'Paralelo', s: 'Serie', sp: 'Serie-paralelo' };
 const log10 = Math.log10, PI = Math.PI, RAD = PI / 180;
 export const cSonido = (t) => 331.3 * Math.sqrt(1 + t / 273.15);          // m/s en aire seco a t °C
 const db = (x) => 20 * log10(Math.max(x, 1e-12));
@@ -81,19 +83,6 @@ const PINES = {
 };
 // tiempos de limitador orientativos según la frecuencia de corte inferior de la vía (release = 16 × ataque)
 const ATAQUES = [[31, 45], [63, 16], [125, 8], [250, 4], [500, 2], [1000, 1], [2000, 0.5], [Infinity, 0.3]];
-
-// ---------- v3.45 · MATRIZ DE AUDIO EN RED (suscripciones tipo Dante) ----------
-export const RED_EQ = ['Reproductor de vídeo', 'Micrófono de sala', 'Procesador DSP', 'Grabador', 'Amplificador A', 'Amplificador B'];
-export const RED_TX = [[0, 'Vídeo L'], [0, 'Vídeo R'], [1, 'Micro sala'], [2, 'Sala A L'], [2, 'Sala A R'], [2, 'Sala B'], [2, 'Mezcla grab.']];
-export const RED_RX = [[2, 'Entrada 1'], [2, 'Entrada 2'], [2, 'Entrada 3'], [2, 'Entrada 4'], [3, 'Grabación L'], [3, 'Grabación R'], [4, 'Altavoz izq.'], [4, 'Altavoz der.'], [5, 'Altavoz']];
-const RED_ESC = { l: [], v: [[6, 0], [7, 1]], s: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4]], d: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4], [8, 5]], g: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4], [8, 5], [4, 6], [5, 6]] };
-/* devuelve la lista de «rx>tx» válida (un emisor por receptor, nunca dentro del mismo equipo); si cambia el escenario, recarga el preajuste */
-export function matrizDe(v) {
-  const ok = (x) => typeof x === 'string' && /^(0|[1-9]\d?)>(0|[1-9]\d?)$/.test(x) && (([r, t]) => r < RED_RX.length && t < RED_TX.length && RED_RX[r][0] !== RED_TX[t][0])(x.split('>').map(Number));
-  if (!Array.isArray(v.m) || v.mEsc !== v.esc) { v.mEsc = v.esc; v.m = (Object.hasOwn(RED_ESC, v.esc) ? RED_ESC[v.esc] : []).map(([r, t]) => r + '>' + t); }
-  const vistos = new Set(); v.m = v.m.filter((x) => ok(x) && !vistos.has(x.split('>')[0]) && vistos.add(x.split('>')[0]));
-  return v.m;
-}
 
 export const CALC = [
   // ---------- ACÚSTICA ----------
@@ -215,9 +204,9 @@ export const CALC = [
       { k: 'pot', lab: 'Potencia del amplificador a esa carga', uni: 'W', def: 800, min: 1, max: 20000, paso: 50 }],
     calc(v, F) {
       const nn = Math.max(1, Math.round(v.n)); v = { ...v, n: nn }; const z = cargaZ(v.n, v.z, v.con), est = z < v.min - 1e-9 ? 'P' : z < v.min * 1.25 ? 'L' : z <= v.min * 4 ? 'I' : 'H', P = v.pot, V = Math.sqrt(P * z);
-      const TX = { P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' }, AY = { P: 'Demasiada corriente: el amplificador se calienta, se protege o se apaga. Cambia la conexión o usa una línea de 100 V.', L: 'Funciona, pero sin margen: cuida la ventilación y el volumen.', I: 'Zona cómoda: el amplificador trabaja tranquilo y da buen volumen.', H: 'Seguro, pero con tantos ohmios el amplificador entrega menos potencia: sonará con menos volumen.' };
+      const TX = ESTADOS_CARGA, AY = { P: 'Demasiada corriente: el amplificador se calienta, se protege o se apaga. Cambia la conexión o usa una línea de 100 V.', L: 'Funciona, pero sin margen: cuida la ventilación y el volumen.', I: 'Zona cómoda: el amplificador trabaja tranquilo y da buen volumen.', H: 'Seguro, pero con tantos ohmios el amplificador entrega menos potencia: sonará con menos volumen.' };
       const CORTO = { P: 'Corriente excesiva', L: 'Sin margen', I: 'Zona cómoda', H: 'Menos potencia' }, ns = Array.from({ length: Math.max(24, v.n) }, (_, i) => i + 1), solos = v.con === 'sp' ? v.n % 2 : 0, Pmax = solos ? P / (Math.floor(v.n / 2) / 2 + 1) : P / v.n;
-      const serie = (c) => ({ nom: ({ p: 'Paralelo', s: 'Serie', sp: 'Serie-paralelo' })[c], color: ({ p: '#00ff04', s: '#ffb000', sp: '#00b4ff' })[c], ys: ns.map(n => cargaZ(n, v.z, c)) });
+      const serie = (c) => ({ nom: CONEXIONES[c], color: ({ p: '#00ff04', s: '#ffb000', sp: '#00b4ff' })[c], ys: ns.map(n => cargaZ(n, v.z, c)) });
       return { res: [['El amplificador ve', F(z, 2), 'Ω', TX[est]], ['Estado', TX[est], '', CORTO[est]], ['Potencia por altavoz', F(Pmax, 1), 'W', solos ? 'el solitario, el más cargado' : 'reparto por igual'], ['Tensión en la línea', F(V, 1), 'V', 'RMS a esa potencia'], ['Corriente del amplificador', F(V / z, 2), 'A', 'RMS'], ['Mínimo del amplificador', F(v.min, 0), 'Ω', '']],
         grafs: [{ tipo: 'circuito', tit: 'Esquema de conexión', n: v.n, z: v.z, con: v.con, zt: z, est }, { tipo: 'linea', tit: 'Carga según el número de altavoces', log: false, xs: ns, xlab: 'altavoces', ylab: 'Ω', marca: v.n, ymin: 0, ymax: Math.min(64, Math.max(16, v.min * 4, z * 1.2)), series: [serie('p'), serie('s'), serie('sp')] }],
         notas: [AY[est], 'En serie los ohmios se suman; en paralelo se dividen. Serie-paralelo: ramas de dos altavoces en serie conectadas en paralelo (si el número es impar, una rama queda con un solo altavoz).', 'Con altavoces idénticos el reparto de potencia es igual, salvo en serie-paralelo con número impar: el altavoz solitario recibe más. Usa un número par. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.', 'IDEAL: entre el mínimo y 4 veces el mínimo; AL LÍMITE: hasta un 25 % por encima del mínimo; PELIGRO: por debajo del mínimo.'] }; } },
@@ -291,6 +280,7 @@ export const CALC = [
       return { res: U.map(u => [u[0], cif(base / u[1]), '', '']) }; } },
   // ---------- RED DE AUDIO ----------
   { id: 'dante', g: 'red', nom: 'Matriz de audio en red',
+    norm: normaliza, onAcc: accionMatriz, extra: REDEXTRA, alCambiar: (k, v) => { if (k === 'esc') delete v.m; },
     campos: [{ k: 'esc', lab: 'Cargar escenario (borra tus cambios)', ops: [['v', 'Vídeo a la sala'], ['s', 'Procesar con DSP'], ['d', 'Dos salas'], ['g', 'Grabar'], ['l', 'Vacío']], def: 'v', sel: true }, { k: 'fs', lab: 'Frecuencia de muestreo', ops: [[1, '48 kHz'], [2, '96 kHz']], def: 1 }],
     calc(v, F) {
       const m = matrizDe(v).map((x) => x.split('>').map(Number)), mb = v.fs === 2 ? 3 : 1.5;

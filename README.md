@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.47 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.48 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,9 +14,11 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.47)
-- Carga del amplificador: altavoces de 2 y 6 Ω; las cifras del pie llevan el color del estado (rojo / ámbar / verde). Línea de 70 / 100 V: aviso «añade altavoces» si no hay ninguno.
-- El buscador entiende también inglés y catalán para los calculadores nuevos; casillas «no válidas» más apagadas en la matriz.
+## Cambios de la versión actual (v3.48)
+- Lo guardado en el navegador (los 8 módulos, la casa, el proyecto y las copias de equipos y BRIAN) se valida al abrir con las mismas reglas que un enlace compartido: lo que no vale vuelve al valor de fábrica.
+- Esquema de carga del amplificador más grande y legible; la matriz de red cabe entera a 1280 × 720.
+- Limpieza interna: la matriz de red vive en `comun/red-audio.js` y se engancha a la vista con ganchos del calculador (sin casos especiales); estados y conexiones de carga en un solo sitio; el cálculo de la matriz ya no modifica sus datos.
+- Comprobado: los 30 calculadores dan exactamente los mismos resultados que en v3.47 (valores por defecto, mínimos y máximos) y los 8 módulos se pintan igual en SIMPLE y PRO.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

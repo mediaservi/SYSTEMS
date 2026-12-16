@@ -14,7 +14,7 @@ export const esInterno = () => { try { return !!localStorage.getItem(LLAVE_K); }
 export const urlInterno = () => ADMIN_URL + '?accion=llave&vuelta=' + encodeURIComponent(location.href.split('#')[0]);
 export const salirInterno = () => { try { localStorage.removeItem(LLAVE_K); } catch (e) {} location.reload(); };
 let PANEL = null, ORIGEN = 'fabrica';
-try { const c = JSON.parse(localStorage.getItem('sc_eq1') || 'null'); if (c && c.marcas) { PANEL = c; ORIGEN = 'copia'; } } catch (e) {}
+try { const c = JSON.parse(localStorage.getItem('sc_eq1') || 'null'); if (c && typeof c === 'object' && c.marcas && typeof c.marcas === 'object' && !Array.isArray(c.marcas)) { PANEL = c; ORIGEN = 'copia'; } } catch (e) {}
 /* v3.38 · origen y fecha de la lista de equipos: en vivo (recién leída), copia guardada (sin conexión) o de fábrica */
 const fechaDe = (j) => { const v = j && (j.actualizado || j.fecha || j.sync || j.generado); const d = v ? new Date(v) : null; return d && isFinite(d) ? d.getTime() : null; };
 export function infoLista() { let t = null; try { t = +localStorage.getItem('systems_eq_t') || null; } catch (e) {} return { origen: ORIGEN, fecha: fechaDe(PANEL) || (ORIGEN === 'fabrica' ? null : t) }; }
@@ -40,7 +40,7 @@ export function equipos(tipos, marca) {
 export const tieneMarca = (k) => !!marcas()[k];
 /* v2.1 · los parámetros del cálculo los decide el servidor (?accion=brian&app=SYSTEMS); copia guardada para funcionar sin conexión */
 let BRIAN = null;
-try { const b = JSON.parse(localStorage.getItem('sc_brian1') || 'null'); if (b && b.params) BRIAN = b; } catch (e) {}
+try { const b = JSON.parse(localStorage.getItem('sc_brian1') || 'null'); if (b && typeof b === 'object' && b.params && typeof b.params === 'object' && !Array.isArray(b.params)) BRIAN = b; } catch (e) {}
 /* v2.4 · el motor común de electrónica LED toma sus capacidades de los parámetros (tema de app TODAS, el mismo que SCREENS) */
 const fijaElec = () => { try { const el = globalThis.SC_ELEC; if (el && el.fijaParams) el.fijaParams(BRIAN ? BRIAN.params : null); } catch (e) {} };
 fijaElec();

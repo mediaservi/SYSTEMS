@@ -1,7 +1,8 @@
 // SYSTEMS · módulo AUDIO: los 30 calculadores de SYSTEMS (calculos.js: acústica, arrays, electrónica de audio, cableado, iluminación y vídeo,
 // electricidad, música, medidas y referencia) dentro de la misma consola. Las gráficas son las de la versión clásica.
 // Licencia GPL-3.0 · mediaservi.com
-import { CALC, GRUPOS, matrizDe, RED_EQ, RED_TX, RED_RX } from '../calculos.js';
+import { CALC, GRUPOS, ESTADOS_CARGA, CONEXIONES } from '../calculos.js';
+import { RED_EQ, RED_TX, RED_RX } from '../comun/red-audio.js';
 import { idioma } from '../textos.js';
 import { T, esc, textos, lee, guarda, togs, num, etq } from './util.js';
 import { P as BP } from './listas.js';
@@ -190,13 +191,13 @@ function grafMatriz(g) {
   return h + '</div>';
 }
 function grafCircuito(g) {
-  const col = { P: 'var(--rojo)', L: 'var(--ambar)', I: 'var(--verde-txt)', H: 'var(--verde-txt)' }[g.est] || 'var(--verde-txt)', MAXD = 8, W = 480, TOP = 46, BOT = 204, X0 = 128;
-  const sp = (x, y, z, lado) => `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 20 : x}" y="${lado ? y + 4 : y + 30}" font-size="14" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt)">${esc(String(z))} Ω</text></g>`;
+  const col = { P: 'var(--rojo)', L: 'var(--ambar)', I: 'var(--verde-txt)', H: 'var(--verde-txt)' }[g.est] || 'var(--verde-txt)', MAXD = 5, W = 380, TOP = 46, BOT = 204, X0 = 134;
+  const sp = (x, y, z, lado) => `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 20 : x}" y="${lado ? y + 4 : y + 30}" font-size="17" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt)">${esc(String(z))} Ω</text></g>`;
   const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
   const n = Math.max(1, Math.round(g.n)), z = g.z;
-  let h = `<svg viewBox="0 0 ${W} 250" role="img" aria-label="${esc(T(g.tit) + ': ' + n + ' × ' + z + ' Ω · ' + T({ p: 'Paralelo', s: 'Serie', sp: 'Serie-paralelo' }[g.con] || '') + ' = ' + F(g.zt, 2) + ' Ω · ' + T(({ P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' })[g.est] || ''))}">`, mas = '';
-  const amp = `<rect x="14" y="88" width="76" height="74" rx="9" fill="var(--blk)" stroke="${col}" stroke-width="2.5"/><text x="52" y="120" font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(T('AMPLI'))}</text><text x="52" y="142" font-size="15" font-weight="800" text-anchor="middle" style="fill:${col}">${esc(F(g.zt, 2))} Ω</text><text x="52" y="157" font-size="10" font-weight="800" text-anchor="middle" style="fill:${col}">${g.est === 'P' ? '▲ ' : g.est === 'L' ? '! ' : '✓ '}${esc(T(({ P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' })[g.est] || ''))}</text><text x="97" y="98" font-size="14" font-weight="800" style="fill:var(--txt)">+</text><text x="97" y="152" font-size="14" font-weight="800" style="fill:var(--txt)">−</text>`;
-  h += ln(90, 106, 112, 106) + ln(112, 106, 112, TOP) + ln(112, TOP, X0, TOP) + ln(90, 144, 112, 144) + ln(112, 144, 112, BOT) + ln(112, BOT, X0, BOT);
+  let h = `<svg viewBox="0 0 ${W} 236" role="img" aria-label="${esc(T(g.tit) + ': ' + n + ' × ' + z + ' Ω · ' + T(CONEXIONES[g.con] || '') + ' = ' + F(g.zt, 2) + ' Ω · ' + T(ESTADOS_CARGA[g.est] || ''))}">`, mas = '';
+  const amp = `<rect x="8" y="84" width="90" height="82" rx="9" fill="var(--blk)" stroke="${col}" stroke-width="2.5"/><text x="52" y="112" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(T('AMPLI'))}</text><text x="52" y="136" font-size="17" font-weight="800" text-anchor="middle" style="fill:${col}">${esc(F(g.zt, 2))} Ω</text><text x="52" y="157" font-size="12" font-weight="800" text-anchor="middle" style="fill:${col}">${g.est === 'P' ? '▲ ' : g.est === 'L' ? '! ' : '✓ '}${esc(T(ESTADOS_CARGA[g.est] || ''))}</text><text x="104" y="100" font-size="16" font-weight="800" style="fill:var(--txt)">+</text><text x="104" y="154" font-size="16" font-weight="800" style="fill:var(--txt)">−</text>`;
+  h += ln(98, 106, 118, 106) + ln(118, 106, 118, TOP) + ln(118, TOP, X0, TOP) + ln(98, 144, 118, 144) + ln(118, 144, 118, BOT) + ln(118, BOT, X0, BOT);
   if (g.con === 's') {
     const k = Math.min(n, MAXD), dx = (W - X0 - 40) / k, xe = X0 + dx * k;
     h += ln(X0, TOP, xe, TOP) + ln(xe, TOP, xe, BOT) + ln(X0, BOT, xe, BOT);
@@ -210,12 +211,12 @@ function grafCircuito(g) {
       h += ln(x, TOP, x, BOT) + ys.map((y) => sp(x, y, z, 1)).join(''); }
     if (Math.floor(n / 2) + (n % 2) > ramas.length) mas = `+${Math.floor(n / 2) + (n % 2) - ramas.length}`;
   } else {
-    const k = Math.min(n, MAXD), dx = (W - X0 - 40) / k, xe = X0 + dx * (k - .5);
+    const k = Math.min(n, 4), dx = (W - X0 - 40) / k, xe = X0 + dx * (k - .5);
     h += ln(X0, TOP, xe, TOP) + ln(X0, BOT, xe, BOT);
     for (let i = 0; i < k; i++) { const x = X0 + dx * (i + .5); h += ln(x, TOP, x, (TOP + BOT) / 2 - 17) + ln(x, (TOP + BOT) / 2 + 17, x, BOT) + sp(x, (TOP + BOT) / 2, z, 1); }
     if (n > k) mas = `+${n - k}`;
   }
-  if (mas) h += `<text x="${W - 16}" y="${(TOP + BOT) / 2 + 4}" font-size="15" font-weight="800" text-anchor="end" style="fill:var(--tenue)">${mas}</text>`;
+  if (mas) h += `<text x="${W - 16}" y="${(TOP + BOT) / 2 + 4}" font-size="17" font-weight="800" text-anchor="end" style="fill:var(--tenue)">${mas}</text>`;
   return h + amp + `</svg>`;
 }
 function grafDip(g) {
@@ -255,7 +256,7 @@ try { const g = lee('systems_estado'); const ob = (x) => x && typeof x === 'obje
 const porId = (id) => CALC.find((c) => c.id === id) || CALC[0];
 /* v3.27 · un campo con «brian» toma su valor por defecto del servidor, y si no llega, el del código */
 const defDe = (f) => { if (!f.brian) return f.def; const n = BP(f.brian, f.def); return typeof n === 'number' && isFinite(n) && n >= (f.min ?? -Infinity) && n <= (f.max ?? Infinity) ? n : f.def; };
-const valores = (c) => { const g = (E.vals[c.id] && typeof E.vals[c.id] === 'object') ? E.vals[c.id] : (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.paso === 1 && typeof g[f.k] === 'number' && !Number.isInteger(g[f.k])) || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); return g; };
+const valores = (c) => { const g = (E.vals[c.id] && typeof E.vals[c.id] === 'object') ? E.vals[c.id] : (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.paso === 1 && typeof g[f.k] === 'number' && !Number.isInteger(g[f.k])) || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); if (c.norm) c.norm(g); return g; };
 const visibles = (c, v) => c.campos.filter((f) => !f.si || f.si(v));
 const grupoDe = (c) => GRUPOS.find((g) => g[0] === c.g) || GRUPOS[0];
 const fmtV = (f, v) => f.ops ? T((f.ops.find((o) => o[0] === v[f.k]) || ['', ''])[1]) : F(v[f.k], 3) + (f.uni ? ' ' + f.uni : '');
@@ -267,7 +268,7 @@ function vistasDe(r) {
   L.push({ k: 'notas', nom: T('Notas'), corto: T('Notas') }); L.push({ k: 'resumen', nom: T('Resumen'), corto: T('Resumen') });
   return L;
 }
-const ESTADO = { 'PELIGRO': 'mal', 'AL LÍMITE': 'av', 'IDEAL': 'ok', 'HOLGADO': 'ok' };
+const ESTADO = { [ESTADOS_CARGA.P]: 'mal', [ESTADOS_CARGA.L]: 'av', [ESTADOS_CARGA.I]: 'ok', [ESTADOS_CARGA.H]: 'ok' };
 function vistaHTML(x, r) {
   if (!x) return '';
   if (x.k === 'tabla') return `<div class="vis texto"><table class="tabla"><thead><tr>${r.tabla.cab.map((h) => `<th>${esc(T(h))}</th>`).join('')}</tr></thead><tbody>${r.tabla.filas.map((f) => `<tr>${f.map((c) => `<td>${esc(T(String(c)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -325,7 +326,7 @@ function pregunta(k) {
 function pon(k, val) {
   const c = porId(E.sel), v = valores(c);
   if (k === 'grupo') { const p = CALC.find((x) => x.g === val); if (p && p.g !== c.g) E.sel = (E.ult && E.ult[val]) || p.id; return; }
-  if (k.startsWith('op:')) { const f = c.campos.find((x) => x.k === k.slice(3)); if (f) { v[f.k] = f.ops[+val][0]; if (f.k === 'esc') delete v.mEsc; } return; }
+  if (k.startsWith('op:')) { const f = c.campos.find((x) => x.k === k.slice(3)); if (f) { v[f.k] = f.ops[+val][0]; if (c.alCambiar) c.alCambiar(f.k, v); } return; }
   const f = c.campos.find((x) => x.k === k); if (f && isFinite(val)) v[f.k] = Math.min(f.max, Math.max(f.min, +val));
 }
 const CLAVES = [[/\bdante\b|matriz de audio|suscripci|red de audio|quién escucha|network matrix|who listens|xarxa|matriu/, 'dante'], [/\btomas\b.*(altavoz|transformador|línea)|transformador|suma de vatios|speaker taps|\btomes\b/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo|amplifier load|series.?parallel|càrrega|sèrie.?paral/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
@@ -342,7 +343,7 @@ export default {
   estado: {
     reduce: (x) => { const o = { sel: x.sel }; if (x.vals && x.vals[x.sel]) o.vals = { [x.sel]: x.vals[x.sel] }; if (x.vis && x.vis[x.sel]) o.vis = { [x.sel]: x.vis[x.sel] }; return o; },
     valida: (x) => { const c = CALC.find((k) => k.id === x.sel); if (!c) return null; const o = { sel: c.id, vals: {}, vis: {} }; let fuera = 0;
-      const v = x.vals && x.vals[c.id]; if (v && typeof v === 'object') { const g = {}; Object.keys(v).forEach((k) => { const f = c.campos.find((q) => q.k === k), y = v[k]; if (f && f.brian) { fuera++; return; } if (c.id === 'dante' && (k === 'm' || k === 'mEsc')) { if (k === 'm' && Array.isArray(y) && y.length <= 64 && y.every((z) => typeof z === 'string' && z.length <= 6)) g.m = y; else if (k === 'mEsc' && typeof y === 'string' && y.length < 3) g.mEsc = y; else fuera++; return; }
+      const v = x.vals && x.vals[c.id]; if (v && typeof v === 'object') { const g = {}; Object.keys(v).forEach((k) => { const f = c.campos.find((q) => q.k === k), y = v[k]; if (f && f.brian) { fuera++; return; } if (c.extra && Object.hasOwn(c.extra, k)) { const z = c.extra[k](y); if (z !== undefined) g[k] = z; else fuera++; return; }
         if (f && f.ops ? f.ops.some((op) => op[0] === y) : f && typeof y === 'number' && isFinite(y) && y >= f.min && y <= f.max && !(f.paso === 1 && !Number.isInteger(y))) g[k] = y; else fuera++; }); o.vals[c.id] = g; }
       const w = x.vis && x.vis[c.id]; if (Array.isArray(w) && typeof w[0] === 'string' && /^[\w-]{1,24}$/.test(w[0])) o.vis[c.id] = [w[0]]; else if (w) fuera++;
       return { estado: o, descartados: fuera }; } },
@@ -352,7 +353,7 @@ export default {
   reconoce: (t) => CLAVES.some(([re]) => re.test(t.toLowerCase())),
   set: pon, num: pon,
   pm: (k, d) => { const c = porId(E.sel), f = c.campos.find((x) => x.k === k); if (!f) return; const v = valores(c), dec = (String(f.paso).split('.')[1] || '').length; v[f.k] = Math.min(f.max, Math.max(f.min, +(v[f.k] + d * f.paso).toFixed(dec))); },
-  accion: (a) => { const c = porId(E.sel); if (a === 'reset') delete E.vals[c.id]; else if (a.startsWith('c:')) { E.sel = a.slice(2); E.ult = E.ult || {}; E.ult[c.g] = E.sel; } else if (a.startsWith('v:')) { E.vis[c.id] = [a.slice(2)]; } else if (a.startsWith('dm:') && c.id === 'dante') { const [r, t] = a.slice(3).split(':').map(Number), m = matrizDe(valores(c)), k = r + '>' + t, v = valores(c); if (RED_RX[r] && RED_TX[t] && RED_RX[r][0] !== RED_TX[t][0]) v.m = m.includes(k) ? m.filter((x) => x !== k) : m.filter((x) => x.split('>')[0] !== String(r)).concat(k); } },
+  accion: (a) => { const c = porId(E.sel); if (a === 'reset') delete E.vals[c.id]; else if (a.startsWith('c:')) { E.sel = a.slice(2); E.ult = E.ult || {}; E.ult[c.g] = E.sel; } else if (a.startsWith('v:')) { E.vis[c.id] = [a.slice(2)]; } else if (c.onAcc) c.onAcc(a, valores(c)); },
   reset: () => { E = { sel: 'spl', vals: {}, vis: {} }; }, foto: () => JSON.parse(JSON.stringify(E)), vuelve: (x) => { if (x) E = x; },
   despues: (raiz, r) => { (r.grafs || []).forEach((g, i) => { if (g.tipo === 'mapa') raiz.querySelectorAll(`canvas[data-mapa="${i}"]`).forEach((cv) => pintarMapa(cv, g)); }); },
 };

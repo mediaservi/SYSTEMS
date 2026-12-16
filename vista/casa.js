@@ -16,7 +16,7 @@ import CAMARAS from './mod-camaras.js';
 import CONTROL from './mod-control.js';
 import { cargar, esInterno, urlInterno, salirInterno, marcas, brianDeFabrica, infoLista } from './listas.js';
 
-import { enlaceDe, leeEnlace } from './compartir.js';
+import { enlaceDe, leeEnlace, saneaEstado } from './compartir.js';
 import { VERSION } from './version.js';   /* v2.8 · la versión vive en version.js (la usa también la página de ficha) */
 export { VERSION };
 const ADMIN_URL = 'https://script.google.com/macros/s/AKfycbwkc12y4LODbFe-kQidnR2MbbA6cbW1WbhU3UiqmDmshx-ncAdGYrFRy8PNjm9Wg6Mx3w/exec';
@@ -86,6 +86,12 @@ textos({
 
 /* ---------- estado de la casa ---------- */
 const G = Object.assign({ mod: 'elec', vista: 'simple', tema: 'oscuro', texto: '' }, lee('systems_casa') || {});
+/* v3.48 · lo guardado en el navegador se valida: un valor fuera de su lista o de tipo raro vuelve al de fábrica */
+if (!['elec', 'disp', 'senal', 'audio', 'sonido', 'video', 'camaras', 'control'].includes(G.mod)) G.mod = 'elec';
+if (!['simple', 'pro'].includes(G.vista)) G.vista = 'simple';
+if (!['oscuro', 'claro'].includes(G.tema)) G.tema = 'oscuro';
+if (typeof G.texto !== 'string') G.texto = ''; G.texto = G.texto.slice(0, 300);
+MODS.forEach((m) => { try { const o = m.foto && m.vuelve && saneaEstado(m, m.foto()); if (o) m.vuelve(o); } catch (e) { /* si un módulo no se puede comprobar, se deja como está */ } });
 try { const q = new URLSearchParams(location.search).get('mod'); if (q && ['elec', 'disp', 'senal', 'audio', 'sonido', 'video', 'camaras', 'control'].includes(q)) G.mod = q; } catch (e) {}
 const M = () => MODS.find((m) => m.id === G.mod) || MODS[0];
 /* v3.33 · un enlace compartido (?mod=…&s=…) abre ese cálculo: se valida, se aplica sobre los valores de fábrica del módulo y se quita de la dirección */
@@ -307,6 +313,7 @@ async function bajaBOM(f) {
 }
 /* v2.8 · datos del proyecto (como en SCREENS): nombre, cliente y observaciones; salen en la cabecera y en la primera hoja del PDF */
 let PROY = Object.assign({ proy: '', cliente: '', obs: '' }, lee('systems_proyecto') || {});
+['proy', 'cliente', 'obs'].forEach((k) => { if (typeof PROY[k] !== 'string') PROY[k] = ''; PROY[k] = PROY[k].slice(0, 500); });
 function ventanaProyecto() {
   ventana(T('Datos del proyecto'), `<div class="proy-f"><label>${esc(T('Proyecto'))}<input type="text" class="pide" id="pr-proy" maxlength="80" value="${esc(PROY.proy)}"></label><label>${esc(T('Cliente'))}<input type="text" class="pide" id="pr-cli" maxlength="80" value="${esc(PROY.cliente)}"></label><label>${esc(T('Observaciones'))}<textarea class="pide" id="pr-obs" rows="5" maxlength="1200">${esc(PROY.obs)}</textarea></label>
     <div class="fila"><button type="button" class="calcular" data-proy-guarda>${esc(T('Guardar'))}</button><button type="button" class="tog" data-proy-borra><span>${esc(T('Borrar'))}</span></button></div></div>`);

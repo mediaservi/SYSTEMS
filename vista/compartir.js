@@ -33,6 +33,18 @@ function valor(E, k, v) {
     return ok ? v.map((p) => [+p[0], +p[1]]) : undefined; }
   return undefined;
 }
+/* v3.48 · el estado guardado en el navegador pasa por las mismas reglas que un enlace: lo que no vale vuelve al valor de fábrica.
+   Las claves sin regla se conservan solo si son del mismo tipo simple que su valor de fábrica. Devuelve el estado limpio o null si el módulo no se puede comprobar. */
+export function saneaEstado(m, x) {
+  const E = m && m.estado; if (!E || !E.DEF || E.valida || !x || typeof x !== 'object' || Array.isArray(x)) return null;
+  const N = E.NUMS || {}, O = E.OPS || {}, B = E.BOOL || [], X = E.TXT || {}, P = E.PARES || {}, o = JSON.parse(JSON.stringify(E.DEF));
+  Object.keys(o).forEach((k) => {
+    if (!Object.prototype.hasOwnProperty.call(x, k)) return;
+    if (N[k] || O[k] || B.includes(k) || X[k] || P[k]) { const v = valor(E, k, x[k]); if (v !== undefined) o[k] = v; }
+    else if (typeof x[k] === typeof o[k] && (typeof o[k] !== 'number' || isFinite(x[k])) && (typeof o[k] !== 'string' || x[k].length <= 300) && (typeof o[k] !== 'object' || (Array.isArray(x[k]) === Array.isArray(o[k]) && JSON.stringify(x[k]).length <= 4000))) o[k] = x[k];
+  });
+  return o;
+}
 /* lee el parámetro s; devuelve { estado, descartados } o null si no se puede leer */
 export function leeEnlace(m, s) {
   const E = m && m.estado; if (!E || !s || String(s).length > MAX || !/^[\w-]+$/.test(s)) return null;
