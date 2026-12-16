@@ -19,6 +19,7 @@ textos({
   "Ohmios de cada altavoz": ["Ohms of each speaker", "Ohms de cada altaveu"],
   "Cómo los conecto": ["How I connect them", "Com els connecto"],
   "Paralelo": ["Parallel", "Paral·lel"],
+  "2 Ω": ["2 Ω", "2 Ω"], "6 Ω": ["6 Ω", "6 Ω"],
   "Serie": ["Series", "Sèrie"],
   "Serie-paralelo": ["Series-parallel", "Sèrie-paral·lel"],
   "Mínimo que aguanta el amplificador": ["Minimum the amplifier can drive", "Mínim que aguanta l'amplificador"],
@@ -28,7 +29,7 @@ textos({
   "PELIGRO": ["DANGER", "PERILL"],
   "AL LÍMITE": ["AT THE LIMIT", "AL LÍMIT"],
   "IDEAL": ["IDEAL", "IDEAL"],
-  "HOLGADO": ["LOOSE LOAD", "FOLGAT"],
+  "HOLGADO": ["LOW LOAD", "FOLGAT"],
   "Demasiada corriente: el amplificador se calienta, se protege o se apaga. Cambia la conexión o usa una línea de 100 V.": ["Too much current: the amplifier overheats, protects itself or shuts down. Change the connection or use a 100 V line.", "Massa corrent: l'amplificador s'escalfa, es protegeix o s'apaga. Canvia la connexió o fes servir una línia de 100 V."],
   "Funciona, pero sin margen: cuida la ventilación y el volumen.": ["It works, but with no margin: mind ventilation and volume.", "Funciona, però sense marge: vigila la ventilació i el volum."],
   "Zona cómoda: el amplificador trabaja tranquilo y da buen volumen.": ["Comfortable zone: the amplifier runs easily and gives good volume.", "Zona còmoda: l'amplificador treballa tranquil i dona bon volum."],
@@ -37,6 +38,7 @@ textos({
   "Sin margen": ["No margin", "Sense marge"],
   "Zona cómoda": ["Comfortable zone", "Zona còmoda"],
   "Menos potencia": ["Less power", "Menys potència"],
+  "añade altavoces": ["add speakers", "afegeix altaveus"],
   "Potencia por altavoz": ["Power per speaker", "Potència per altaveu"],
   "reparto por igual": ["shared equally", "repartiment igual"],
   "el solitario, el más cargado": ["the lone one, most loaded", "el solitari, el més carregat"],
@@ -297,7 +299,8 @@ function resultado(r) {
   const L = vistasDe(r).filter((x) => x.k === 'resumen' || x.k === 'notas' || x.k === 'tabla').reverse();
   return L.map((x) => vistaHTML(x, r).replace('class="vis texto', 'class="vis texto vis-r')).join('');
 }
-const cifras = (r) => (r.res || []).slice(0, 6).map((q, i) => ({ t: q[0], v: T(String(q[1])), u: T(q[2] || ''), s: q[3] ? T(q[3]) : (i === 5 && r.res.length > 6 ? r.res.slice(6).map((z) => T(z[0]) + ' ' + T(String(z[1])) + ' ' + T(z[2] || '')).join(' · ') : ''), ic: 'grafica' }));
+const COLEST = { mal: 'var(--rojo)', av: 'var(--ambar)', ok: 'var(--verde-txt)' };
+const cifras = (r) => (r.res || []).slice(0, 6).map((q, i) => ({ c: r.c && (r.c.id === 'carga') ? (ESTADO[q[1]] ? COLEST[ESTADO[q[1]]] : 'var(--azul)') : undefined, t: q[0], v: T(String(q[1])), u: T(q[2] || ''), s: q[3] ? T(q[3]) : (i === 5 && r.res.length > 6 ? r.res.slice(6).map((z) => T(z[0]) + ' ' + T(String(z[1])) + ' ' + T(z[2] || '')).join(' · ') : ''), ic: 'grafica' }));
 function campoHTML(f, v) {
   if (f.ops) { if (f.sel || f.ops.length > 4) return etq(f.lab) + `<select class="sel" data-sel="op:${f.k}" aria-label="${esc(T(f.lab))}">${f.ops.map((o, i) => `<option value="${i}"${o[0] === v[f.k] ? ' selected' : ''}>${esc(T(o[1]))}</option>`).join('')}</select>`;
     return etq(f.lab) + togs('op:' + f.k, f.ops.map((o, i) => [i, o[1]]), f.ops.findIndex((o) => o[0] === v[f.k]), f.ops.length === 2 ? 'dos' : ''); }
@@ -325,7 +328,7 @@ function pon(k, val) {
   if (k.startsWith('op:')) { const f = c.campos.find((x) => x.k === k.slice(3)); if (f) { v[f.k] = f.ops[+val][0]; if (f.k === 'esc') delete v.mEsc; } return; }
   const f = c.campos.find((x) => x.k === k); if (f && isFinite(val)) v[f.k] = Math.min(f.max, Math.max(f.min, +val));
 }
-const CLAVES = [[/\bdante\b|matriz de audio|suscripci|red de audio|quién escucha/, 'dante'], [/\btomas\b.*(altavoz|transformador|línea)|transformador|suma de vatios/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
+const CLAVES = [[/\bdante\b|matriz de audio|suscripci|red de audio|quién escucha|network matrix|who listens|xarxa|matriu/, 'dante'], [/\btomas\b.*(altavoz|transformador|línea)|transformador|suma de vatios|speaker taps|\btomes\b/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo|amplifier load|series.?parallel|càrrega|sèrie.?paral/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
   [/dbu|dbv|voltios/, 'dbu'], [/\bq\b|ancho de banda/, 'qbw'], [/limitador|limiter/, 'limitador'], [/ganancia|amplificador/, 'ampli'], [/70 ?v|100 ?v|línea de/, 'linea100'], [/cable de altavoz|sección|speaker cable/, 'cable'], [/dmx/, 'dmx'], [/rgb|cmy|color/, 'color'], [/proyector/, 'proyector'],
   [/ohm|joule/, 'ohm'], [/kva|kw|amperios|amps/, 'kva'], [/bpm|tempo/, 'bpm'], [/grabaci|recording/, 'grabacion'], [/nota|note/, 'nota'], [/convert|unidades|units/, 'medidas'], [/pines|pinout|xlr|rj45|jack/, 'pines'], [/polar|micrófono|microphone/, 'micros']];
 function pide(t) {

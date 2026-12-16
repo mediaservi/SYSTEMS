@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.46
+- Revisión con 8 jueces: matriz sin solapes y con casillas ≥ 26 px, potencia del altavoz solitario en serie-paralelo, flujos de hasta 4 canales, validación del estado guardado y compartido, foco conservado, traducciones.
+
 ## v3.45
 - AUDIO › grupo «Red de audio»: «Matriz de audio en red» (suscripciones, flujos, carga estimada a 48 / 96 kHz, avisos).
 

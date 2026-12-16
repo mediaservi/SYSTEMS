@@ -602,5 +602,5 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 .dm-c:hover { border-color: var(--azul); }
 .dm-c:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
 .dm-c.on { background: var(--verde-txt); border-color: var(--verde-txt); }
-.dm-c.no { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--tenue) 4px 5px); border-style: dashed; cursor: not-allowed; }
+.dm-c.no { opacity: .55; border-color: var(--linea); background: repeating-linear-gradient(45deg, transparent 0 4px, var(--tenue) 4px 5px); border-style: dashed; cursor: not-allowed; }
 @media (pointer: coarse) { .dm-c { min-height: 40px; } }
