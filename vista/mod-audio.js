@@ -1,4 +1,4 @@
-// SYSTEMS · módulo AUDIO: los 26 calculadores de SYSTEMS (calculos.js: acústica, arrays, electrónica de audio, cableado, iluminación y vídeo,
+// SYSTEMS · módulo AUDIO: los 29 calculadores de SYSTEMS (calculos.js: acústica, arrays, electrónica de audio, cableado, iluminación y vídeo,
 // electricidad, música, medidas y referencia) dentro de la misma consola. Las gráficas son las de la versión clásica.
 // Licencia GPL-3.0 · mediaservi.com
 import { CALC, GRUPOS } from '../calculos.js';
@@ -12,6 +12,74 @@ textos({
   'Calculadores': ['Calculators', 'Calculadors'], 'Datos': ['Data', 'Dades'], 'Calculador': ['Calculator', 'Calculador'], 'Grupo': ['Group', 'Grup'],
   'Resumen': ['Summary', 'Resum'], 'Tabla': ['Table', 'Taula'], 'Notas': ['Notes', 'Notes'], 'Curva': ['Curve', 'Corba'], 'Polar': ['Polar', 'Polar'], 'Mapa': ['Map', 'Mapa'], 'Planta': ['Plan', 'Planta'], 'Conector': ['Connector', 'Connector'], 'Color': ['Colour', 'Color'], 'Gráfica': ['Chart', 'Gràfica'],
   '¿De qué tema?': ['Which topic?', 'De quin tema?'], '¿Qué quieres calcular?': ['What do you want to work out?', 'Què vols calcular?'], 'Sin más cifras': ['No more figures', 'Sense més xifres'], 'Sin datos que introducir': ['No data to enter', 'Sense dades per introduir'],
+  /* v3.44 · carga del amplificador y tomas de la línea de 100 V */
+  "Carga del amplificador · altavoces en serie y paralelo": ["Amplifier load · speakers in series and parallel", "Càrrega de l'amplificador · altaveus en sèrie i paral·lel"],
+  "Línea de 70 / 100 V · suma de tomas del transformador": ["70 / 100 V line · sum of transformer taps", "Línia de 70 / 100 V · suma de preses del transformador"],
+  "Número de altavoces": ["Number of speakers", "Nombre d'altaveus"],
+  "Ohmios de cada altavoz": ["Ohms of each speaker", "Ohms de cada altaveu"],
+  "Cómo los conecto": ["How I connect them", "Com els connecto"],
+  "Paralelo": ["Parallel", "Paral·lel"],
+  "Serie": ["Series", "Sèrie"],
+  "Serie-paralelo": ["Series-parallel", "Sèrie-paral·lel"],
+  "Mínimo que aguanta el amplificador": ["Minimum the amplifier can drive", "Mínim que aguanta l'amplificador"],
+  "Potencia del amplificador a esa carga": ["Amplifier power at that load", "Potència de l'amplificador amb aquesta càrrega"],
+  "El amplificador ve": ["The amplifier sees", "L'amplificador veu"],
+  "Estado": ["Status", "Estat"],
+  "PELIGRO": ["DANGER", "PERILL"],
+  "AL LÍMITE": ["AT THE LIMIT", "AL LÍMIT"],
+  "IDEAL": ["IDEAL", "IDEAL"],
+  "HOLGADO": ["COMFORTABLE", "ESCAIENT"],
+  "Demasiada corriente: el amplificador se calienta, se protege o se apaga. Cambia la conexión o usa una línea de 100 V.": ["Too much current: the amplifier overheats, protects itself or shuts down. Change the connection or use a 100 V line.", "Massa corrent: l'amplificador s'escalfa, es protegeix o s'apaga. Canvia la connexió o fes servir una línia de 100 V."],
+  "Funciona, pero sin margen: cuida la ventilación y el volumen.": ["It works, but with no margin: mind ventilation and volume.", "Funciona, però sense marge: vigila la ventilació i el volum."],
+  "Zona cómoda: el amplificador trabaja tranquilo y da buen volumen.": ["Comfortable zone: the amplifier runs easily and gives good volume.", "Zona còmoda: l'amplificador treballa tranquil i dona bon volum."],
+  "Seguro, pero con tantos ohmios el amplificador entrega menos potencia: sonará con menos volumen.": ["Safe, but with so many ohms the amplifier delivers less power: it will sound quieter.", "Segur, però amb tants ohms l'amplificador dona menys potència: sonarà amb menys volum."],
+  "Corriente excesiva": ["Excessive current", "Corrent excessiu"],
+  "Sin margen": ["No margin", "Sense marge"],
+  "Zona cómoda": ["Comfortable zone", "Zona còmoda"],
+  "Menos potencia": ["Less power", "Menys potència"],
+  "Potencia por altavoz": ["Power per speaker", "Potència per altaveu"],
+  "reparto por igual": ["shared equally", "repartiment igual"],
+  "Tensión en la línea": ["Line voltage", "Tensió a la línia"],
+  "RMS a esa potencia": ["RMS at that power", "RMS amb aquesta potència"],
+  "Corriente del amplificador": ["Amplifier current", "Corrent de l'amplificador"],
+  "Mínimo del amplificador": ["Amplifier minimum", "Mínim de l'amplificador"],
+  "Esquema de conexión": ["Connection diagram", "Esquema de connexió"],
+  "Esquema": ["Diagram", "Esquema"],
+  "Carga según el número de altavoces": ["Load by number of speakers", "Càrrega segons el nombre d'altaveus"],
+  "altavoces": ["speakers", "altaveus"],
+  "AMPLI": ["AMP", "AMPLI"],
+  "En serie los ohmios se suman; en paralelo se dividen. Serie-paralelo: ramas de dos altavoces en serie conectadas en paralelo (si el número es impar, una rama queda con un solo altavoz).": ["In series the ohms add; in parallel they divide. Series-parallel: branches of two speakers in series connected in parallel (with an odd number, one branch has a single speaker).", "En sèrie els ohms se sumen; en paral·lel es divideixen. Sèrie-paral·lel: branques de dos altaveus en sèrie connectades en paral·lel (si el nombre és senar, una branca té un sol altaveu)."],
+  "Con altavoces idénticos el reparto de potencia es igual en todas las conexiones. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.": ["With identical speakers the power is shared equally in every connection. Indicative values: always confirm the minimum load on the amplifier data sheet.", "Amb altaveus idèntics el repartiment de potència és igual en totes les connexions. Valors orientatius: confirma sempre la càrrega mínima a la fitxa de l'amplificador."],
+  "IDEAL: entre el mínimo y 4 veces el mínimo; AL LÍMITE: hasta un 25 % por encima del mínimo; PELIGRO: por debajo del mínimo.": ["IDEAL: between the minimum and 4 times the minimum; AT THE LIMIT: up to 25 % above the minimum; DANGER: below the minimum.", "IDEAL: entre el mínim i 4 vegades el mínim; AL LÍMIT: fins a un 25 % per sobre del mínim; PERILL: per sota del mínim."],
+  "Ejemplo": ["Example", "Exemple"],
+  "Mis altavoces": ["My speakers", "Els meus altaveus"],
+  "Hotel": ["Hotel", "Hotel"],
+  "Tienda": ["Shop", "Botiga"],
+  "Colegio": ["School", "Escola"],
+  "Altavoces del tipo 1": ["Speakers of type 1", "Altaveus del tipus 1"],
+  "Toma del tipo 1": ["Tap of type 1", "Presa del tipus 1"],
+  "Altavoces del tipo 2": ["Speakers of type 2", "Altaveus del tipus 2"],
+  "Toma del tipo 2": ["Tap of type 2", "Presa del tipus 2"],
+  "Altavoces del tipo 3": ["Speakers of type 3", "Altaveus del tipus 3"],
+  "Toma del tipo 3": ["Tap of type 3", "Presa del tipus 3"],
+  "Margen de potencia del amplificador": ["Amplifier power margin", "Marge de potència de l'amplificador"],
+  "Suma de vatios de la línea": ["Sum of line watts", "Suma de watts de la línia"],
+  "Con el margen": ["With the margin", "Amb el marge"],
+  "potencia mínima del amplificador": ["minimum amplifier power", "potència mínima de l'amplificador"],
+  "Etapa sugerida": ["Suggested amplifier", "Etapa suggerida"],
+  "tamaño estándar": ["standard size", "mida estàndard"],
+  "más de 2400 W: reparte en varias líneas": ["over 2400 W: split into several lines", "més de 2400 W: reparteix en diverses línies"],
+  "Carga de la etapa": ["Amplifier load", "Càrrega de l'etapa"],
+  "Corriente de la línea": ["Line current", "Corrent de la línia"],
+  "Total": ["Total", "Total"],
+  "0,75 W": ["0.75 W", "0,75 W"],
+  "1,5 W": ["1.5 W", "1,5 W"],
+  "suma de todas las tomas": ["sum of all taps", "suma de totes les preses"],
+  "Tipo": ["Type", "Tipus"],
+  "Toma": ["Tap", "Presa"],
+  "En 70 / 100 V no se calculan ohmios de cada altavoz: cada uno lleva un transformador y un selector de potencia (toma). Se suman los vatios de todas las tomas y se añade el margen (20 % de fábrica).": ["At 70 / 100 V you do not work out ohms per speaker: each one has a transformer and a power selector (tap). The watts of all taps are added and the margin is applied (20 % by default).", "A 70 / 100 V no es calculen ohms de cada altaveu: cadascun porta un transformador i un selector de potència (presa). Se sumen els watts de totes les preses i s'afegeix el marge (20 % de fàbrica)."],
+  "La etapa se elige de la serie estándar 60 · 120 · 240 · 320 · 480 · 640 · 960 · 1200 · 1600 · 2400 W. Para la pérdida en el cable usa «Cable de altavoz · línea de 70 / 100 V».": ["The amplifier comes from the standard series 60 · 120 · 240 · 320 · 480 · 640 · 960 · 1200 · 1600 · 2400 W. For the cable loss use “Speaker cable · 70 / 100 V line”.", "L'etapa s'escull de la sèrie estàndard 60 · 120 · 240 · 320 · 480 · 640 · 960 · 1200 · 1600 · 2400 W. Per a la pèrdua al cable fes servir «Cable d'altaveu · línia de 70 / 100 V»."],
+  "Los ejemplos de hotel, tienda y colegio son orientativos.": ["The hotel, shop and school examples are indicative.", "Els exemples d'hotel, botiga i escola són orientatius."]
 });
 const F = (x, d = 2) => { if (typeof x !== 'number' || !isFinite(x)) return '—'; const en = idioma() === 'en'; return Number(x).toLocaleString(en ? 'en-GB' : 'es-ES', { maximumFractionDigits: d, useGrouping: !en }).replace(/^-(?=0(?:[.,]0+)?$)/, '').replace('-', '−'); };
 /* ---------- gráficas (las de la versión clásica, sin cambios) ---------- */
@@ -43,6 +111,36 @@ function grafPlanta(g) {
   let h = `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="${esc(T(g.tit))}"><rect x="${ox}" y="${oy}" width="${w}" height="${hh}" fill="#17171a" stroke="#74747b" stroke-width="1.5"/><clipPath id="hw-sala"><rect x="${ox}" y="${oy}" width="${w}" height="${hh}"/></clipPath><g clip-path="url(#hw-sala)">`;
   if (g.nx * g.ny <= 600) for (let i = 0; i < g.nx; i++) for (let j = 0; j < g.ny; j++) { const x = ox + (i + .5) * w / g.nx, y = oy + (j + .5) * hh / g.ny; h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(g.r * k).toFixed(1)}" fill="rgba(0,255,4,.10)" stroke="rgba(0,255,4,.45)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#00ff04"/>`; }
   return h + `</g><text x="${W / 2}" y="${H - 1}" font-size="11" text-anchor="middle" style="fill:var(--txt)">${F(g.L, 1)} × ${F(g.W, 1)} m</text></svg>`;
+}
+/* v3.44 · esquema de conexión de los altavoces (serie, paralelo o serie-paralelo) y de la carga que ve el amplificador */
+function grafCircuito(g) {
+  const col = { P: 'var(--rojo)', L: 'var(--ambar)', I: 'var(--verde-txt)', H: 'var(--verde-txt)' }[g.est] || 'var(--verde-txt)', MAXD = 8, W = 480, TOP = 46, BOT = 204, X0 = 128;
+  const sp = (x, y, z, lado) => `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 20 : x}" y="${lado ? y + 4 : y + 30}" font-size="14" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt)">${z} Ω</text></g>`;
+  const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
+  const n = Math.max(1, Math.round(g.n)), z = g.z;
+  let h = `<svg viewBox="0 0 ${W} 250" role="img" aria-label="${esc(T(g.tit) + ': ' + n + ' × ' + z + ' Ω · ' + T({ p: 'Paralelo', s: 'Serie', sp: 'Serie-paralelo' }[g.con] || '') + ' = ' + F(g.zt, 2) + ' Ω · ' + T(({ P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' })[g.est] || ''))}">`, mas = '';
+  const amp = `<rect x="14" y="88" width="76" height="74" rx="9" fill="var(--blk)" stroke="${col}" stroke-width="2.5"/><text x="52" y="120" font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(T('AMPLI'))}</text><text x="52" y="142" font-size="15" font-weight="800" text-anchor="middle" style="fill:${col}">${esc(F(g.zt, 2))} Ω</text><text x="52" y="157" font-size="10" font-weight="800" text-anchor="middle" style="fill:${col}">${g.est === 'P' ? '▲ ' : g.est === 'L' ? '! ' : '✓ '}${esc(T(({ P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' })[g.est] || ''))}</text><text x="97" y="98" font-size="14" font-weight="800" style="fill:var(--txt)">+</text><text x="97" y="152" font-size="14" font-weight="800" style="fill:var(--txt)">−</text>`;
+  h += ln(90, 106, 112, 106) + ln(112, 106, 112, TOP) + ln(112, TOP, X0, TOP) + ln(90, 144, 112, 144) + ln(112, 144, 112, BOT) + ln(112, BOT, X0, BOT);
+  if (g.con === 's') {
+    const k = Math.min(n, MAXD), dx = (W - X0 - 40) / k, xe = X0 + dx * k;
+    h += ln(X0, TOP, xe, TOP) + ln(xe, TOP, xe, BOT) + ln(X0, BOT, xe, BOT);
+    for (let i = 0; i < k; i++) h += sp(X0 + dx * (i + .5), TOP, z, 0).replace(`y="${TOP + 30}"`, `y="${TOP + 38}"`);
+    if (n > k) mas = `+${n - k}`;
+  } else if (g.con === 'sp') {
+    const nr = Math.min(Math.floor(n / 2), 4), ramas = Array.from({ length: nr }, () => 2); if (n % 2 && nr < 4) ramas.push(1);
+    const k = Math.min(ramas.length, 4), dx = (W - X0 - 40) / k, xe = X0 + dx * (k - .5);
+    h += ln(X0, TOP, xe, TOP) + ln(X0, BOT, xe, BOT);
+    for (let i = 0; i < k; i++) { const x = X0 + dx * (i + .5), m = ramas[i], ys = m === 2 ? [(TOP + BOT) / 2 - 36, (TOP + BOT) / 2 + 40] : [(TOP + BOT) / 2];
+      h += ln(x, TOP, x, BOT) + ys.map((y) => sp(x, y, z, 1)).join(''); }
+    if (Math.floor(n / 2) + (n % 2) > ramas.length) mas = `+${Math.floor(n / 2) + (n % 2) - ramas.length}`;
+  } else {
+    const k = Math.min(n, MAXD), dx = (W - X0 - 40) / k, xe = X0 + dx * (k - .5);
+    h += ln(X0, TOP, xe, TOP) + ln(X0, BOT, xe, BOT);
+    for (let i = 0; i < k; i++) { const x = X0 + dx * (i + .5); h += ln(x, TOP, x, (TOP + BOT) / 2 - 17) + ln(x, (TOP + BOT) / 2 + 17, x, BOT) + sp(x, (TOP + BOT) / 2, z, 1); }
+    if (n > k) mas = `+${n - k}`;
+  }
+  if (mas) h += `<text x="${W - 16}" y="${(TOP + BOT) / 2 + 4}" font-size="15" font-weight="800" text-anchor="end" style="fill:var(--tenue)">${mas}</text>`;
+  return h + amp + `</svg>`;
 }
 function grafDip(g) {
   let h = `<svg viewBox="0 0 400 110" role="img" aria-label="${esc(T(g.tit))}"><rect x="8" y="8" width="384" height="94" rx="8" fill="#1b2a6b" stroke="#000"/><text x="20" y="26" font-size="11" style="fill:#fff">ON</text>`;
@@ -80,26 +178,27 @@ let E = { sel: 'spl', vals: {}, vis: {} };
 try { const g = lee('systems_estado'); if (g && g.vals && CALC.some((c) => c.id === g.sel)) E = Object.assign({ vis: {} }, g); } catch (e) {}
 const porId = (id) => CALC.find((c) => c.id === id) || CALC[0];
 /* v3.27 · un campo con «brian» toma su valor por defecto del servidor, y si no llega, el del código */
-const defDe = (f) => { if (!f.brian) return f.def; const n = BP(f.brian, f.def); return n >= (f.min ?? -Infinity) && n <= (f.max ?? Infinity) ? n : f.def; };
-const valores = (c) => { const g = E.vals[c.id] || (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : typeof g[f.k] !== 'number')) g[f.k] = defDe(f); }); return g; };
+const defDe = (f) => { if (!f.brian) return f.def; const n = BP(f.brian, f.def); return typeof n === 'number' && isFinite(n) && n >= (f.min ?? -Infinity) && n <= (f.max ?? Infinity) ? n : f.def; };
+const valores = (c) => { const g = E.vals[c.id] || (E.vals[c.id] = {}); c.campos.forEach((f) => { if (g[f.k] === undefined || (f.ops ? !f.ops.some((o) => o[0] === g[f.k]) : (typeof g[f.k] !== 'number' || !isFinite(g[f.k]) || g[f.k] < (f.min ?? -Infinity) || g[f.k] > (f.max ?? Infinity)))) g[f.k] = defDe(f); }); return g; };
 const visibles = (c, v) => c.campos.filter((f) => !f.si || f.si(v));
 const grupoDe = (c) => GRUPOS.find((g) => g[0] === c.g) || GRUPOS[0];
 const fmtV = (f, v) => f.ops ? T((f.ops.find((o) => o[0] === v[f.k]) || ['', ''])[1]) : F(v[f.k], 3) + (f.uni ? ' ' + f.uni : '');
 
 function vistasDe(r) {
-  const CORTO = { polar: 'Polar', mapa: 'Mapa', linea: 'Curva', planta: 'Planta', dip: 'DIP', color: 'Color', conector: 'Conector' };
+  const CORTO = { polar: 'Polar', mapa: 'Mapa', linea: 'Curva', planta: 'Planta', dip: 'DIP', color: 'Color', circuito: 'Esquema', conector: 'Conector' };
   const L = (r.grafs || []).map((g, i) => ({ k: 'g' + i, nom: T(g.tit), corto: T(CORTO[g.tipo] || 'Gráfica'), g, i })).filter((x) => x.g.tipo !== 'conector' || grafConector(x.g));
   if (r.tabla) L.push({ k: 'tabla', nom: T('Tabla'), corto: T('Tabla') });
   L.push({ k: 'notas', nom: T('Notas'), corto: T('Notas') }); L.push({ k: 'resumen', nom: T('Resumen'), corto: T('Resumen') });
   return L;
 }
+const ESTADO = { 'PELIGRO': 'mal', 'AL LÍMITE': 'av', 'IDEAL': 'ok', 'HOLGADO': 'ok' };
 function vistaHTML(x, r) {
   if (!x) return '';
   if (x.k === 'tabla') return `<div class="vis texto"><table class="tabla"><thead><tr>${r.tabla.cab.map((h) => `<th>${esc(T(h))}</th>`).join('')}</tr></thead><tbody>${r.tabla.filas.map((f) => `<tr>${f.map((c) => `<td>${esc(T(String(c)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  if (x.k === 'resumen') return `<div class="vis texto"><div class="resumen">${(r.res || []).map((q) => `<div><div class="t">${esc(T(q[0]))}</div><div class="v">${esc(T(String(q[1])))}<small>${esc(T(q[2] || ''))}</small></div>${q[3] ? `<div class="s">${esc(T(q[3]))}</div>` : ''}</div>`).join('') || `<p class="ayuda">${T('Sin más cifras')}</p>`}</div></div>`;
+  if (x.k === 'resumen') return `<div class="vis texto"><div class="resumen">${(r.res || []).map((q) => `<div><div class="t">${esc(T(q[0]))}</div><div class="v${ESTADO[q[1]] ? " " + ESTADO[q[1]] : ""}">${esc(T(String(q[1])))}<small>${esc(T(q[2] || ''))}</small></div>${q[3] ? `<div class="s">${esc(T(q[3]))}</div>` : ''}</div>`).join('') || `<p class="ayuda">${T('Sin más cifras')}</p>`}</div></div>`;
   if (x.k === 'notas') return `<div class="vis texto notas">${(r.notas || []).map((n) => `<p>${esc(T(n))}</p>`).join('')}</div>`;
   const g = x.g, cab = `<h3>${esc(T(g.tit))}${g.sub ? `<small>${esc(T(g.sub))}</small>` : ''}</h3>`;
-  const cu = { linea: grafLinea, polar: grafPolar, planta: grafPlanta, dip: grafDip, conector: grafConector }[g.tipo];
+  const cu = { linea: grafLinea, polar: grafPolar, planta: grafPlanta, dip: grafDip, circuito: grafCircuito, conector: grafConector }[g.tipo];
   if (cu) return `<div class="vis">${cab}${cu(g)}</div>`;
   if (g.tipo === 'mapa') return `<div class="vis">${cab}<canvas width="440" height="440" data-mapa="${x.i}" role="img" aria-label="${esc(T(g.tit))}"></canvas><div class="escala"><span>−30 dB</span><span class="b"></span><span>+6 dB</span></div></div>`;
   if (g.tipo === 'color') return `<div class="vis">${cab}<div class="muestra" style="background:${g.hex}"></div></div>`;
@@ -152,7 +251,7 @@ function pon(k, val) {
   if (k.startsWith('op:')) { const f = c.campos.find((x) => x.k === k.slice(3)); if (f) v[f.k] = f.ops[+val][0]; return; }
   const f = c.campos.find((x) => x.k === k); if (f && isFinite(val)) v[f.k] = Math.min(f.max, Math.max(f.min, +val));
 }
-const CLAVES = [[/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
+const CLAVES = [[/tomas|transformador|suma de vatios/, 'tomas100'], [/carga del ampli|ohmios del ampli|serie.?paralelo|en serie|en paralelo/, 'carga'], [/\bpag\b|\bnag\b|realimentaci|acople|acoplamiento|feedback|realimentació/, 'pagnag'], [/spl|nivel|presión sonora|db spl/, 'spl'], [/suma|sumar/, 'suma'], [/techo|ceiling/, 'techo'], [/aire|absorci/, 'aire'], [/retardo|delay|tiempo/, 'tiempo'], [/longitud de onda|wavelength/, 'onda'], [/line array|transici/, 'transicion'], [/end.?fire/, 'endfire'], [/broadside|subgrave|subwoofer/, 'broadside'],
   [/dbu|dbv|voltios/, 'dbu'], [/\bq\b|ancho de banda/, 'qbw'], [/limitador|limiter/, 'limitador'], [/ganancia|amplificador/, 'ampli'], [/70 ?v|100 ?v|línea de/, 'linea100'], [/cable de altavoz|sección|speaker cable/, 'cable'], [/dmx/, 'dmx'], [/rgb|cmy|color/, 'color'], [/proyector/, 'proyector'],
   [/ohm|joule/, 'ohm'], [/kva|kw|amperios|amps/, 'kva'], [/bpm|tempo/, 'bpm'], [/grabaci|recording/, 'grabacion'], [/nota|note/, 'nota'], [/convert|unidades|units/, 'medidas'], [/pines|pinout|xlr|rj45|jack/, 'pines'], [/polar|micrófono|microphone/, 'micros']];
 function pide(t) {

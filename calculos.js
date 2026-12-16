@@ -16,6 +16,16 @@ const TEMP = { k: 't', lab: 'Temperatura', uni: '°C', def: 20, min: -20, max: 5
 const COBRE = 0.0175;   // Ω·mm²/m a 20 °C
 const SECC = [[0.75, '0,75 mm² · AWG 18'], [1.5, '1,5 mm² · AWG 16'], [2.5, '2,5 mm² · AWG 13'], [4, '4 mm² · AWG 11'], [6, '6 mm² · AWG 9'], [10, '10 mm² · AWG 7']];
 
+// Carga que ve el amplificador: n altavoces de z Ω en paralelo (p), en serie (s) o en ramas de dos en serie puestas en paralelo (sp)
+export function cargaZ(n, z, con) {
+  if (con === 's') return n * z;
+  if (con === 'sp') { const pares = Math.floor(n / 2), solos = n % 2; return 1 / (pares / (2 * z) + solos / z); }
+  return z / n;
+}
+const TOMAS = [[0.75, '0,75 W'], [1.5, '1,5 W'], [3, '3 W'], [6, '6 W'], [10, '10 W'], [15, '15 W'], [30, '30 W'], [60, '60 W'], [100, '100 W']];
+const EJ100 = { h: [[20, 6], [6, 10]], t: [[16, 6], [4, 15]], c: [[30, 6], [10, 15], [2, 60]] };
+const ETAPAS = [60, 120, 240, 320, 480, 640, 960, 1200, 1600, 2400];
+
 // Atenuación del aire, ISO 9613-1: dB/m para f (Hz), t (°C), humedad relativa (%) y presión (kPa)
 export function absorcionAire(f, t, hr, pa = 101.325) {
   const T = t + 273.15, T0 = 293.15, T01 = 273.16, ps = pa / 101.325;
@@ -186,6 +196,29 @@ export const CALC = [
       return { res: [['Pérdida de nivel', F(20 * log10(z / (z + r)), 2), 'dB', ''], ['Potencia perdida', F(perd * 100, 1), '%', ''], ['Impedancia de la línea', F(z, 1), 'Ω', 'carga total'], ['Corriente', F(v.pot / v.u, 2), 'A', ''], ['Longitud máxima', F(lmax(0.5), 0), 'm', 'para perder 0,5 dB'], ['Longitud máxima', F(lmax(1), 0), 'm', 'para perder 1 dB']],
         tabla: { cab: ['Sección', 'Pérdida', 'Máx. para 0,5 dB', 'Máx. para 1 dB'], filas: SECC.map(([s, t]) => { const rr = 2 * COBRE * v.L / s; return [t, F(20 * log10(z / (z + rr)), 2) + ' dB', F(z * (Math.pow(10, 0.5 / 20) - 1) * s / (2 * COBRE), 0) + ' m', F(z * (Math.pow(10, 1 / 20) - 1) * s / (2 * COBRE), 0) + ' m']; }) },
         notas: ['Toda la carga al final de la línea (el caso más desfavorable). Deja al amplificador un 20 % de potencia de reserva sobre la suma de los altavoces.'] }; } },
+  { id: 'carga', g: 'cableado', nom: 'Carga del amplificador · altavoces en serie y paralelo',
+    campos: [{ k: 'n', lab: 'Número de altavoces', uni: 'u', def: 4, min: 1, max: 64, paso: 1 }, { k: 'z', lab: 'Ohmios de cada altavoz', ops: [[4, '4 Ω'], [8, '8 Ω'], [16, '16 Ω']], def: 8 },
+      { k: 'con', lab: 'Cómo los conecto', ops: [['p', 'Paralelo'], ['s', 'Serie'], ['sp', 'Serie-paralelo']], def: 'p' }, { k: 'min', lab: 'Mínimo que aguanta el amplificador', ops: [[2, '2 Ω'], [4, '4 Ω'], [8, '8 Ω']], def: 4 },
+      { k: 'pot', lab: 'Potencia del amplificador a esa carga', uni: 'W', def: 800, min: 1, max: 20000, paso: 50 }],
+    calc(v, F) {
+      const nn = Math.max(1, Math.round(v.n)); v = { ...v, n: nn }; const z = cargaZ(v.n, v.z, v.con), est = z < v.min - 1e-9 ? 'P' : z < v.min * 1.25 ? 'L' : z <= v.min * 4 ? 'I' : 'H', P = v.pot, V = Math.sqrt(P * z);
+      const TX = { P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' }, AY = { P: 'Demasiada corriente: el amplificador se calienta, se protege o se apaga. Cambia la conexión o usa una línea de 100 V.', L: 'Funciona, pero sin margen: cuida la ventilación y el volumen.', I: 'Zona cómoda: el amplificador trabaja tranquilo y da buen volumen.', H: 'Seguro, pero con tantos ohmios el amplificador entrega menos potencia: sonará con menos volumen.' };
+      const CORTO = { P: 'Corriente excesiva', L: 'Sin margen', I: 'Zona cómoda', H: 'Menos potencia' }, ns = Array.from({ length: 24 }, (_, i) => i + 1);
+      const serie = (c) => ({ nom: ({ p: 'Paralelo', s: 'Serie', sp: 'Serie-paralelo' })[c], color: ({ p: '#00ff04', s: '#ffb000', sp: '#00b4ff' })[c], ys: ns.map(n => cargaZ(n, v.z, c)) });
+      return { res: [['El amplificador ve', F(z, 2), 'Ω', TX[est]], ['Estado', TX[est], '', CORTO[est]], ['Potencia por altavoz', F(P / v.n, 1), 'W', 'reparto por igual'], ['Tensión en la línea', F(V, 1), 'V', 'RMS a esa potencia'], ['Corriente del amplificador', F(V / z, 2), 'A', 'RMS'], ['Mínimo del amplificador', F(v.min, 0), 'Ω', '']],
+        grafs: [{ tipo: 'circuito', tit: 'Esquema de conexión', n: v.n, z: v.z, con: v.con, zt: z, est }, { tipo: 'linea', tit: 'Carga según el número de altavoces', log: false, xs: ns, xlab: 'altavoces', ylab: 'Ω', marca: v.n, ymin: 0, ymax: Math.min(64, Math.max(16, v.min * 4, z * 1.2)), series: [serie('p'), serie('s'), serie('sp')] }],
+        notas: [AY[est], 'En serie los ohmios se suman; en paralelo se dividen. Serie-paralelo: ramas de dos altavoces en serie conectadas en paralelo (si el número es impar, una rama queda con un solo altavoz).', 'Con altavoces idénticos el reparto de potencia es igual en todas las conexiones. Valores orientativos: confirma siempre la carga mínima en la ficha del amplificador.', 'IDEAL: entre el mínimo y 4 veces el mínimo; AL LÍMITE: hasta un 25 % por encima del mínimo; PELIGRO: por debajo del mínimo.'] }; } },
+  { id: 'tomas100', g: 'cableado', nom: 'Línea de 70 / 100 V · suma de tomas del transformador',
+    campos: [{ k: 'ej', lab: 'Ejemplo', ops: [['h', 'Hotel'], ['t', 'Tienda'], ['c', 'Colegio'], ['x', 'Mis altavoces']], def: 'h' },
+      { k: 'n1', lab: 'Altavoces del tipo 1', uni: 'u', def: 20, min: 0, max: 500, paso: 1, si: v => v.ej === 'x' }, { k: 'w1', lab: 'Toma del tipo 1', ops: TOMAS, def: 6, sel: true, si: v => v.ej === 'x' },
+      { k: 'n2', lab: 'Altavoces del tipo 2', uni: 'u', def: 6, min: 0, max: 500, paso: 1, si: v => v.ej === 'x' }, { k: 'w2', lab: 'Toma del tipo 2', ops: TOMAS, def: 10, sel: true, si: v => v.ej === 'x' },
+      { k: 'u', lab: 'Tensión de la línea', ops: [[100, '100 V'], [70, '70 V']], def: 100 },
+      { k: 'mar', lab: 'Margen de potencia del amplificador', uni: '%', def: 20, min: 0, max: 100, paso: 5, brian: 'sonido.margen100V', si: () => false }],   /* el margen sale de los parámetros (BRIAN), 20 % de fábrica */
+    calc(v, F) {
+      const L = v.ej === 'x' ? [[v.n1, v.w1], [v.n2, v.w2]] : EJ100[v.ej], tot = L.reduce((a, [n, w]) => a + n * w, 0), u = v.mar / 100, nec = tot * (1 + u), eta = ETAPAS.find(e => e >= nec), nAlt = L.reduce((a, [n]) => a + n, 0);
+      return { res: [['Suma de vatios de la línea', F(tot, 0), 'W', 'suma de todas las tomas'], ['Con el margen', F(nec, 0), 'W', 'potencia mínima del amplificador'], ['Etapa sugerida', eta ? F(eta, 0) : '—', eta ? 'W' : '', eta ? 'tamaño estándar' : 'más de 2400 W: reparte en varias líneas'], ['Carga de la etapa', eta ? F(tot / eta * 100, 0) : '—', eta ? '%' : '', ''], ['Corriente de la línea', F(tot / v.u, 2), 'A', ''], ['Impedancia de la línea', tot ? F(v.u * v.u / tot, 1) : '—', tot ? 'Ω' : '', 'carga total']],
+        tabla: { cab: ['Tipo', 'Altavoces', 'Toma', 'Total'], filas: L.filter(([n]) => n > 0).map(([n, w], i) => [String(i + 1), F(n, 0), F(w, 1) + ' W', F(n * w, 1) + ' W']).concat([['Σ', F(nAlt, 0), '', F(tot, 1) + ' W']]) },
+        notas: ['En 70 / 100 V no se calculan ohmios de cada altavoz: cada uno lleva un transformador y un selector de potencia (toma). Se suman los vatios de todas las tomas y se añade el margen (20 % de fábrica).', 'La etapa se elige de la serie estándar 60 · 120 · 240 · 320 · 480 · 640 · 960 · 1200 · 1600 · 2400 W. Para la pérdida en el cable usa «Cable de altavoz · línea de 70 / 100 V».', 'Los ejemplos de hotel, tienda y colegio son orientativos.'] }; } },
   // ---------- ILUMINACIÓN Y VÍDEO ----------
   { id: 'dmx', g: 'luz', nom: 'Direcciones DMX',
     campos: [{ k: 'ini', lab: 'Dirección del primer aparato', uni: '', def: 1, min: 1, max: 512, paso: 1 }, { k: 'can', lab: 'Canales por aparato', uni: 'ch', def: 16, min: 1, max: 512, paso: 1 }, { k: 'n', lab: 'Número de aparatos', uni: 'u', def: 8, min: 1, max: 512, paso: 1 }],

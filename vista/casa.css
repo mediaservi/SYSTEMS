@@ -583,3 +583,7 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 /* v3.41 · escritorio y portátil: la columna de los botones de la cabecera mide al menos lo que ocupan, así los logos de la familia no se montan sobre el botón «i» */
 @media (min-width: 1200px) { :root:is(.sc-simple, :not(.sc-simple)) .f-h1 { grid-template-columns: 400fr 1120fr minmax(max-content, 400fr); } }
 @media (min-width: 1200px) and (min-height: 561px) and (max-height: 900px) { :root:is(.sc-simple, :not(.sc-simple)) .f-h1 { grid-template-columns: 380fr 620fr minmax(max-content, 280fr); } }
+
+/* v3.44 · estados del calculador de carga: color y texto, nunca solo color */
+.resumen .v.mal { color: var(--rojo); } .resumen .v.av { color: var(--ambar); } .resumen .v.ok { color: var(--verde-txt); }
+:root[data-tema="claro"] .resumen .v.av { color: #8a5600; } :root[data-tema="claro"] .resumen .v.ok { color: #07680b; } :root[data-tema="claro"] .resumen .v.mal { color: #b5122a; }   /* contraste ≥ 4,5:1 en tema claro */
