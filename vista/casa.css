@@ -681,3 +681,6 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 }
 /* v3.62 · tableta: el panel de calculadores llega hasta el final de la fila (antes dejaba un hueco vacío bajo él) */
 @media (min-width: 560px) and (max-width: 1199px) and (orientation: portrait) { #cuerpo.rejilla > [data-blk="M1A"] { align-self: stretch; } }
+/* v3.63 · el título del panel Resultado se ve siempre y el icono va a su lado (antes se ocultaba en móvil y se apilaba en tableta) */
+#cuerpo [data-blk="S1B"] .blk-cab { flex-wrap: nowrap; }
+#cuerpo [data-blk="S1B"] .blk-cab b { display: block !important; flex: 1 1 auto; min-width: 0; }

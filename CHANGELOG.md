@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.62 · octava ronda de la auditoría real
+- Tema claro con más contraste: fondo, paneles y campos se distinguen claramente (sigue siendo un claro grisáceo, sin deslumbrar).
+- Táctil: botones, pestañas, listas y el botón Calcular de al menos 44 px; en móvil vertical los iconos de la cabecera pasan a una segunda fila. En móvil apaisado se mantienen más bajos para dejar sitio.
+- Tableta: el panel de calculadores llega hasta el final de su fila (sin hueco vacío debajo).
+
 ## v3.61 · séptima ronda de la auditoría real
 - Tarjetas de cifras de abajo: título largo con el icono al lado, misma altura de cabecera en todas y valores alineados; títulos de red de audio más cortos en inglés.
 - Foco visible (anillo) en los campos numéricos.

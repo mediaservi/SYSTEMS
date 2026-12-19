@@ -145,7 +145,7 @@ function grafCircuito(g) {
     BOT = 204,
     X0 = 134;
   const sp = (x, y, z, lado) =>
-    `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 18 : x}" y="${lado ? y + 4 : y + 30}" font-size="15" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt);paint-order:stroke;stroke:var(--blk);stroke-width:4px">${esc(String(z))} Ω</text></g>`;
+    `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 18 : x}" y="${lado ? y + 4 : y + 33}" font-size="15" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt);paint-order:stroke;stroke:var(--blk);stroke-width:4px">${esc(String(z))} Ω</text></g>`;
   const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
   const n = Math.max(1, Math.round(g.n)),
     z = g.z;
@@ -158,7 +158,7 @@ function grafCircuito(g) {
       dx = (W - X0 - 40) / k,
       xe = X0 + dx * k;
     h += ln(X0, TOP, xe, TOP) + ln(xe, TOP, xe, BOT) + ln(X0, BOT, xe, BOT);
-    for (let i = 0; i < k; i++) h += sp(X0 + dx * (i + 0.5), TOP, z, 0).replace(`y="${TOP + 30}"`, `y="${TOP + 38}"`);
+    for (let i = 0; i < k; i++) h += sp(X0 + dx * (i + 0.5), TOP, z, 0).replace(`y="${TOP + 33}"`, `y="${TOP + 41}"`);
     if (n > k) mas = `+${n - k}`;
   } else if (g.con === 'sp') {
     const nr = Math.min(Math.floor(n / 2), 4),
