@@ -19,6 +19,8 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Tema claro con más contraste: fondo, paneles y bordes se distinguen mejor y el texto secundario es más oscuro.
 - Móvil apaisado: el pie pasa a una sola fila (nota en icono, versión y aviso legal) para dar más sitio al contenido.
 
+Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Aviso legal
 Software gratuito, hecho por afición y ofrecido «tal cual», sin garantías; los resultados son orientativos.
 [Aviso legal](LEGAL.md) · [Garantías](DISCLAIMER.md) · [Privacidad](PRIVACY.md) · [Cookies](COOKIES.md) · [Licencia GPL-3.0](LICENSE)
