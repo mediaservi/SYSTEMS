@@ -172,7 +172,7 @@ function grafCircuito(g) {
       const x = X0 + dx * (i + 0.5),
         m = ramas[i],
         ys = m === 2 ? [(TOP + BOT) / 2 - 36, (TOP + BOT) / 2 + 40] : [(TOP + BOT) / 2];
-      h += ln(x, TOP, x, BOT) + ys.map((y) => sp(x, y, z, 1)).join('');
+      h += ln(x, TOP, x, BOT) + ys.map((y) => sp(x, y, z, 0)).join('');
     }
     if (Math.floor(n / 2) + (n % 2) > ramas.length) mas = `+${Math.floor(n / 2) + (n % 2) - ramas.length}`;
   } else {

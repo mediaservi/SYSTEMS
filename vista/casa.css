@@ -635,3 +635,12 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 .blk-cab .pestanas button { min-height: 24px; }
 /* v3.57 · tema claro: las cifras grandes de color se oscurecen para llegar al contraste mínimo (verde y magenta quedaban en 1,5–2,8:1) */
 :root[data-tema="claro"] .cif-v { color: color-mix(in srgb, var(--ac, var(--txt)) 52%, #000); }
+
+/* v3.59 · móvil apaisado: cabecera y pie más bajos para dejar sitio al contenido */
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .f-hm { padding-top: 3px; padding-bottom: 4px; gap: 5px; }
+  .f-hm > [data-blk="HM1"] .tog { min-height: 28px; }
+  .f-hm .pide-caja { height: 32px; }
+  .f-hm > [data-blk="HM3"] button, .f-hm > [data-blk="HM3"] .calc { max-height: 32px; }
+  .f-f1 { padding-top: 3px; padding-bottom: 3px; }
+}

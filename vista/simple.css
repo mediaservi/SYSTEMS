@@ -188,7 +188,7 @@ html:not(.ss-apila) .ss-filas { gap: calc(var(--s) * 4); }
 .ss-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--s) * 200)), 1fr)); gap: calc(var(--s) * 12); align-items: end; }
 .ss-nums-o { grid-template-columns: minmax(0, 1fr) auto; }
 .ss-num { display: flex; flex-direction: column; gap: calc(var(--s) * 6); min-width: 0; }
-.ss-num > .ss-fit { font-size: calc(var(--s) * 13.5); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ss-tenue); }
+.ss-num > .ss-fit { white-space: normal; overflow: visible; line-height: 1.25; font-size: calc(var(--s) * 13.5); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ss-tenue); }
 .ss-num-c { display: flex; align-items: center; height: calc(var(--s) * 66); padding: 0 calc(var(--s) * 18); border-radius: calc(var(--s) * 12); border: 1px solid var(--ss-linea); background: var(--ss-campo); }
 .ss-num-c:focus-within { border-color: var(--ss-acento); }
 .ss-num-c input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; color: var(--ss-txt); font: 400 calc(var(--s) * 34) 'Share Tech Mono', ui-monospace, monospace; text-align: right; outline: none; padding: 0; }

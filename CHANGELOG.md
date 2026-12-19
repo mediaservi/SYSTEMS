@@ -2,6 +2,10 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.58 · cuarta ronda de la auditoría real
+- Matriz de audio en red: el grupo «Micro» pasa a «Mic» para que la cabecera no se recorte en ningún ancho.
+- Tema claro: las cifras grandes de los indicadores (verde, magenta) tienen contraste suficiente.
+
 ## v3.57 · tercera ronda de la auditoría real
 - Matriz de audio en red: los grupos de equipos se llaman «Vídeo» y «Micro» (antes «Reproductor de vídeo» y «Micrófono de sala» se cortaban con «…» o se partían).
 - El asistente inicial atrapa el foco del teclado (Tab y Mayús+Tab dan la vuelta dentro del diálogo).
