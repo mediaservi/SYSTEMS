@@ -656,3 +656,28 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 @media (min-height: 1000px) { #cuerpo.rejilla .blk.res[data-blk^="M3"] .blk-cab { min-height: calc(var(--u) * 66) !important; } }
 #cuerpo.rejilla .blk.res[data-blk^="M3"] .blk-cab b { min-width: 0; flex: 1 1 0; line-height: 1.15; }
 .num:focus-within, .res-man input:focus-visible { box-shadow: 0 0 0 calc(var(--u) * 2) var(--verde); border-radius: calc(var(--u) * 8); }
+
+/* v3.62 · táctil: objetivos de al menos 44 px en toda la app (en móvil apaisado se mantienen más bajos para dejar sitio al contenido) */
+@media (pointer: coarse) {
+  .ic-bt, .ic-bt.g, .h1r .ic-bt.g { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .tog, .pestanas button, .blk-cab .pestanas button, .ss-saltar, .ss-x { min-height: 44px; }
+  .f-hm > [data-blk="HM1"] .tog { min-height: 44px; }
+  #cuerpo .tog, #cuerpo .pestanas button, #cuerpo .blk-cab .pestanas button, #cuerpo select.sel, #cuerpo .vistas button, #cuerpo .pie-b button, .f-hm .tog, .f-hm .pide, .f-hm .calcular { min-height: 44px !important; }
+  .f-hm .calcular, .f-hm .pide { height: 44px; }
+}
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .ic-bt, .ic-bt.g, .h1r .ic-bt.g { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
+  .tog, .pestanas button, .blk-cab .pestanas button, .f-hm > [data-blk="HM1"] .tog { min-height: 30px; }
+  #cuerpo .tog, #cuerpo .pestanas button, #cuerpo .blk-cab .pestanas button, #cuerpo select.sel, #cuerpo .vistas button, #cuerpo .pie-b button, .f-hm .tog { min-height: 30px !important; }
+  .f-hm .calcular, .f-hm .pide { height: 30px; min-height: 30px !important; }
+}
+/* v3.62 · móvil vertical: los iconos de la cabecera pasan a una segunda fila para que midan 44 px */
+@media (max-width: 559px) and (orientation: portrait) and (pointer: coarse) {
+  .f-h1 { flex-wrap: wrap !important; row-gap: 2px !important; }
+  .f-h1 > [data-blk="H1L"] { flex: 1 1 auto !important; }
+  .f-h1 > [data-blk="H1C"] { order: 1 !important; }
+  .f-h1 > [data-blk="H1R"] { order: 3 !important; flex: 1 1 100% !important; justify-content: space-between !important; gap: 0 !important; }
+  .f-h1 .h1r .ic-bt, .f-h1 .h1r .ic-bt.g { width: 44px !important; height: 44px !important; }
+}
+/* v3.62 · tableta: el panel de calculadores llega hasta el final de la fila (antes dejaba un hueco vacío bajo él) */
+@media (min-width: 560px) and (max-width: 1199px) and (orientation: portrait) { #cuerpo.rejilla > [data-blk="M1A"] { align-self: stretch; } }

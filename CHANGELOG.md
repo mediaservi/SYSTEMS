@@ -2,6 +2,10 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.61 · séptima ronda de la auditoría real
+- Tarjetas de cifras de abajo: título largo con el icono al lado, misma altura de cabecera en todas y valores alineados; títulos de red de audio más cortos en inglés.
+- Foco visible (anillo) en los campos numéricos.
+
 ## v3.60 · sexta ronda de la auditoría real
 - Móvil apaisado (toda la app): cabecera, filas de mandos y pie más bajos; el contenido gana unos 55 px (de 182 a 239 px a 844×390).
 
