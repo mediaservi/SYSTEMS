@@ -101,7 +101,7 @@ textos({
   'Matriz de suscripciones': ['Subscription matrix', 'Matriu de subscripcions'],
   Matriz: ['Matrix', 'Matriu'],
   Vídeo: ['Video', 'Vídeo'],
-  Micro: ['Mic', 'Micro'],
+  Mic: ['Mic', 'Mic'],
   'Procesador DSP': ['DSP processor', 'Processador DSP'],
   Grabador: ['Recorder', 'Gravador'],
   'Amplificador A': ['Amplifier A', 'Amplificador A'],

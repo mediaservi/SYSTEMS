@@ -2,6 +2,14 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.57 · tercera ronda de la auditoría real
+- Matriz de audio en red: los grupos de equipos se llaman «Vídeo» y «Micro» (antes «Reproductor de vídeo» y «Micrófono de sala» se cortaban con «…» o se partían).
+- El asistente inicial atrapa el foco del teclado (Tab y Mayús+Tab dan la vuelta dentro del diálogo).
+- Carga del amplificador: el ejemplo de arranque es serie-paralelo (8 Ω, IDEAL) en vez de arrancar en rojo.
+- Pestañas de vista de al menos 24 px de alto.
+
+Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
+
 ## v3.56
 - Un clic en una pestaña de vista justo después de editar un número ya no se pierde (antes hacían falta dos clics).
 - Matriz de audio en red: las etiquetas de equipo ya no se parten a media palabra; el micrófono de sala tiene su cabecera. Vista TABLA: la última columna ya no se corta en PC.

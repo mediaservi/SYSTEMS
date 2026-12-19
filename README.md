@@ -14,13 +14,9 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.57) · tercera ronda de la auditoría real
-- Matriz de audio en red: los grupos de equipos se llaman «Vídeo» y «Micro» (antes «Reproductor de vídeo» y «Micrófono de sala» se cortaban con «…» o se partían).
-- El asistente inicial atrapa el foco del teclado (Tab y Mayús+Tab dan la vuelta dentro del diálogo).
-- Carga del amplificador: el ejemplo de arranque es serie-paralelo (8 Ω, IDEAL) en vez de arrancar en rojo.
-- Pestañas de vista de al menos 24 px de alto.
-
-Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
+## Cambios de la versión actual (v3.58) · cuarta ronda de la auditoría real
+- Matriz de audio en red: el grupo «Micro» pasa a «Mic» para que la cabecera no se recorte en ningún ancho.
+- Tema claro: las cifras grandes de los indicadores (verde, magenta) tienen contraste suficiente.
 
 ## Aviso legal
 Software gratuito, hecho por afición y ofrecido «tal cual», sin garantías; los resultados son orientativos.
