@@ -2,6 +2,12 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.66 · tras la auditoría final de v3.65
+- Carga del amplificador: el botón Restablecer ya no queda cortado en ES/EN/CA (etiqueta más corta, espacios ajustados) y el esquema de conexión es más grande en PC.
+- Tableta: el esquema de conexión sube junto a los calculadores y se ve sin bajar.
+
+Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
+
 ## v3.65 · pasada final antes de la auditoría
 - AUDIO: los números se calculan mientras se teclean (con un breve retardo); el texto escrito se conserva hasta salir del campo.
 - Panel Resultado de AUDIO: sin las cifras repetidas (están en las tarjetas de abajo y en la pestaña Resumen) y sin scroll propio en TV, PC, tableta y móvil.

@@ -14,11 +14,10 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.66) · tras la auditoría final de v3.65
-- Carga del amplificador: el botón Restablecer ya no queda cortado en ES/EN/CA (etiqueta más corta, espacios ajustados) y el esquema de conexión es más grande en PC.
-- Tableta: el esquema de conexión sube junto a los calculadores y se ve sin bajar.
-
-Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
+## Cambios de la versión actual (v3.67) · pulido táctil y tema claro
+- Táctil (móvil y tableta): todo lo que se pulsa mide 44 px (flechas ▲▼ de los campos, interruptor SIMPLE · PRO, enlaces del pie, Administración, aviso y nota).
+- Tema claro con más contraste: fondo, paneles y bordes se distinguen mejor y el texto secundario es más oscuro.
+- Móvil apaisado: el pie pasa a una sola fila (nota en icono, versión y aviso legal) para dar más sitio al contenido.
 
 ## Aviso legal
 Software gratuito, hecho por afición y ofrecido «tal cual», sin garantías; los resultados son orientativos.

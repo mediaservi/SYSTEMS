@@ -668,7 +668,7 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 @media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
   .ic-bt, .ic-bt.g, .h1r .ic-bt.g { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
   .tog, .pestanas button, .blk-cab .pestanas button, .f-hm > [data-blk="HM1"] .tog { min-height: 30px; }
-  #cuerpo .tog, #cuerpo .pestanas button, #cuerpo .blk-cab .pestanas button, #cuerpo select.sel, #cuerpo .vistas button, #cuerpo .pie-b button, .f-hm .tog { min-height: 30px !important; }
+  .f-hm .tog { min-height: 30px !important; }
   .f-hm .calcular, .f-hm .pide { height: 30px; min-height: 30px !important; }
 }
 /* v3.62 · móvil vertical: los iconos de la cabecera pasan a una segunda fila para que midan 44 px */
@@ -707,3 +707,30 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 @media (min-width: 1700px) and (min-height: 900px) { #cuerpo [data-blk="S1B"] .vis-r.notas { font-size: 15.5px; } }
 @media (min-width: 1200px) and (min-height: 561px) { #cuerpo [data-blk="M1B"] .blk-cu { gap: calc(var(--u) * 2.5); } }
 @media (min-width: 1200px) and (min-height: 561px) { #cuerpo [data-blk="M1B"] .sub-t { letter-spacing: .03em; font-size: calc(var(--u) * 10.5); line-height: 1.15; } }
+
+/* v3.67 · táctil (móvil y tableta): todo lo que se pulsa mide al menos 44 px */
+@media (pointer: coarse) {
+  .ss-sw-t input { inset: -11px -4px; width: auto; height: auto; }
+  .num .pm { flex-direction: row; }
+  .num .pm button { width: 44px !important; min-width: 44px; min-height: 44px; }
+  .num .pm button + button { border-top: 0; border-left: 1px solid var(--linea); }
+  .f-f1 .avi-btn, .f-f1 .avf-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .f-cred a, .f-f1 .cred-aviso, .f-f1 .admin-esq { display: inline-block; padding: 15px 13px; margin: -15px -13px; }
+}
+@media (pointer: coarse) and (orientation: portrait) { .f-hm .tog { height: 44px !important; min-height: 44px !important; } }
+
+/* v3.67 · móvil apaisado: pie en una sola fila (nota en icono, créditos centrados con la versión, Administración a la derecha) para dar más sitio al contenido */
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .f-f1 { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 10px; padding: 2px 10px !important; min-height: 0; }
+  .f-f1 > [data-blk="F1L"] { order: 1 !important; flex: 0 0 auto !important; }
+  #pie-l .nota { display: flex !important; cursor: pointer; }
+  #pie-l .nota > span { display: none !important; }
+  #pie-l .nota .av-ic { width: 20px; height: 20px; }
+  .f-f1 > .f-cred { order: 2 !important; flex: 1 1 auto !important; display: flex !important; justify-content: space-evenly !important; white-space: nowrap !important; }
+  .f-f1 .cred-txt { display: none; }
+  .f-f1 .cred-ver { display: inline; font: 600 11px/1 Inter, system-ui, sans-serif; color: var(--tenue); letter-spacing: .04em; }
+  .f-f1 > [data-blk="F1R"] { order: 3 !important; flex: 0 0 auto !important; }
+  .f-f1 > [data-blk="F1R"] > :not(.admin-esq) { display: none !important; }
+  .f-f1 .admin-esq { position: static !important; margin: 0 !important; flex: none; }
+}
+@media (pointer: coarse) { .f-f1 .admin-esq { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0; margin: -10px -14px !important; } }
