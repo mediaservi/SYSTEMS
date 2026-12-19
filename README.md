@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.50 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.51 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,10 +14,8 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.50)
-- Arreglo: el estado guardado de ELECTRÓNICA ya no pierde la entrada del procesador ni los bits (la validación recorre también las claves con regla).
-- La página principal pide `casa.js`, `casa.css` y `blocks.css` con el número de versión actual (antes quedaban versiones viejas en caché).
-- SIMPLE: «Mis altavoces» (tercer tipo y tensión) y la potencia admisible son alcanzables; el buscador ya no confunde «en paralelo» con la carga; ejes de la curva traducidos y colores que se adaptan al tema claro.
+## Cambios de la versión actual (v3.51)
+- VIDEOCONF.: las barras AVer VB342PRO y VB350 traen en su ficha el zoom óptico y total, la óptica (VB350: lente fija de 113° + PTZ), micrófonos y garantía según la comparativa técnica; el cálculo de cobertura usa los 113° de la VB350.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.50
+- Arreglo: el estado guardado de ELECTRÓNICA ya no pierde la entrada del procesador ni los bits (la validación recorre también las claves con regla).
+- La página principal pide `casa.js`, `casa.css` y `blocks.css` con el número de versión actual (antes quedaban versiones viejas en caché).
+- SIMPLE: «Mis altavoces» (tercer tipo y tensión) y la potencia admisible son alcanzables; el buscador ya no confunde «en paralelo» con la carga; ejes de la curva traducidos y colores que se adaptan al tema claro.
+
 ## v3.49
 - Potencia admisible por altavoz en la carga; tercera toma; estado de AUDIO validado; esquema sin solapes; rojo y ámbar con más contraste.
 

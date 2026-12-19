@@ -2442,8 +2442,10 @@ globalThis.SC_SISTEMAS = {
     "tipo": "barra-vc",
     "marca": "AVER",
     "modelo": "VB342PRO",
-    "descripcion": "Barra de videoconferencia VB342PRO",
+    "descripcion": "Barra de videoconferencia 4K con cámara PTZ: zoom óptico 3× (15× total), 4K a 30 fps o Full HD a 60, 10 micrófonos beamforming (6 m) con audio fence y ampliación, USB y HDMI, RTSP/RTMP; 3 años de garantía",
     "sala": "mediana",
+    "zoom": 3,
+    "zoomTotal": 15,
     "fondoMax": 8,
     "fovH": 84,
     "fovD": 92
@@ -2453,9 +2455,12 @@ globalThis.SC_SISTEMAS = {
     "tipo": "barra-vc",
     "marca": "AVER",
     "modelo": "VB350",
-    "descripcion": "Barra de videoconferencia VB350",
+    "descripcion": "Barra de videoconferencia 4K de doble lente: fija de 113° y PTZ de 92°, zoom óptico 3× (18× híbrido), 14 micrófonos beamforming (hasta 10 m) con ampliación, control RS-232/VISCA IP; 3 años de garantía",
     "sala": "mediana",
-    "fondoMax": 10
+    "zoom": 3,
+    "zoomTotal": 18,
+    "fondoMax": 10,
+    "fovD": 113
    },
    {
     "id": "VB370A",
