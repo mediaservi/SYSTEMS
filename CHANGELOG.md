@@ -8,8 +8,6 @@ Versiones anteriores a la actual (la actual está en el README).
 - Carga del amplificador: el ejemplo de arranque es serie-paralelo (8 Ω, IDEAL) en vez de arrancar en rojo.
 - Pestañas de vista de al menos 24 px de alto.
 
-Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
-
 ## v3.56
 - Un clic en una pestaña de vista justo después de editar un número ya no se pierde (antes hacían falta dos clics).
 - Matriz de audio en red: las etiquetas de equipo ya no se parten a media palabra; el micrófono de sala tiene su cabecera. Vista TABLA: la última columna ya no se corta en PC.
