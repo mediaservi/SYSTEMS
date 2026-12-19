@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.53 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.54 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,9 +14,8 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.53)
-- Línea de 70 / 100 V: nuevo esquema (amplificador, línea y un bloque por tipo de altavoz con su toma y su suma), en la pestaña Esquema.
-- Matriz de audio en red en PC con poca altura: celdas de al menos 24 × 24 px.
+## Cambios de la versión actual (v3.54)
+- Los paneles que se desplazan (p. ej. Resultado) desvanecen el texto por el borde que tiene más contenido, para que se vea que se puede bajar o subir; los que caben enteros no cambian.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
