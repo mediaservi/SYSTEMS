@@ -14,10 +14,8 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.59) · quinta ronda de la auditoría real
-- Carga del amplificador: en serie-paralelo con 7 o más altavoces la etiqueta «8 Ω» ya no queda tapada por el altavoz vecino.
-- Asistente SIMPLE: la etiqueta larga del campo ya no se corta en móvil vertical.
-- Móvil apaisado: cabecera y pie más bajos (≈20 px más de contenido).
+## Cambios de la versión actual (v3.60) · sexta ronda de la auditoría real
+- Móvil apaisado (toda la app): cabecera, filas de mandos y pie más bajos; el contenido gana unos 55 px (de 182 a 239 px a 844×390).
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -636,11 +636,17 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 /* v3.57 · tema claro: las cifras grandes de color se oscurecen para llegar al contraste mínimo (verde y magenta quedaban en 1,5–2,8:1) */
 :root[data-tema="claro"] .cif-v { color: color-mix(in srgb, var(--ac, var(--txt)) 52%, #000); }
 
-/* v3.59 · móvil apaisado: cabecera y pie más bajos para dejar sitio al contenido */
+/* v3.59 · móvil apaisado: cabecera, filas de mandos y pie más bajos para toda la app, para dejar sitio al contenido */
 @media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
-  .f-hm { padding-top: 3px; padding-bottom: 4px; gap: 5px; }
-  .f-hm > [data-blk="HM1"] .tog { min-height: 28px; }
-  .f-hm .pide-caja { height: 32px; }
-  .f-hm > [data-blk="HM3"] button, .f-hm > [data-blk="HM3"] .calc { max-height: 32px; }
-  .f-f1 { padding-top: 3px; padding-bottom: 3px; }
+  .f-h1 { min-height: 0; height: 38px; }
+  .f-h1 .h1r { padding-top: 0; padding-bottom: 0; align-self: center; }
+  .f-h1 .ic-bt, .f-hm .ic-bt { width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
+  .f-h1 nav.fam, .f-h1 .fam { align-self: center; }
+  .f-hm { padding-top: 2px; padding-bottom: 3px; gap: 4px; }
+  .f-hm > [data-blk="HM1"] .tog { min-height: 26px; }
+  .f-hm .pide-caja { height: 30px; }
+  .f-hm > [data-blk="HM3"] button, .f-hm > [data-blk="HM3"] .calc { max-height: 30px; }
+  .f-f1 { padding-top: 2px; padding-bottom: 2px; row-gap: 0; }
+  .f-f1 > .f-cred { font-size: 10px; line-height: 1.2; }
+  .f-f1 > [data-blk="F1R"] { --avf: 28px; --avi: 26px; }
 }
