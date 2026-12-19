@@ -650,3 +650,9 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
   .f-f1 > .f-cred { font-size: 10px; line-height: 1.2; }
   .f-f1 > [data-blk="F1R"] { --avf: 28px; --avi: 26px; }
 }
+
+/* v3.61 · tarjetas de cifras con título largo: icono al lado y misma altura de cabecera; foco visible en los campos numéricos */
+#cuerpo.rejilla .blk.res[data-blk^="M3"] .blk-cab { flex-wrap: nowrap; min-height: calc(var(--u) * 52) !important; }
+@media (min-height: 1000px) { #cuerpo.rejilla .blk.res[data-blk^="M3"] .blk-cab { min-height: calc(var(--u) * 66) !important; } }
+#cuerpo.rejilla .blk.res[data-blk^="M3"] .blk-cab b { min-width: 0; flex: 1 1 0; line-height: 1.15; }
+.num:focus-within, .res-man input:focus-visible { box-shadow: 0 0 0 calc(var(--u) * 2) var(--verde); border-radius: calc(var(--u) * 8); }
