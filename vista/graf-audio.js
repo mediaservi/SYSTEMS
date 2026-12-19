@@ -149,7 +149,8 @@ function grafCircuito(g) {
   const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
   const n = Math.max(1, Math.round(g.n)),
     z = g.z;
-  let h = `<svg viewBox="0 0 ${W} 236" role="img" aria-label="${esc(T(g.tit) + ': ' + n + ' × ' + z + ' Ω · ' + T(CONEXIONES[g.con] || '') + ' = ' + F(g.zt, 2) + ' Ω · ' + T(ESTADOS_CARGA[g.est] || ''))}">`,
+  let h = '',
+    mx = W,
     mas = '';
   const amp = `<rect x="8" y="84" width="90" height="82" rx="9" fill="var(--blk)" stroke="${col}" stroke-width="2.5"/><text x="52" y="112" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(T('AMPLI'))}</text><text x="52" y="136" font-size="17" font-weight="800" text-anchor="middle" style="fill:${col}">${esc(F(g.zt, 2))} Ω</text><text x="52" y="157" font-size="14" font-weight="800" text-anchor="middle" style="fill:${col}">${g.est === 'P' ? '▲ ' : g.est === 'L' ? '! ' : '✓ '}${esc(T(ESTADOS_CARGA[g.est] || ''))}</text><text x="104" y="100" font-size="16" font-weight="800" style="fill:var(--txt)">+</text><text x="104" y="154" font-size="16" font-weight="800" style="fill:var(--txt)">−</text>`;
   h += ln(98, 106, 118, 106) + ln(118, 106, 118, TOP) + ln(118, TOP, X0, TOP) + ln(98, 144, 118, 144) + ln(118, 144, 118, BOT) + ln(118, BOT, X0, BOT);
@@ -157,6 +158,7 @@ function grafCircuito(g) {
     const k = Math.min(n, MAXD),
       dx = (W - X0 - 40) / k,
       xe = X0 + dx * k;
+    mx = Math.ceil(xe + 22);
     h += ln(X0, TOP, xe, TOP) + ln(xe, TOP, xe, BOT) + ln(X0, BOT, xe, BOT);
     for (let i = 0; i < k; i++) h += sp(X0 + dx * (i + 0.5), TOP, z, 0).replace(`y="${TOP + 33}"`, `y="${TOP + 41}"`);
     if (n > k) mas = `+${n - k}`;
@@ -167,6 +169,7 @@ function grafCircuito(g) {
     const k = Math.min(ramas.length, 4),
       dx = (W - X0 - 40) / k,
       xe = X0 + dx * (k - 0.5);
+    mx = Math.ceil(xe + 50);
     h += ln(X0, TOP, xe, TOP) + ln(X0, BOT, xe, BOT);
     for (let i = 0; i < k; i++) {
       const x = X0 + dx * (i + 0.5),
@@ -179,6 +182,7 @@ function grafCircuito(g) {
     const k = Math.min(n, 4),
       dx = (W - X0 - 40) / k,
       xe = X0 + dx * (k - 0.5);
+    mx = Math.ceil(xe + 40);
     h += ln(X0, TOP, xe, TOP) + ln(X0, BOT, xe, BOT);
     for (let i = 0; i < k; i++) {
       const x = X0 + dx * (i + 0.5);
@@ -186,8 +190,9 @@ function grafCircuito(g) {
     }
     if (n > k) mas = `+${n - k}`;
   }
+  if (mas) mx = W;
   if (mas) h += `<text x="${W - 16}" y="${(TOP + BOT) / 2 + 4}" font-size="17" font-weight="800" text-anchor="end" style="fill:var(--tenue)">${mas}</text>`;
-  return h + amp + `</svg>`;
+  return `<svg viewBox="0 0 ${Math.min(W, Math.max(mx, 250))} 236" role="img" aria-label="${esc(T(g.tit) + ': ' + n + ' × ' + z + ' Ω · ' + T(CONEXIONES[g.con] || '') + ' = ' + F(g.zt, 2) + ' Ω · ' + T(ESTADOS_CARGA[g.est] || ''))}">` + h + amp + `</svg>`;
 }
 /* v3.53 · esquema de una línea de 70/100 V: amplificador, línea y un bloque por tipo de altavoz (cantidad, toma del transformador y suma) */
 function grafLinea100(g) {

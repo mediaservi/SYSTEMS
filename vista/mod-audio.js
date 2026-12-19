@@ -43,7 +43,7 @@ textos({
   Serie: ['Series', 'Sèrie'],
   'Serie-paralelo': ['Series-parallel', 'Sèrie-paral·lel'],
   'Mínimo que aguanta el amplificador': ['Minimum the amplifier can drive', "Mínim que aguanta l'amplificador"],
-  'Potencia del amplificador a su impedancia mínima': ['Amplifier power at its minimum impedance', "Potència de l'amplificador a la seva impedància mínima"],
+  'Potencia a la impedancia mínima': ['Power at the minimum impedance', 'Potència a la impedància mínima'],
   'La potencia que entrega el amplificador depende de la carga: con la misma tensión de salida, P = potencia a la mínima × mínima ÷ ohmios que ve (más ohmios, menos potencia; menos ohmios, más: por eso es peligroso bajar del mínimo).': ['The power the amplifier delivers depends on the load: at the same output voltage, P = power at the minimum × minimum ÷ ohms seen (more ohms, less power; fewer ohms, more: that is why going below the minimum is dangerous).', "La potència que lliura l'amplificador depèn de la càrrega: amb la mateixa tensió de sortida, P = potència a la mínima × mínima ÷ ohms que veu (més ohms, menys potència; menys ohms, més: per això és perillós baixar del mínim)."],
   'El amplificador ve': ['The amplifier sees', "L'amplificador veu"],
   Estado: ['Status', 'Estat'],

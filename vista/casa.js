@@ -158,6 +158,7 @@ function textoLista() { const i = infoLista(), l = idioma(), f = i.fecha ? new D
 /* ---------- el cuerpo: SIMPLE (tres bloques) o PRO (rejilla de 6 × 3) ---------- */
 const MQ = matchMedia('(orientation: portrait), (max-width: 1199px), (max-height: 560px)');   /* v3.26 · tableta hasta 1199 px */
 function pinta() {
+  document.documentElement.dataset.cmod = G.mod;   /* v3.65 · el módulo activo, para ajustes de maquetación propios de AUDIO */
   const m = M(); R = m.calcula(); RES_HTML = '';
   if (brianDeFabrica() && R && Array.isArray(R.av)) R.av.push(['info', T('No se han podido cargar los parámetros de cálculo; se usan los de fábrica.')]);   /* v3.26 · M-8 */
   if (R && Array.isArray(R.av)) R.av.push(['info', textoLista()]);   /* v3.38 · de dónde sale la lista de equipos y de cuándo es */

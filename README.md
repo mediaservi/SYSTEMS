@@ -14,12 +14,9 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.65) · pasada final antes de la auditoría
-- AUDIO: los números se calculan mientras se teclean (con un breve retardo); el texto escrito se conserva hasta salir del campo.
-- Panel Resultado de AUDIO: sin las cifras repetidas (están en las tarjetas de abajo y en la pestaña Resumen) y sin scroll propio en TV, PC, tableta y móvil.
-- Esquema de la línea de 70/100 V más grande en PC.
-- Móvil vertical: la matriz de audio en red de SIMPLE se ve entera; el interruptor SIMPLE · PRO y el chip PRO miden 44 px.
-- Datos de AUDIO en PC/TV: campos algo más bajos para que quepan sin scroll.
+## Cambios de la versión actual (v3.66) · tras la auditoría final de v3.65
+- Carga del amplificador: el botón Restablecer ya no queda cortado en ES/EN/CA (etiqueta más corta, espacios ajustados) y el esquema de conexión es más grande en PC.
+- Tableta: el esquema de conexión sube junto a los calculadores y se ve sin bajar.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

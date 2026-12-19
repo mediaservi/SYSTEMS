@@ -216,7 +216,7 @@ export const CALC = [
   { id: 'carga', g: 'cableado', nom: 'Carga del amplificador (serie / paralelo)', pasosMax: 6, filasMax: 7,
     campos: [{ k: 'n', lab: 'Número de altavoces', uni: 'u', def: 4, min: 1, max: 64, paso: 1 }, { k: 'z', lab: 'Ohmios de cada altavoz', ops: [[2, '2 Ω'], [4, '4 Ω'], [6, '6 Ω'], [8, '8 Ω'], [16, '16 Ω']], def: 8 },
       { k: 'con', lab: 'Cómo los conecto', ops: [['p', 'Paralelo'], ['s', 'Serie'], ['sp', 'Serie-paralelo']], def: 'sp' }, { k: 'min', lab: 'Mínimo que aguanta el amplificador', ops: [[2, '2 Ω'], [4, '4 Ω'], [8, '8 Ω']], def: 4 },
-      { k: 'pot', lab: 'Potencia del amplificador a su impedancia mínima', uni: 'W', def: 800, min: 1, max: 20000, paso: 50 }, { k: 'pw', lab: 'Potencia admisible de cada altavoz', uni: 'W', def: 400, min: 1, max: 5000, paso: 10 }],
+      { k: 'pot', lab: 'Potencia a la impedancia mínima', uni: 'W', def: 800, min: 1, max: 20000, paso: 50 }, { k: 'pw', lab: 'Potencia admisible de cada altavoz', uni: 'W', def: 400, min: 1, max: 5000, paso: 10 }],
     calc(v, F) {
       const nn = Math.max(1, Math.round(v.n)); v = { ...v, n: nn }; const z = cargaZ(v.n, v.z, v.con), est = z < v.min - 1e-9 ? 'P' : z < v.min * 1.25 ? 'L' : z <= v.min * 4 ? 'I' : 'H', P = v.pot * v.min / z, V = Math.sqrt(v.pot * v.min);
       const TX = ESTADOS_CARGA, AY = { P: 'Demasiada corriente: el amplificador se calienta, se protege o se apaga. Cambia la conexión o usa una línea de 100 V.', L: 'Funciona, pero sin margen: cuida la ventilación y el volumen.', I: 'Zona cómoda: el amplificador trabaja tranquilo y da buen volumen.', H: 'Seguro, pero con tantos ohmios el amplificador entrega menos potencia: sonará con menos volumen.' };

@@ -2,6 +2,13 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.65 · pasada final antes de la auditoría
+- AUDIO: los números se calculan mientras se teclean (con un breve retardo); el texto escrito se conserva hasta salir del campo.
+- Panel Resultado de AUDIO: sin las cifras repetidas (están en las tarjetas de abajo y en la pestaña Resumen) y sin scroll propio en TV, PC, tableta y móvil.
+- Esquema de la línea de 70/100 V más grande en PC.
+- Móvil vertical: la matriz de audio en red de SIMPLE se ve entera; el interruptor SIMPLE · PRO y el chip PRO miden 44 px.
+- Datos de AUDIO en PC/TV: campos algo más bajos para que quepan sin scroll.
+
 ## v3.64 · décima ronda de la auditoría real
 - Matriz de audio en red: la última columna se llama «Mezcla» y se lee entera en móvil vertical (antes «Mezcla gra» se cortaba).
 
