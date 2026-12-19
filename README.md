@@ -20,6 +20,8 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Esquema de carga: la etiqueta «8 Ω» ya no queda atravesada por el cable.
 - Tema claro: en las gráficas de varias series, verde y ámbar se distinguen.
 
+Pendientes conocidos tras la auditoría de v3.68 (nota real 62; v3.69 sin re-auditar): panel de datos de «Línea de 70/100 V» con «Mis altavoces» con scroll interno a 1366 px, esquema de carga pequeño en PC, texto de ejemplo del buscador cortado, CSP sin script-src, unos 117 `!important` en el CSS.
+
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Aviso legal
