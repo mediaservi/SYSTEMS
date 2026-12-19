@@ -684,3 +684,19 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 /* v3.63 · el título del panel Resultado se ve siempre y el icono va a su lado (antes se ocultaba en móvil y se apilaba en tableta) */
 #cuerpo [data-blk="S1B"] .blk-cab { flex-wrap: nowrap; }
 #cuerpo [data-blk="S1B"] .blk-cab b { display: block !important; flex: 1 1 auto; min-width: 0; }
+/* v3.65 · táctil: el interruptor SIMPLE · PRO, el chip PRO y el logo también de 44 px */
+@media (pointer: coarse) {
+  .f-h1 .ss-sw-e { min-height: 44px; }
+  .f-h1 .ss-bur { min-height: 44px; }
+  .f-h1 [data-blk="H1L"] > button:not(.ss-bur) { min-width: 44px; min-height: 44px; }
+  .f-h1 > [data-blk="H1C"] a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .f-h1 .ss-sw-e, .f-h1 .ss-sw-t, .f-h1 .ss-bur, .f-h1 [data-blk="H1L"] > button:not(.ss-bur), .f-h1 > [data-blk="H1C"] a { min-height: 0; min-width: 0; }
+}
+
+/* v3.65 · PC y TV: las notas del Resultado caben enteras sin scroll propio (letra algo menor y párrafos más juntos) */
+@media (min-width: 1200px) and (min-height: 561px) { #cuerpo [data-blk="S1B"] .vis-r.notas { font-size: clamp(12.5px, calc(var(--u) * 12.6), 14.5px); line-height: 1.3; } #cuerpo [data-blk="S1B"] .vis-r.notas > *, #cuerpo [data-blk="S1B"] .vis-r.notas p { font-size: inherit !important; line-height: inherit; margin: 0 0 calc(var(--u) * 7); } }
+@media (min-width: 1200px) and (min-height: 561px) { #cuerpo [data-blk="M1B"] .num input { padding-top: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 4); } }
+@media (min-width: 1200px) and (min-height: 561px) { #cuerpo [data-blk="M1B"] .blk-cu .num { min-height: calc(var(--u) * 40) !important; max-height: calc(var(--u) * 44); } #cuerpo [data-blk="M1B"] .num input { font-size: calc(var(--u) * 23); } }
+@media (min-width: 1700px) and (min-height: 900px) { #cuerpo [data-blk="S1B"] .vis-r.notas { font-size: 15.5px; } }

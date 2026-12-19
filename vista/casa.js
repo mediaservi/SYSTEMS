@@ -505,7 +505,24 @@ document.addEventListener('click', (e) => {
 });
 /* v3.26 · el idioma acompaña al salto a otra app de la familia (?lang=es|en|ca) */
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('nav.fam a'); if (a) { try { const u = new URL(a.href); u.searchParams.set('lang', idioma()); a.href = u.href; } catch (x) {} } }, true);
-document.addEventListener('input', (e) => { if (e.target.id === 'pide') { EDITA = true; G.texto = e.target.value; } });
+let VIVO = 0;
+/* v3.65 · en AUDIO los números se calculan mientras se teclean (con un breve retardo); el texto escrito se conserva tal cual hasta salir del campo */
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'pide') { EDITA = true; G.texto = e.target.value; return; }
+  const t = e.target;
+  if (G.mod !== 'audio' || !t.dataset || t.dataset.num === undefined || t.closest('#velo')) return;
+  const crudo = t.value, id = t.dataset.num, v = parseFloat(String(crudo).replace(',', '.'));
+  clearTimeout(VIVO);
+  if (!isFinite(v)) return;
+  VIVO = setTimeout(() => {
+    const n = document.querySelector('[data-num="' + CSS.escape(id) + '"]');
+    if (!n || n.value !== crudo) return;
+    const pos = n.selectionStart;
+    M().num(id, v); pinta();
+    const m = document.querySelector('[data-num="' + CSS.escape(id) + '"]');
+    if (m) { const foco = document.activeElement === m; if (m.value !== crudo || pos === null) { m.value = ''; m.value = crudo; } if (!foco) m.focus({ preventScroll: true }); if (pos !== null) { try { m.setSelectionRange(pos, pos); } catch (_) {} } }
+  }, 450);
+});
 
 /* ---------- arranque ---------- */
 marco();

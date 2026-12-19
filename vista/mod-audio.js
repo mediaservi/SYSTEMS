@@ -306,9 +306,9 @@ function esquema(r) {
   return { tit: va.g ? va.nom : T(r.c.nom), ic: 'grafica', html: vistaHTML(va, r), extra };
 }
 function resultado(r) {
-  const L = vistasDe(r)
-    .filter((x) => x.k === 'resumen' || x.k === 'notas' || x.k === 'tabla')
-    .reverse();
+  /* v3.65 · las cifras del resumen ya están en las tarjetas de abajo y en la pestaña Resumen: aquí solo notas y tabla (si no hay otra cosa, el resumen) */
+  const T3 = vistasDe(r).filter((x) => x.k === 'resumen' || x.k === 'notas' || x.k === 'tabla');
+  const L = (T3.some((x) => x.k !== 'resumen') ? T3.filter((x) => x.k !== 'resumen') : T3).reverse();
   return L.map((x) => vistaHTML(x, r).replace('class="vis texto', 'class="vis texto vis-r')).join('');
 }
 const cifras = (r) =>

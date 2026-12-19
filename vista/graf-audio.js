@@ -193,7 +193,7 @@ function grafCircuito(g) {
 function grafLinea100(g) {
   const col = 'var(--verde-txt)', ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
   const L = (g.tipos || []).filter((t) => t.n > 0).slice(0, 3), k = L.length, cx = (i) => 150 + i * 90, xe = k ? cx(k - 1) : 120;
-  let h = `<svg viewBox="0 66 380 156" role="img" aria-label="${esc(T(g.tit) + ': ' + g.u + ' V · ' + L.map((t) => t.n + ' × ' + F(t.w, 1) + ' W').join(' + ') + ' = ' + F(g.tot, 0) + ' W')}">`;
+  let h = `<svg viewBox="0 66 ${k >= 3 ? 380 : 300} 156" role="img" aria-label="${esc(T(g.tit) + ': ' + g.u + ' V · ' + L.map((t) => t.n + ' × ' + F(t.w, 1) + ' W').join(' + ') + ' = ' + F(g.tot, 0) + ' W')}">`;
   h += ln(98, 106, xe, 106);
   h += `<text x="${k > 1 ? (cx(0) + cx(1)) / 2 : 214}" y="94" font-size="17" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(String(g.u))} V</text>`;
   L.forEach((t, i) => {
