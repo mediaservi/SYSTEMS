@@ -86,6 +86,7 @@ textos({
   'Corriente del amplificador': ['Amplifier current', "Corrent de l'amplificador"],
   'Mínimo del amplificador': ['Amplifier minimum', "Mínim de l'amplificador"],
   'Esquema de conexión': ['Connection diagram', 'Esquema de connexió'],
+  'Esquema de la línea': ['Line diagram', 'Esquema de la línia'],
   /* v3.45 · matriz de audio en red */
   'Red de audio': ['Audio network', "Xarxa d'àudio"],
   'Matriz de audio en red': ['Audio network matrix', "Matriu d'àudio en xarxa"],

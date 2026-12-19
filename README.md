@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.52 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.53 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,10 +14,9 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.52)
-- La matriz de audio en red se lee entera en móvil y tableta: celdas táctiles de 44 px, columna de receptores fija y desplazamiento solo horizontal (la página baja con el dedo, sin scroll anidado).
-- Orden interno: las gráficas de AUDIO pasan a `vista/graf-audio.js` con un registro (`GRAFICAS`), una sola regla de validación de campos (`campoOk`) para el valor en uso, el estado guardado y el enlace compartido, y una tabla única de estados de carga; el contrato de un calculador está documentado en `calculos.js`.
-- Celdas bloqueadas de la matriz más legibles en tema claro.
+## Cambios de la versión actual (v3.53)
+- Línea de 70 / 100 V: nuevo esquema (amplificador, línea y un bloque por tipo de altavoz con su toma y su suma), en la pestaña Esquema.
+- Matriz de audio en red en PC con poca altura: celdas de al menos 24 × 24 px.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

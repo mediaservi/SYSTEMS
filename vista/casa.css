@@ -613,4 +613,4 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
   .dm-c { min-width: 44px; min-height: 44px; }
   .dm-rx { position: sticky; left: 0; z-index: 1; background: var(--campo); padding-left: 4px; }
 }
-@media (max-height: 800px) and (pointer: fine) { .dm { grid-template-rows: auto auto repeat(var(--nr), minmax(22px, 1fr)); } .dm-c { min-height: 22px; } }
+@media (max-height: 800px) and (pointer: fine) { .dm { grid-template-rows: auto auto repeat(var(--nr), minmax(24px, 1fr)); } .dm-c { min-height: 24px; min-width: 24px; } }

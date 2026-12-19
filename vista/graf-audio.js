@@ -188,6 +188,24 @@ function grafCircuito(g) {
   if (mas) h += `<text x="${W - 16}" y="${(TOP + BOT) / 2 + 4}" font-size="17" font-weight="800" text-anchor="end" style="fill:var(--tenue)">${mas}</text>`;
   return h + amp + `</svg>`;
 }
+/* v3.53 · esquema de una línea de 70/100 V: amplificador, línea y un bloque por tipo de altavoz (cantidad, toma del transformador y suma) */
+function grafLinea100(g) {
+  const col = 'var(--verde-txt)', ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
+  const L = (g.tipos || []).filter((t) => t.n > 0).slice(0, 3), k = L.length, cx = (i) => 150 + i * 90, xe = k ? cx(k - 1) : 120;
+  let h = `<svg viewBox="0 0 380 236" role="img" aria-label="${esc(T(g.tit) + ': ' + g.u + ' V · ' + L.map((t) => t.n + ' × ' + F(t.w, 1) + ' W').join(' + ') + ' = ' + F(g.tot, 0) + ' W')}">`;
+  h += ln(98, 106, xe, 106);
+  h += `<text x="${k > 1 ? (cx(0) + cx(1)) / 2 : 214}" y="94" font-size="15" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(String(g.u))} V</text>`;
+  L.forEach((t, i) => {
+    const x = cx(i);
+    h += ln(x, 106, x, 130) + `<circle cx="${x}" cy="106" r="3.5" fill="var(--tenue)"/><rect x="${x - 38}" y="130" width="76" height="86" rx="7" fill="var(--blk)" stroke="${col}" stroke-width="2"/>`
+      + `<text x="${x}" y="156" font-size="20" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(String(t.n))} ×</text>`
+      + `<text x="${x}" y="180" font-size="16" font-weight="800" text-anchor="middle" style="fill:${col}">${esc(F(t.w, 1))} W</text>`
+      + `<text x="${x}" y="203" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--txt)">= ${esc(F(t.n * t.w, 0))} W</text>`;
+  });
+  h += `<rect x="8" y="76" width="90" height="82" rx="9" fill="var(--blk)" stroke="${col}" stroke-width="2.5"/><text x="52" y="102" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(T('AMPLI'))}</text>`
+    + `<text x="52" y="127" font-size="17" font-weight="800" text-anchor="middle" style="fill:${col}">${esc(g.eta ? F(g.eta, 0) + ' W' : '—')}</text><text x="52" y="148" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--txt)">Σ ${esc(F(g.tot, 0))} W</text>`;
+  return h + '</svg>';
+}
 function grafDip(g) {
   let h = `<svg viewBox="0 0 400 110" role="img" aria-label="${esc(T(g.tit))}"><rect x="8" y="8" width="384" height="94" rx="8" fill="#1b2a6b" stroke="#000"/><text x="20" y="26" font-size="11" style="fill:#fff">ON</text>`;
   g.bits.forEach((b, i) => {
@@ -292,6 +310,7 @@ export const GRAFICAS = {
   planta: { fn: grafPlanta, corto: 'Planta' },
   dip: { fn: grafDip, corto: 'DIP' },
   circuito: { fn: grafCircuito, corto: 'Esquema' },
+  linea100: { fn: grafLinea100, corto: 'Esquema' },
   conector: { fn: grafConector, corto: 'Conector' },
   matriz: { fn: grafMatriz, corto: 'Matriz', sinCab: true },
   mapa: { corto: 'Mapa' },

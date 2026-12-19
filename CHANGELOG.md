@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.52
+- La matriz de audio en red se lee entera en móvil y tableta: celdas táctiles de 44 px, columna de receptores fija y desplazamiento solo horizontal (la página baja con el dedo, sin scroll anidado).
+- Orden interno: las gráficas de AUDIO pasan a `vista/graf-audio.js` con un registro (`GRAFICAS`), una sola regla de validación de campos (`campoOk`) para el valor en uso, el estado guardado y el enlace compartido, y una tabla única de estados de carga; el contrato de un calculador está documentado en `calculos.js`.
+- Celdas bloqueadas de la matriz más legibles en tema claro.
+
 ## v3.51
 - VIDEOCONF.: las barras AVer VB342PRO y VB350 traen en su ficha el zoom óptico y total, la óptica (VB350: lente fija de 113° + PTZ), micrófonos y garantía según la comparativa técnica; el cálculo de cobertura usa los 113° de la VB350.
 
