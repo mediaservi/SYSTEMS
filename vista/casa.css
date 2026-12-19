@@ -602,6 +602,15 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 .dm-c:hover { border-color: var(--azul); }
 .dm-c:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
 .dm-c.on { background: var(--verde-txt); border-color: var(--verde-txt); }
-.dm-c.no { opacity: .55; border-color: var(--linea); background: repeating-linear-gradient(45deg, transparent 0 4px, var(--tenue) 4px 5px); border-style: dashed; cursor: not-allowed; }
-@media (pointer: coarse) { .dm-c { min-height: 40px; } }
+.dm-c.no { border-color: var(--tenue); background: repeating-linear-gradient(45deg, transparent 0 4px, var(--tenue) 4px 5px); border-style: dashed; cursor: not-allowed; }
+/* v3.51 · móvil y tableta: la matriz no se encoge, se lee entera: celdas táctiles de 44 px, columna de receptores fija y desplazamiento solo horizontal */
+@media (pointer: coarse), (max-width: 900px) {
+  .lienzo-s > .vis.vis-dm { position: relative; inset: auto; }
+  .vis.vis-dm { flex: none; height: auto; min-height: 0; overflow-x: auto; overflow-y: visible; }
+  .lienzo-s:has(> .vis-dm) { height: auto; min-height: 0; overflow: visible; }
+  .blk-cu:has(.vis-dm) { height: auto; flex: none; overflow: visible; }
+  .dm { flex: none; height: auto; width: max-content; min-width: 100%; grid-template-columns: auto repeat(var(--nt), minmax(44px, 1fr)); grid-template-rows: auto auto repeat(var(--nr), 44px); }
+  .dm-c { min-width: 44px; min-height: 44px; }
+  .dm-rx { position: sticky; left: 0; z-index: 1; background: var(--campo); padding-left: 4px; }
+}
 @media (max-height: 800px) and (pointer: fine) { .dm { grid-template-rows: auto auto repeat(var(--nr), minmax(22px, 1fr)); } .dm-c { min-height: 22px; } }

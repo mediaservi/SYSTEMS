@@ -8,6 +8,10 @@ export const GRUPOS = [['acustica', 'Acústica'], ['arrays', 'Arrays'], ['electr
   ['luz', 'Iluminación y vídeo'], ['electricidad', 'Electricidad'], ['musica', 'Música y grabación'], ['medidas', 'Pesos y medidas'], ['referencia', 'Referencia']];
 
 export const ESTADOS_CARGA = { P: 'PELIGRO', L: 'AL LÍMITE', I: 'IDEAL', H: 'HOLGADO' }, CONEXIONES = { p: 'Paralelo', s: 'Serie', sp: 'Serie-paralelo' };
+/** clase visual de cada estado de carga (mal = rojo, av = ámbar, ok = verde): la única tabla de estados junto a ESTADOS_CARGA */
+export const CLASE_EST = { P: 'mal', L: 'av', I: 'ok', H: 'ok' };
+/** ¿vale y para este campo? Una sola regla para el valor en uso, el estado guardado y el enlace compartido (ops: lista cerrada; si no, número finito dentro de min/max y entero si paso = 1) */
+export const campoOk = (f, y) => f.ops ? f.ops.some((o) => o[0] === y) : typeof y === 'number' && isFinite(y) && y >= (f.min ?? -Infinity) && y <= (f.max ?? Infinity) && !(f.paso === 1 && !Number.isInteger(y));
 const log10 = Math.log10, PI = Math.PI, RAD = PI / 180;
 export const cSonido = (t) => 331.3 * Math.sqrt(1 + t / 273.15);          // m/s en aire seco a t °C
 const db = (x) => 20 * log10(Math.max(x, 1e-12));
@@ -84,6 +88,17 @@ const PINES = {
 // tiempos de limitador orientativos según la frecuencia de corte inferior de la vía (release = 16 × ataque)
 const ATAQUES = [[31, 45], [63, 16], [125, 8], [250, 4], [500, 2], [1000, 1], [2000, 0.5], [Infinity, 0.3]];
 
+/**
+ * Forma de un calculador de CALC:
+ *  { id, g (grupo), nom, campos: [{k, lab, def, min, max, paso, u, ops?, brian?, si?}], calc(v, F) → { res, tabla, grafs, notas } }
+ * Ganchos opcionales (solo los usan los de «Red de audio» y «Carga»):
+ *  norm(v)           corrige los valores tras validarlos (p. ej. matriz de audio)
+ *  onAcc(v, acc)     acción de la vista (clic en una celda)
+ *  extra { k: fn }   campos que no son número/lista (la matriz): fn(valor) → valor limpio o undefined
+ *  alEditar(k, v)    se llama tras cambiar el campo k desde la lista
+ *  pasosMax/filasMax límites del asistente SIMPLE
+ * calc puede devolver también est (estado P/L/I/H) y estFila (fila del resumen que lo lleva).
+ */
 export const CALC = [
   // ---------- ACÚSTICA ----------
   { id: 'spl', g: 'acustica', nom: 'Nivel SPL a distancia',
@@ -281,7 +296,7 @@ export const CALC = [
       return { res: U.map(u => [u[0], cif(base / u[1]), '', '']) }; } },
   // ---------- RED DE AUDIO ----------
   { id: 'dante', g: 'red', nom: 'Matriz de audio en red',
-    norm: normaliza, onAcc: accionMatriz, extra: REDEXTRA, alCambiar: (k, v) => { if (k === 'esc') delete v.m; },
+    norm: normaliza, onAcc: accionMatriz, extra: REDEXTRA, alEditar: (k, v) => { if (k === 'esc') delete v.m; },
     campos: [{ k: 'esc', lab: 'Cargar escenario (borra tus cambios)', ops: [['v', 'Vídeo a la sala'], ['s', 'Procesar con DSP'], ['d', 'Dos salas'], ['g', 'Grabar'], ['l', 'Vacío']], def: 'v', sel: true }, { k: 'fs', lab: 'Frecuencia de muestreo', ops: [[1, '48 kHz'], [2, '96 kHz']], def: 1 }],
     calc(v, F) {
       const m = matrizDe(v).map((x) => x.split('>').map(Number)), mb = v.fs === 2 ? 3 : 1.5;

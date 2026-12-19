@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.51
+- VIDEOCONF.: las barras AVer VB342PRO y VB350 traen en su ficha el zoom óptico y total, la óptica (VB350: lente fija de 113° + PTZ), micrófonos y garantía según la comparativa técnica; el cálculo de cobertura usa los 113° de la VB350.
+
 ## v3.50
 - Arreglo: el estado guardado de ELECTRÓNICA ya no pierde la entrada del procesador ni los bits (la validación recorre también las claves con regla).
 - La página principal pide `casa.js`, `casa.css` y `blocks.css` con el número de versión actual (antes quedaban versiones viejas en caché).
