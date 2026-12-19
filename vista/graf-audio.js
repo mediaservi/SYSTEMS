@@ -16,12 +16,12 @@ export const F = (x, d = 2) => {
 /* ---------- gráficas (las de la versión clásica, sin cambios) ---------- */
 function grafLinea(g) {
   const NAR = typeof matchMedia === 'function' && matchMedia('(max-width: 600px)').matches,
-    W = NAR ? 400 : 600,
-    H = 250,
-    ml = 46,
+    W = NAR ? 400 : 360,
+    H = NAR ? 250 : 290,
+    ml = 50,
     mr = 12,
     mt = 24,
-    mb = 28,
+    mb = 38,
     /* v0.20 · en el móvil el dibujo es más estrecho, así la letra no baja de unos 10 px, y el rótulo del eje va encima de la gráfica */ xs = g.xs,
     x0 = xs[0],
     x1 = xs[xs.length - 1];
@@ -36,23 +36,24 @@ function grafLinea(g) {
     Y = (y) => mt + (1 - (Math.min(y1, Math.max(y0, y)) - y0) / (y1 - y0)) * (H - mt - mb);
   let h = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T(g.tit))}">`;
   for (let y = y0; y <= y1 + 1e-9; y += paso)
-    h += `<line x1="${ml}" x2="${W - mr}" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,.08)"/><text x="${ml - 6}" y="${Y(y) + 4}" font-size="11" text-anchor="end" style="fill:var(--txt)">${F(y, 1)}</text>`;
+    h += `<line x1="${ml}" x2="${W - mr}" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,.08)"/><text x="${ml - 6}" y="${Y(y) + 4}" font-size="13" text-anchor="end" style="fill:var(--txt)">${F(y, 1)}</text>`;
   const marcas = [];
   if (g.log) {
     for (let d = Math.pow(10, Math.floor(Math.log10(x0))); d <= x1; d *= 10)
       [1, 2, 5].forEach((m) => {
         if (d * m >= x0 * 0.999 && d * m <= x1 * 1.001) marcas.push(d * m);
       });
-  } else for (let i = 0; i <= 5; i++) marcas.push(x0 + ((x1 - x0) * i) / 5);
+  } else if (Number.isInteger(x0) && Number.isInteger(x1) && x1 - x0 >= 5) { const st = Math.max(1, Math.round((x1 - x0) / 5)); for (let m = x0; m <= x1; m += st) marcas.push(m); if (marcas[marcas.length - 1] !== x1 && x1 - marcas[marcas.length - 1] >= st * 0.6) marcas.push(x1); }   /* v3.55 · ejes con números enteros cuando los datos lo son */
+  else for (let i = 0; i <= 5; i++) marcas.push(x0 + ((x1 - x0) * i) / 5);
   marcas.forEach((x) => {
-    h += `<line x1="${X(x)}" x2="${X(x)}" y1="${mt}" y2="${H - mb}" stroke="rgba(255,255,255,.08)"/><text x="${X(x)}" y="${H - mb + 15}" font-size="11" text-anchor="middle" style="fill:var(--txt)">${x >= 1000 ? F(x / 1000, 1) + 'k' : F(x, 1)}</text>`;
+    h += `<line x1="${X(x)}" x2="${X(x)}" y1="${mt}" y2="${H - mb}" stroke="rgba(255,255,255,.08)"/><text x="${X(x)}" y="${H - mb + 15}" font-size="13" text-anchor="middle" style="fill:var(--txt)">${x >= 1000 ? F(x / 1000, 1) + 'k' : F(x, 1)}</text>`;
   });
   if (g.marca && g.marca >= x0 && g.marca <= x1)
     h += `<line x1="${X(g.marca)}" x2="${X(g.marca)}" y1="${mt}" y2="${H - mb}" stroke="#9900ff" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   g.series.forEach((s) => {
     h += `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" points="${s.ys.map((y, i) => X(xs[i]).toFixed(1) + ',' + Y(y).toFixed(1)).join(' ')}"/>`;
   });
-  h += `<text x="${W - mr}" y="${H - 4}" font-size="11" text-anchor="end" style="fill:var(--txt)">${esc(T(g.xlab || ''))}</text><text x="6" y="${mt - 9}" font-size="11" style="fill:var(--txt)">${esc(T(g.ylab || ''))}</text></svg>`;
+  h += `<text x="${W - mr}" y="${H - 4}" font-size="13" text-anchor="end" style="fill:var(--txt)">${esc(T(g.xlab || ''))}</text><text x="6" y="${mt - 9}" font-size="13" style="fill:var(--txt)">${esc(T(g.ylab || ''))}</text></svg>`;
   if (g.series.length > 1) h += `<div class="ley">${g.series.map((s) => `<span><i style="background:${s.color}"></i>${esc(T(s.nom))}</span>`).join('')}</div>`;
   return h;
 }
@@ -116,7 +117,7 @@ function grafMatriz(g) {
     if (!primero(RED_TX, i)) return;
     let n = 1;
     while (RED_TX[i + n] && RED_TX[i + n][0] === d) n++;
-    h += `<div class="dm-h dm-eq${n > 1 ? '' : ' vacio'}" style="grid-column:${i + 2}/span ${n};grid-row:1">${n > 1 ? esc(T(RED_EQ[d])) : ''}</div>`;
+    h += `<div class="dm-h dm-eq${n > 1 ? '' : ' uno'}" style="grid-column:${i + 2}/span ${n};grid-row:1" title="${esc(T(RED_EQ[d]))}">${esc(T(RED_EQ[d]))}</div>`;
   });
   RED_TX.forEach(([, nom], i) => {
     h += `<div class="dm-h dm-tx" style="grid-column:${i + 2};grid-row:2"><span>${esc(T(nom))}</span></div>`;
@@ -150,7 +151,7 @@ function grafCircuito(g) {
     z = g.z;
   let h = `<svg viewBox="0 0 ${W} 236" role="img" aria-label="${esc(T(g.tit) + ': ' + n + ' × ' + z + ' Ω · ' + T(CONEXIONES[g.con] || '') + ' = ' + F(g.zt, 2) + ' Ω · ' + T(ESTADOS_CARGA[g.est] || ''))}">`,
     mas = '';
-  const amp = `<rect x="8" y="84" width="90" height="82" rx="9" fill="var(--blk)" stroke="${col}" stroke-width="2.5"/><text x="52" y="112" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(T('AMPLI'))}</text><text x="52" y="136" font-size="17" font-weight="800" text-anchor="middle" style="fill:${col}">${esc(F(g.zt, 2))} Ω</text><text x="52" y="157" font-size="12" font-weight="800" text-anchor="middle" style="fill:${col}">${g.est === 'P' ? '▲ ' : g.est === 'L' ? '! ' : '✓ '}${esc(T(ESTADOS_CARGA[g.est] || ''))}</text><text x="104" y="100" font-size="16" font-weight="800" style="fill:var(--txt)">+</text><text x="104" y="154" font-size="16" font-weight="800" style="fill:var(--txt)">−</text>`;
+  const amp = `<rect x="8" y="84" width="90" height="82" rx="9" fill="var(--blk)" stroke="${col}" stroke-width="2.5"/><text x="52" y="112" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--txt)">${esc(T('AMPLI'))}</text><text x="52" y="136" font-size="17" font-weight="800" text-anchor="middle" style="fill:${col}">${esc(F(g.zt, 2))} Ω</text><text x="52" y="157" font-size="14" font-weight="800" text-anchor="middle" style="fill:${col}">${g.est === 'P' ? '▲ ' : g.est === 'L' ? '! ' : '✓ '}${esc(T(ESTADOS_CARGA[g.est] || ''))}</text><text x="104" y="100" font-size="16" font-weight="800" style="fill:var(--txt)">+</text><text x="104" y="154" font-size="16" font-weight="800" style="fill:var(--txt)">−</text>`;
   h += ln(98, 106, 118, 106) + ln(118, 106, 118, TOP) + ln(118, TOP, X0, TOP) + ln(98, 144, 118, 144) + ln(118, 144, 118, BOT) + ln(118, BOT, X0, BOT);
   if (g.con === 's') {
     const k = Math.min(n, MAXD),

@@ -612,7 +612,7 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
   .blk-cu:has(.vis-dm) { height: auto; flex: none; overflow: visible; }
   .dm { flex: none; height: auto; width: 100%; grid-template-columns: auto repeat(var(--nt), minmax(30px, 1fr)); grid-template-rows: auto auto repeat(var(--nr), 44px); font-size: 11px; }
   .dm-c { min-width: 30px; min-height: 44px; }
-  .dm-rx { position: sticky; left: 0; z-index: 1; background: var(--campo); padding-left: 4px; padding-right: 3px; max-width: 86px; white-space: normal; line-height: 1.1; overflow-wrap: anywhere; font-size: 10.5px; }
+  .dm-rx { position: sticky; left: 0; z-index: 1; background: var(--campo); padding-left: 4px; padding-right: 3px; max-width: 100px; white-space: normal; line-height: 1.1; overflow-wrap: normal; hyphens: none; font-size: 10px; }
   .dm-rx small { font-size: 10px; }
 }
 @media (max-height: 800px) and (pointer: fine) { .vis.vis-dm { padding: 4px 6px; } .dm { gap: 2px; font-size: 10.5px; } .dm-1 { margin-top: 0; } .dm { grid-template-rows: auto auto repeat(var(--nr), minmax(24px, 1fr)); } .dm-c { min-height: 24px; min-width: 24px; } }
@@ -626,3 +626,9 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 .blk-cab { flex-wrap: wrap; row-gap: calc(var(--u) * 4); }
 .blk-cab b { flex: 1 1 auto; overflow: visible; text-overflow: clip; white-space: normal; min-width: 0; }
 #pide:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+/* v3.55 · tablas del resultado: caben en el panel estrecho sin cortar la última columna (celdas y letra algo más justas; las palabras largas pueden partirse como último recurso) */
+.vis.texto .tabla { font-size: calc(var(--u) * 13); }
+.vis.texto .tabla td, .vis.texto .tabla th { padding-left: calc(var(--u) * 4); padding-right: calc(var(--u) * 4); letter-spacing: .02em; overflow-wrap: break-word; }
+/* matriz: la cabecera de un equipo con una sola columna también se nombra (recortada con «…» si no cabe; el nombre entero va en el título) */
+.dm-eq.uno { font-size: .82em; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; text-align: center; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .blk-cu { animation: none; -webkit-mask-image: none; mask-image: none; } }

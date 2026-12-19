@@ -442,10 +442,15 @@ function calcular() {
   const b = $('#calcular'); b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso');
 }
 function ponVista(v) { G.vista = v === 'pro' ? 'pro' : 'simple'; document.querySelectorAll('[data-ss-swc]').forEach((c) => { c.checked = G.vista === 'pro'; }); document.querySelectorAll('.ss-bur').forEach((b) => { const pro = G.vista === 'pro'; b.dataset.ssSw = pro ? 'simple' : 'pro'; b.classList.toggle('pro', pro); b.innerHTML = '<i></i>' + (pro ? 'PRO' : 'SIMPLE'); }); document.querySelectorAll('[data-ss-sw]').forEach((b) => { if (b.closest('.ss-sw')) { const on = b.dataset.ssSw === G.vista; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); } }); pinta(); }
+/* v3.55 · si el clic en un botón (p. ej. una pestaña de vista) es lo que saca el foco de un campo numérico, el campo se confirma al pulsar y la pantalla se repinta antes de soltar: el botón ya no existe y el clic se perdía. Se recuerda el botón pulsado y se aplica tras confirmar el campo. */
+let PULSADO = null, REPLAY = null;
+document.addEventListener('pointerdown', (e) => { const b = e.target.closest && e.target.closest('[data-acc]'); PULSADO = b ? { ac: b.dataset.acc, t: Date.now() } : null; }, true);
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches('[data-ss-swc]')) { ponVista(t.checked ? 'pro' : 'simple'); return; }
-  if (t.dataset && t.dataset.num !== undefined) { M().num(t.dataset.num, parseFloat(String(t.value).replace(',', '.'))); pinta(); if (t.closest('#velo .res-todo')) resTodo(); return; }   /* v3.37 · un campo del resultado entero (Haas): la ventana se rehace con los valores nuevos */
+  if (t.dataset && t.dataset.num !== undefined) { M().num(t.dataset.num, parseFloat(String(t.value).replace(',', '.'))); pinta(); if (t.closest('#velo .res-todo')) resTodo();
+    if (PULSADO && Date.now() - PULSADO.t < 2000) { const ac = PULSADO.ac; PULSADO = null; const nb = document.querySelector('[data-acc="' + CSS.escape(ac) + '"]'); if (nb) { REPLAY = { ac, t: Date.now() }; M().accion(ac, nb); pinta(); } }
+    return; }   /* v3.37 · un campo del resultado entero (Haas): la ventana se rehace con los valores nuevos */
   if (t.dataset && t.dataset.sel !== undefined) { M().set(t.dataset.sel, t.value); pinta(); }
 });
 document.addEventListener('keydown', (e) => {
@@ -493,7 +498,7 @@ document.addEventListener('click', (e) => {
   /* PRO */
   if ((b = q('[data-set]'))) { M().set(b.dataset.set, b.dataset.v); pinta(); return; }
   if ((b = q('[data-pm]'))) { const enV = !!b.closest('#velo .res-todo'); M().pm(b.dataset.pm, +b.dataset.d); pinta(); if (enV) resTodo(); return; }
-  if ((b = q('[data-acc]'))) { const ac = b.dataset.acc; M().accion(ac, b); pinta(); const n = document.querySelector('[data-acc="' + CSS.escape(ac) + '"]'); if (n) n.focus({ preventScroll: true }); return; }
+  if ((b = q('[data-acc]'))) { const ac = b.dataset.acc; if (REPLAY && REPLAY.ac === ac && Date.now() - REPLAY.t < 700) { REPLAY = null; return; } M().accion(ac, b); pinta(); const n = document.querySelector('[data-acc="' + CSS.escape(ac) + '"]'); if (n) n.focus({ preventScroll: true }); return; }
 });
 /* v3.26 · el idioma acompaña al salto a otra app de la familia (?lang=es|en|ca) */
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('nav.fam a'); if (a) { try { const u = new URL(a.href); u.searchParams.set('lang', idioma()); a.href = u.href; } catch (x) {} } }, true);
