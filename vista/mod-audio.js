@@ -186,7 +186,7 @@ textos({
   'potencia mínima del amplificador': ['minimum amplifier power', "potència mínima de l'amplificador"],
   'Etapa sugerida': ['Suggested amplifier', 'Etapa suggerida'],
   'tamaño estándar': ['standard size', 'mida estàndard'],
-  'más de 2400 W: reparte en varias líneas': ['over 2400 W: split into several lines', 'més de 2400 W: reparteix en diverses línies'],
+  '+2400 W: varias líneas': ['+2400 W: several lines', '+2400 W: diverses línies'],
   'Carga de la etapa': ['Amplifier utilization', "Ocupació de l'etapa"],
   'Corriente de la línea': ['Line current', 'Corrent de la línia'],
   Total: ['Total', 'Total'],

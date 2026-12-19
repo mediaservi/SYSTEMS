@@ -9,6 +9,7 @@
 <html lang="es" data-tema="oscuro">
 <head>
   <meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>/* tableta en horizontal (táctil, de 901 a 1280 px de ancho): se maqueta a 900 px, como la tableta en vertical, para que ninguna letra quede ilegible */(function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;var f=function(){var w=Math.max(screen.width,screen.height),c=matchMedia('(pointer: coarse)').matches,l=matchMedia('(orientation: landscape)').matches;m.setAttribute('content',c&&l&&w>900&&w<=1280?'width=900, viewport-fit=cover':'width=device-width, initial-scale=1, viewport-fit=cover');};f();addEventListener('orientationchange',function(){setTimeout(f,60);});})();</script>
   <title>SYSTEMS · Configurador de montajes y equipos AV</title>
@@ -18,17 +19,17 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/iconos/systems-180.png?v=a1">
   <link rel="stylesheet" href="vista/iconos.css?v=3.32">
-  <link rel="stylesheet" href="vista/blocks.css?v=3.67">
+  <link rel="stylesheet" href="vista/blocks.css?v=3.68">
   <link rel="stylesheet" href="comun/ficha.css?v=3.32">
   <link rel="stylesheet" href="vista/simple.css?v=3.26">
-  <link rel="stylesheet" href="vista/casa.css?v=3.67">
+  <link rel="stylesheet" href="vista/casa.css?v=3.68">
   <script>(function(){try{var g=JSON.parse(localStorage.getItem('systems_casa')||'{}');document.documentElement.dataset.tema=g.tema==='claro'?'claro':'oscuro';if(g.vista!=='pro')document.documentElement.classList.add('sc-simple');}catch(e){}})();</script>
 </head>
 <body>
   <div id="app"></div>
   <noscript>SYSTEMS necesita JavaScript.</noscript>
-  <script src="credito.js?v=3.67"></script>
-  <script src="fallo.js?v=3.67"></script>
+  <script src="credito.js?v=3.68"></script>
+  <script src="fallo.js?v=3.68"></script>
   <script src="instalar.js?v=3.0"></script>
   <script src="comun/equipos.js?v=3.32"></script>
   <script src="comun/sistemas.js?v=3.32"></script>
@@ -44,6 +45,6 @@
   <script type="importmap">
   { "imports": { "three": "./assets/lib/three/three.module.min.js", "three/addons/": "./assets/lib/three/addons/" } }
   </script>
-  <script type="module" src="vista/casa.js?v=3.67"></script>
+  <script type="module" src="vista/casa.js?v=3.68"></script>
 </body>
 </html>

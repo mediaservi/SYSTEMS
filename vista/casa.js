@@ -458,6 +458,19 @@ document.addEventListener('keydown', (e) => {
   /* v3.56 · el asistente es un diálogo modal: el foco con Tab da la vuelta dentro de él y no se escapa a la página de detrás */
   if (e.key === 'Tab') { const d = document.getElementById('ss-asis'); if (d) { const f = [...d.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.disabled && x.offsetParent !== null);
     if (f.length) { const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); } } } }
+  /* v3.68 · matriz de audio en red: las flechas mueven el foco de casilla en casilla (Inicio/Fin: principio y fin de la fila) */
+  if (/^(Arrow(Up|Down|Left|Right)|Home|End)$/.test(e.key) && e.target.dataset && /^dm:\d+:\d+$/.test(e.target.dataset.acc || '')) {
+    const [, r0, t0] = e.target.dataset.acc.split(':'); let r = +r0, t = +t0;
+    const dr = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0, dt = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : e.key === 'Home' ? -99 : e.key === 'End' ? 99 : 0;
+    for (let k = 0; k < 60; k++) {
+      r += dr; t = dt === -99 ? -1 : dt === 99 ? 99 : t + dt;
+      const x = dt === -99 || dt === 99 ? [...e.target.closest('.dm').querySelectorAll(`[data-acc^="dm:${r - dr}:"]`)] : [document.querySelector(`[data-acc="dm:${r}:${t}"]`)];
+      const c = dt === -99 ? x[0] : dt === 99 ? x[x.length - 1] : x[0];
+      if (c) { e.preventDefault(); c.focus(); return; }
+      if (dt === -99 || dt === 99) return;
+      if (r < 0 || t < 0 || r > 40 || t > 40) return;
+    }
+  }
   if (e.key === 'Enter' && e.target.id === 'pide') { calcular(); return; }
   if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-num]')) { e.target.blur(); return; }
   if (e.key === 'Enter' && e.target.matches && e.target.matches('#ss-asis input')) { const b = document.querySelector('[data-ss-ok]'); if (b) b.click(); return; }

@@ -734,3 +734,26 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
   .f-f1 .admin-esq { position: static !important; margin: 0 !important; flex: none; }
 }
 @media (pointer: coarse) { .f-f1 .admin-esq { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 0; margin: -10px -14px !important; } }
+
+/* v3.68 · móvil apaisado: la fila del pie mide 28 px y su zona de pulsación sigue siendo de 44 px (margen negativo); filas de mandos algo más bajas */
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .f-f1 { padding-top: 0 !important; padding-bottom: 0 !important; max-height: 30px; }
+  #pie-l .nota, #pie-l .nota .av-ic { margin-top: -8px; margin-bottom: -8px; }
+  #pie-l .nota { min-width: 44px; min-height: 44px; justify-content: center; align-items: center; }
+  .f-f1 .admin-esq { margin: -8px -14px !important; }
+  .f-f1 > .f-cred a, .f-f1 .cred-aviso { padding: 12px 8px; margin: -12px -8px; }
+  .f-hm { padding-top: 1px; padding-bottom: 1px; gap: 2px; }
+  .f-hm .pide-caja { height: 28px; }
+  .f-hm > [data-blk="HM1"] .tog { min-height: 28px !important; }
+  .f-hm .calcular, .f-hm .pide { height: 28px; min-height: 28px !important; }
+  .f-hm > [data-blk="HM3"] button, .f-hm > [data-blk="HM3"] .calc { max-height: 28px; }
+}
+@media (pointer: coarse) { .f-f1 .admin-esq { box-sizing: content-box; width: 18px !important; height: 18px !important; min-width: 0; min-height: 0; padding: 13px; margin: -13px -9px !important; } }
+
+/* v3.68 · AUDIO en tableta y móvil: el esquema ocupa lo que le toca por su proporción (antes flotaba en un panel de 700 px de alto) */
+@media (max-width: 1199px) and (min-height: 521px) {
+  :root[data-cmod="audio"] .lienzo-s:has(> .vis > svg) { height: auto; min-height: 0; overflow: visible; }
+  :root[data-cmod="audio"] .lienzo-s > .vis:has(> svg) { position: relative; inset: auto; flex: none; height: auto; }
+  :root[data-cmod="audio"] .lienzo-s > .vis > svg { flex: none; width: 100%; height: auto; max-height: none; }
+  :root[data-cmod="audio"] .blk-cu:has(> .lienzo-s > .vis > svg) { height: auto; flex: none; overflow: visible; }
+}

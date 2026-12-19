@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.67 · pulido táctil y tema claro
+- Táctil (móvil y tableta): todo lo que se pulsa mide 44 px (flechas ▲▼ de los campos, interruptor SIMPLE · PRO, enlaces del pie, Administración, aviso y nota).
+- Tema claro con más contraste: fondo, paneles y bordes se distinguen mejor y el texto secundario es más oscuro.
+- Móvil apaisado: el pie pasa a una sola fila (nota en icono, versión y aviso legal) para dar más sitio al contenido.
+
 ## v3.66 · tras la auditoría final de v3.65
 - Carga del amplificador: el botón Restablecer ya no queda cortado en ES/EN/CA (etiqueta más corta, espacios ajustados) y el esquema de conexión es más grande en PC.
 - Tableta: el esquema de conexión sube junto a los calculadores y se ve sin bajar.
