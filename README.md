@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.54 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.55 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,8 +14,12 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.54)
-- Los paneles que se desplazan (p. ej. Resultado) desvanecen el texto por el borde que tiene más contenido, para que se vea que se puede bajar o subir; los que caben enteros no cambian.
+## Cambios de la versión actual (v3.55) · correcciones de la auditoría real
+- Carga del amplificador: la potencia ya no es la misma con cualquier conexión. Se da la potencia del amplificador a su impedancia mínima y se calcula la que entrega a la carga que ve (4 altavoces de 8 Ω en serie: 32 Ω → 100 W en total, 25 W por altavoz).
+- Matriz de audio en red: cabe entera en móvil y tableta (7 columnas de unos 34 px, 44 px de alto; en 820 px y en 390 px), con la columna de receptores fija. En SIMPLE con poca altura de PC ya no se corta la última fila.
+- Los títulos de los bloques ya no se cortan con «…» en TV: bajan a otra línea. Los paneles que se desplazan desvanecen el texto por el borde con más contenido.
+- Esquema de la línea 70/100 V más legible; el botón «ver más» ya no sale vacío; el campo de escritura tiene foco visible.
+- Corrección del texto de la v3.52: la matriz solo cabía entera a partir de esta versión.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

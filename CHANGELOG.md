@@ -2,6 +2,9 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.54
+- Los paneles que se desplazan (p. ej. Resultado) desvanecen el texto por el borde que tiene más contenido, para que se vea que se puede bajar o subir; los que caben enteros no cambian.
+
 ## v3.53
 - Línea de 70 / 100 V: nuevo esquema (amplificador, línea y un bloque por tipo de altavoz con su toma y su suma), en la pestaña Esquema.
 - Matriz de audio en red en PC con poca altura: celdas de al menos 24 × 24 px.

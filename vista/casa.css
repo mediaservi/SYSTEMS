@@ -489,6 +489,7 @@ html.ss-apila .lienzo-s > svg.esq-v, html.ss-apila .ss-lienzo > svg.esq-v { posi
   :root:not(.ss-apila):not(.sc-simple) #cuerpo.rejilla .blk.res[data-blk^="M3"] .cif-v, :root:not(.ss-apila):not(.sc-simple) #cuerpo.rejilla .blk.res.con-prod[data-blk^="M3"] .cif-v { font-size: clamp(calc(var(--u) * 22), 40cqh, calc(var(--u) * 46)); flex: none; }
   :root:not(.sc-simple) #cuerpo.rejilla .blk.res[data-blk^="M3"] .cif-v small { font-size: max(.42em, calc(var(--u) * 12)); }
   :root:not(.sc-simple) #cuerpo.rejilla [data-blk="S1A"] .blk-cab { flex-wrap: wrap; row-gap: calc(var(--u) * 4); }
+.blk.res .blk-cab { flex-wrap: nowrap; }
   :root:not(.sc-simple) #cuerpo.rejilla [data-blk="S1A"] .blk-cab b { flex: 1 0 calc(100% - var(--u) * 72); min-width: 0; }
   :root:not(.sc-simple) #cuerpo.rejilla [data-blk="S1A"] .blk-cab .vistas { flex-wrap: nowrap; gap: calc(var(--u) * 4); }
   :root:not(.sc-simple) #cuerpo.rejilla [data-blk="S1A"] .blk-cab .vistas button { padding: calc(var(--u) * 3) calc(var(--u) * 7); font-size: calc(var(--u) * 11.5); letter-spacing: .03em; white-space: nowrap; }
@@ -603,20 +604,25 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 .dm-c:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
 .dm-c.on { background: var(--verde-txt); border-color: var(--verde-txt); }
 .dm-c.no { border-color: var(--tenue); background: repeating-linear-gradient(45deg, transparent 0 4px, var(--tenue) 4px 5px); border-style: dashed; cursor: not-allowed; }
-/* v3.51 · móvil y tableta: la matriz no se encoge, se lee entera: celdas táctiles de 44 px, columna de receptores fija y desplazamiento solo horizontal */
+/* v3.51 · móvil y tableta: la matriz cabe entera en el ancho (columnas de al menos 30 px, 44 px de alto), con la columna de receptores fija; si aun así no cupiera, se desplaza en horizontal */
 @media (pointer: coarse), (max-width: 900px) {
   .lienzo-s > .vis.vis-dm { position: relative; inset: auto; }
   .vis.vis-dm { flex: none; height: auto; min-height: 0; overflow-x: auto; overflow-y: visible; }
   .lienzo-s:has(> .vis-dm) { height: auto; min-height: 0; overflow: visible; }
   .blk-cu:has(.vis-dm) { height: auto; flex: none; overflow: visible; }
-  .dm { flex: none; height: auto; width: max-content; min-width: 100%; grid-template-columns: auto repeat(var(--nt), minmax(44px, 1fr)); grid-template-rows: auto auto repeat(var(--nr), 44px); }
-  .dm-c { min-width: 44px; min-height: 44px; }
-  .dm-rx { position: sticky; left: 0; z-index: 1; background: var(--campo); padding-left: 4px; }
+  .dm { flex: none; height: auto; width: 100%; grid-template-columns: auto repeat(var(--nt), minmax(30px, 1fr)); grid-template-rows: auto auto repeat(var(--nr), 44px); font-size: 11px; }
+  .dm-c { min-width: 30px; min-height: 44px; }
+  .dm-rx { position: sticky; left: 0; z-index: 1; background: var(--campo); padding-left: 4px; padding-right: 3px; max-width: 86px; white-space: normal; line-height: 1.1; overflow-wrap: anywhere; font-size: 10.5px; }
+  .dm-rx small { font-size: 10px; }
 }
-@media (max-height: 800px) and (pointer: fine) { .dm { grid-template-rows: auto auto repeat(var(--nr), minmax(24px, 1fr)); } .dm-c { min-height: 24px; min-width: 24px; } }
+@media (max-height: 800px) and (pointer: fine) { .vis.vis-dm { padding: 4px 6px; } .dm { gap: 2px; font-size: 10.5px; } .dm-1 { margin-top: 0; } .dm { grid-template-rows: auto auto repeat(var(--nr), minmax(24px, 1fr)); } .dm-c { min-height: 24px; min-width: 24px; } }
 /* v3.54 · aviso de que el panel baja: */
 /* donde el navegador lo permite, el texto se desvanece por el borde que tiene más contenido (solo si el panel se desplaza) */
 @keyframes cu-desv { 0%, 4% { -webkit-mask-image: linear-gradient(#000 calc(100% - 30px), transparent); mask-image: linear-gradient(#000 calc(100% - 30px), transparent); }
   4.01%, 95.99% { -webkit-mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(transparent, #000 30px, #000 calc(100% - 30px), transparent); }
   96%, 100% { -webkit-mask-image: linear-gradient(transparent, #000 30px); mask-image: linear-gradient(transparent, #000 30px); } }
 @supports (animation-timeline: scroll()) { .blk-cu { animation: cu-desv linear both; animation-timeline: scroll(self); } }
+/* v3.55 · los títulos de los bloques ya no se cortan con «…»: si no caben junto a sus pestañas, bajan a otra línea */
+.blk-cab { flex-wrap: wrap; row-gap: calc(var(--u) * 4); }
+.blk-cab b { flex: 1 1 auto; overflow: visible; text-overflow: clip; white-space: normal; min-width: 0; }
+#pide:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }

@@ -268,6 +268,7 @@ function resCabe(rehacer) {
   const limpia = () => { cu.querySelectorAll('.avisos').forEach((u) => { if (!u.children.length) u.remove(); });
     cu.querySelectorAll('.alt-t').forEach((p) => { const x = p.nextElementSibling; if (!x || !x.matches('.equipo, .escalera-c, .tabla-v, .soft-sys')) p.remove(); }); };
   for (const [e, t] of fuera) { if (cabeRes(cu) && k.eq + k.otro + k.av) break; e.remove(); k[t]++; limpia(); rotula(); }
+  if (!(k.eq + k.otro + k.av)) bt.remove();   /* v3.55 · si no se quitó nada, no queda un botón vacío */
   return true;
 }
 /* tras cambiar el tamaño de la ventana o cargar la letra: se rehace desde el resultado entero y se vuelve a medir */
