@@ -544,3 +544,21 @@ cargar(() => { if (!ASIS) pinta(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (DE_ENLACE) { const d = DE_ENLACE; setTimeout(() => tostada(d.mal ? T('El enlace no es válido: se abre el último cálculo.') : d.descartados === 1 ? T('Cálculo abierto desde un enlace. Un dato no válido se ha dejado como de fábrica.') : d.descartados ? T('Cálculo abierto desde un enlace. {n} datos no válidos se han dejado como de fábrica.', { n: d.descartados }) : T('Cálculo abierto desde un enlace.'), 6000), 300); }
 else if (G.vista === 'simple' && !lee('systems_asis_' + G.mod)) asis(M().pasos(), true);
+
+/* v3.69 · móvil apaisado: al bajar por el contenido se esconden la cabecera y las filas de mandos (el contenido gana unos 110 px); al subir un poco o llegar arriba vuelven */
+(() => {
+  const mq = matchMedia('(max-height: 520px) and (orientation: landscape) and (pointer: coarse)');
+  const raiz = document.documentElement; let ult = 0, ref = 0, hasta = 0;
+  const pon = (v) => { if (raiz.classList.contains('ss-ocul') !== v) { raiz.classList.toggle('ss-ocul', v); hasta = Date.now() + 400; } };
+  document.addEventListener('scroll', (e) => {
+    const c = e.target; if (!c || c.id !== 'cuerpo') return;
+    if (!mq.matches) { pon(false); return; }
+    if (Date.now() < hasta) { ult = c.scrollTop; ref = ult; return; }
+    const y = c.scrollTop, bajando = y > ult;
+    if (bajando !== (y >= ref)) ref = ult;
+    if (bajando && y - ref > 40 && y > 60) pon(true);
+    else if (!bajando && ref - y > 24) pon(false);
+    ult = y;
+  }, true);
+  mq.addEventListener('change', () => pon(false));
+})();

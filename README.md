@@ -14,12 +14,11 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.68) · tras la auditoría de v3.67
-- Móvil apaisado: cabecera y pie más bajos (el contenido gana unos 25 px); la zona de pulsación del pie sigue siendo de 44 px.
-- AUDIO en tableta: el esquema ocupa lo que le toca por su proporción, sin el hueco vacío de antes.
-- Matriz de audio en red: se recorre con las flechas (Inicio y Fin: extremos de la fila).
-- Etapa sugerida de la línea de 70/100 V: el aviso «+2400 W: varias líneas» ya no se corta a 1366 px.
-- Política de seguridad básica (sin objetos incrustados, base fija) y referrer limitado.
+## Cambios de la versión actual (v3.69) · tras la auditoría de v3.68
+- Móvil apaisado: al bajar por el contenido se esconden la cabecera y las filas de mandos (el contenido pasa de 258 a 362 px); al subir vuelven.
+- «Ver en grande» de la matriz de audio en red: llena el diálogo con casillas grandes (antes quedaba en la mitad de arriba).
+- Esquema de carga: la etiqueta «8 Ω» ya no queda atravesada por el cable.
+- Tema claro: en las gráficas de varias series, verde y ámbar se distinguen.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

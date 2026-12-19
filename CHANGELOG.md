@@ -2,6 +2,13 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.68 · tras la auditoría de v3.67
+- Móvil apaisado: cabecera y pie más bajos (el contenido gana unos 25 px); la zona de pulsación del pie sigue siendo de 44 px.
+- AUDIO en tableta: el esquema ocupa lo que le toca por su proporción, sin el hueco vacío de antes.
+- Matriz de audio en red: se recorre con las flechas (Inicio y Fin: extremos de la fila).
+- Etapa sugerida de la línea de 70/100 V: el aviso «+2400 W: varias líneas» ya no se corta a 1366 px.
+- Política de seguridad básica (sin objetos incrustados, base fija) y referrer limitado.
+
 ## v3.67 · pulido táctil y tema claro
 - Táctil (móvil y tableta): todo lo que se pulsa mide 44 px (flechas ▲▼ de los campos, interruptor SIMPLE · PRO, enlaces del pie, Administración, aviso y nota).
 - Tema claro con más contraste: fondo, paneles y bordes se distinguen mejor y el texto secundario es más oscuro.

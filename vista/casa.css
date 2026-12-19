@@ -757,3 +757,17 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
   :root[data-cmod="audio"] .lienzo-s > .vis > svg { flex: none; width: 100%; height: auto; max-height: none; }
   :root[data-cmod="audio"] .blk-cu:has(> .lienzo-s > .vis > svg) { height: auto; flex: none; overflow: visible; }
 }
+
+/* v3.69 · «Ver en grande» de la matriz: llena el diálogo (antes quedaba en la mitad de arriba con filas finas) */
+.vent .grande > .vis { position: absolute; inset: 0; border: 0; border-radius: 0; }
+.vent .grande > .vis.vis-dm { position: absolute; inset: 0; height: auto; overflow: auto; }
+.vent .grande .dm { height: 100%; }
+
+/* v3.69 · tema claro: en las gráficas de varias series, verde y ámbar se distinguen (antes salían oliva y marrón casi iguales) */
+:root[data-tema="claro"] .vis svg polyline[stroke="var(--verde-txt)"] { stroke: #1f8a2e; }
+:root[data-tema="claro"] .vis svg polyline[stroke="var(--ambar)"] { stroke: #d27a00; }
+:root[data-tema="claro"] .ley i[style*="--verde-txt"] { background: #1f8a2e !important; }
+:root[data-tema="claro"] .ley i[style*="--ambar"] { background: #d27a00 !important; }
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  html.ss-ocul .f-h1, html.ss-ocul .f-hm { display: none !important; }
+}

@@ -145,7 +145,7 @@ function grafCircuito(g) {
     BOT = 204,
     X0 = 134;
   const sp = (x, y, z, lado) =>
-    `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 18 : x}" y="${lado ? y + 4 : y + 33}" font-size="15" font-weight="700" text-anchor="${lado ? 'start' : 'middle'}" style="fill:var(--txt);paint-order:stroke;stroke:var(--blk);stroke-width:4px">${esc(String(z))} Ω</text></g>`;
+    `<g><rect x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" fill="var(--blk)" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y + 4}" r="7" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="2.5" fill="${col}"/><text x="${lado ? x + 18 : x + 5}" y="${lado ? y + 4 : y + 33}" font-size="15" font-weight="700" text-anchor="start" style="fill:var(--txt);paint-order:stroke;stroke:var(--blk);stroke-width:4px">${esc(String(z))} Ω</text></g>`;
   const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tenue)" stroke-width="2.5" stroke-linecap="round"/>`;
   const n = Math.max(1, Math.round(g.n)),
     z = g.z;
