@@ -632,3 +632,4 @@ html.ss-apila .ss-cd > small.ss-fit { white-space: normal; overflow: visible; li
 /* matriz: la cabecera de un equipo con una sola columna también se nombra (recortada con «…» si no cabe; el nombre entero va en el título) */
 .dm-eq.uno { font-size: .82em; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; text-align: center; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .blk-cu { animation: none; -webkit-mask-image: none; mask-image: none; } }
+.blk-cab .pestanas button { min-height: 24px; }

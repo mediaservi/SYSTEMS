@@ -454,6 +454,9 @@ document.addEventListener('change', (e) => {
   if (t.dataset && t.dataset.sel !== undefined) { M().set(t.dataset.sel, t.value); pinta(); }
 });
 document.addEventListener('keydown', (e) => {
+  /* v3.56 · el asistente es un diálogo modal: el foco con Tab da la vuelta dentro de él y no se escapa a la página de detrás */
+  if (e.key === 'Tab') { const d = document.getElementById('ss-asis'); if (d) { const f = [...d.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.disabled && x.offsetParent !== null);
+    if (f.length) { const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); } } } }
   if (e.key === 'Enter' && e.target.id === 'pide') { calcular(); return; }
   if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-num]')) { e.target.blur(); return; }
   if (e.key === 'Enter' && e.target.matches && e.target.matches('#ss-asis input')) { const b = document.querySelector('[data-ss-ok]'); if (b) b.click(); return; }

@@ -215,7 +215,7 @@ export const CALC = [
         notas: ['Toda la carga al final de la línea (el caso más desfavorable). Deja al amplificador un 20 % de potencia de reserva sobre la suma de los altavoces.'] }; } },
   { id: 'carga', g: 'cableado', nom: 'Carga del amplificador (serie / paralelo)', pasosMax: 6, filasMax: 7,
     campos: [{ k: 'n', lab: 'Número de altavoces', uni: 'u', def: 4, min: 1, max: 64, paso: 1 }, { k: 'z', lab: 'Ohmios de cada altavoz', ops: [[2, '2 Ω'], [4, '4 Ω'], [6, '6 Ω'], [8, '8 Ω'], [16, '16 Ω']], def: 8 },
-      { k: 'con', lab: 'Cómo los conecto', ops: [['p', 'Paralelo'], ['s', 'Serie'], ['sp', 'Serie-paralelo']], def: 'p' }, { k: 'min', lab: 'Mínimo que aguanta el amplificador', ops: [[2, '2 Ω'], [4, '4 Ω'], [8, '8 Ω']], def: 4 },
+      { k: 'con', lab: 'Cómo los conecto', ops: [['p', 'Paralelo'], ['s', 'Serie'], ['sp', 'Serie-paralelo']], def: 'sp' }, { k: 'min', lab: 'Mínimo que aguanta el amplificador', ops: [[2, '2 Ω'], [4, '4 Ω'], [8, '8 Ω']], def: 4 },
       { k: 'pot', lab: 'Potencia del amplificador a su impedancia mínima', uni: 'W', def: 800, min: 1, max: 20000, paso: 50 }, { k: 'pw', lab: 'Potencia admisible de cada altavoz', uni: 'W', def: 400, min: 1, max: 5000, paso: 10 }],
     calc(v, F) {
       const nn = Math.max(1, Math.round(v.n)); v = { ...v, n: nn }; const z = cargaZ(v.n, v.z, v.con), est = z < v.min - 1e-9 ? 'P' : z < v.min * 1.25 ? 'L' : z <= v.min * 4 ? 'I' : 'H', P = v.pot * v.min / z, V = Math.sqrt(v.pot * v.min);

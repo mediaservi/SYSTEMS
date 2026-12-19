@@ -2,7 +2,7 @@
 
 Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED, displays, señal, audio, sonido, videoconferencia, cámaras y control, con equipos reales y su despiece.
 
-**Web:** https://systems.mediaservi.com · **Versión actual:** v3.56 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://systems.mediaservi.com · **Versión actual:** v3.57 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - **ELECTRÓNICA:** procesador o reproductor de una o varias pantallas LED, líneas de datos y alimentación; proyección y displays.
@@ -14,11 +14,11 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.56) · segunda ronda de la auditoría real
-- Un clic en una pestaña de vista justo después de editar un número ya no se pierde (antes hacían falta dos clics).
-- Matriz de audio en red: las etiquetas de equipo ya no se parten a media palabra; el micrófono de sala tiene su cabecera. Vista TABLA: la última columna ya no se corta en PC.
-- Curvas del calculador de carga: letra legible, números enteros en el eje y rótulos que no se pisan. Esquema de carga con el estado más grande.
-- Con «reducir movimiento» activado se quita el desvanecido de los paneles.
+## Cambios de la versión actual (v3.57) · tercera ronda de la auditoría real
+- Matriz de audio en red: los grupos de equipos se llaman «Vídeo» y «Micro» (antes «Reproductor de vídeo» y «Micrófono de sala» se cortaban con «…» o se partían).
+- El asistente inicial atrapa el foco del teclado (Tab y Mayús+Tab dan la vuelta dentro del diálogo).
+- Carga del amplificador: el ejemplo de arranque es serie-paralelo (8 Ω, IDEAL) en vez de arrancar en rojo.
+- Pestañas de vista de al menos 24 px de alto.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
