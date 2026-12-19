@@ -112,7 +112,7 @@ textos({
   'Sala A L': ['Room A L', 'Sala A L'],
   'Sala A R': ['Room A R', 'Sala A R'],
   'Sala B': ['Room B', 'Sala B'],
-  'Mezcla grab.': ['Rec. mix', 'Mescla grav.'],
+  'Mezcla': ['Mix', 'Mescla'],
   'Entrada 1': ['Input 1', 'Entrada 1'],
   'Entrada 2': ['Input 2', 'Entrada 2'],
   'Entrada 3': ['Input 3', 'Entrada 3'],

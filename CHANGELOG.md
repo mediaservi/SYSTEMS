@@ -2,6 +2,10 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## v3.63 · novena ronda de la auditoría real
+- El panel Resultado muestra siempre su título (antes se ocultaba en móvil vertical) y el icono va a su lado en tableta.
+- Esquema de carga: las etiquetas «8 Ω» ya no tocan el icono del altavoz.
+
 ## v3.62 · octava ronda de la auditoría real
 - Tema claro con más contraste: fondo, paneles y campos se distinguen claramente (sigue siendo un claro grisáceo, sin deslumbrar).
 - Táctil: botones, pestañas, listas y el botón Calcular de al menos 44 px; en móvil vertical los iconos de la cabecera pasan a una segunda fila. En móvil apaisado se mantienen más bajos para dejar sitio.

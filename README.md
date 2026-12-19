@@ -14,9 +14,8 @@ Consola de cálculo para proyectos audiovisuales: electrónica de pantallas LED,
 - Modos SIMPLE y PRO, petición escrita, PDF del proyecto, ficha de cada equipo, lista de material en CSV o XLSX y enlace para compartir el cálculo.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v3.63) · novena ronda de la auditoría real
-- El panel Resultado muestra siempre su título (antes se ocultaba en móvil vertical) y el icono va a su lado en tableta.
-- Esquema de carga: las etiquetas «8 Ω» ya no tocan el icono del altavoz.
+## Cambios de la versión actual (v3.64) · décima ronda de la auditoría real
+- Matriz de audio en red: la última columna se llama «Mezcla» y se lee entera en móvil vertical (antes «Mezcla gra» se cortaba).
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

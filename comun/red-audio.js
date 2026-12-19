@@ -1,7 +1,7 @@
 // SYSTEMS · matriz de audio en red (suscripciones tipo Dante): equipos genéricos, estado y reglas. GPL-3.0 · mediaservi.com
 // Cada receptor escucha a un solo emisor; un emisor puede llegar a muchos receptores; un equipo no se escucha a sí mismo.
 export const RED_EQ = ['Vídeo', 'Mic', 'Procesador DSP', 'Grabador', 'Amplificador A', 'Amplificador B'];
-export const RED_TX = [[0, 'Vídeo L'], [0, 'Vídeo R'], [1, 'Micro sala'], [2, 'Sala A L'], [2, 'Sala A R'], [2, 'Sala B'], [2, 'Mezcla grab.']];
+export const RED_TX = [[0, 'Vídeo L'], [0, 'Vídeo R'], [1, 'Micro sala'], [2, 'Sala A L'], [2, 'Sala A R'], [2, 'Sala B'], [2, 'Mezcla']];
 export const RED_RX = [[2, 'Entrada 1'], [2, 'Entrada 2'], [2, 'Entrada 3'], [2, 'Entrada 4'], [3, 'Grabación L'], [3, 'Grabación R'], [4, 'Altavoz izq.'], [4, 'Altavoz der.'], [5, 'Altavoz']];
 const RED_ESC = { l: [], v: [[6, 0], [7, 1]], s: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4]], d: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4], [8, 5]], g: [[0, 0], [1, 1], [2, 2], [6, 3], [7, 4], [8, 5], [4, 6], [5, 6]] };
 const valido = (x) => typeof x === 'string' && /^(0|[1-9]\d?)>(0|[1-9]\d?)$/.test(x) && (([r, t]) => r < RED_RX.length && t < RED_TX.length && RED_RX[r][0] !== RED_TX[t][0])(x.split('>').map(Number));
